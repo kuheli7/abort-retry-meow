@@ -14,6 +14,7 @@ export const LINES = {
   free: 'nothing there. I checked.',
   full: 'fixed it. told you. (maybe.)',
   rebooted: 'I am fine. that was on purpose.',
+  woke: "wasn't asleep. I was defragmenting.",
 };
 
 export const pick = (list, n) => list[Math.min(n, list.length - 1)];

@@ -1,115 +1,96 @@
-// Draws Glitch into an <svg> and gives it moods, eyes that follow you, and a crash.
+// Glitch on screen: one strip of frames per mood, a turn of the head toward you, and a crash.
+// The pictures live in /assets/img/glitch/ and the frame timing lives in glitch.css.
 
-import { SIZE, bodyGrid, EYES, EYE_ORIGIN, PALETTE } from './sprites.js';
+// mood -> strip, or strip:frame for a single pose.
+const MOODS = {
+  neutral: 'idle',
+  happy: 'caught',
+  excited: 'pounce',
+  confused: 'look:2',
+  sulk: 'look:3',
+  sleep: 'sleep',
+  keyboard: 'keyboard',
+  error: 'corrupted',
+};
 
-const BODY = bodyGrid();
+const FACING = { left: 0, right: 1 };
+const STRIPS = ['idle', 'caught', 'look', 'pounce', 'sleep', 'keyboard', 'corrupted'];
 
-function stamp(grid, pattern, [left, top]) {
-  pattern.forEach((row, y) => {
-    [...row].forEach((key, x) => {
-      if (key !== '.') grid[top + y][left + x] = key;
-    });
-  });
-}
-
-/** Turns the grid into one <rect> per horizontal run of the same colour. */
-function toRects(grid, shifts) {
-  let out = '';
-  let dust = 0;
-  grid.forEach((row, y) => {
-    const shift = shifts ? shifts[y] : 0;
-    for (let x = 0; x < row.length; ) {
-      const key = row[x];
-      let end = x + 1;
-      if (key === '.') {
-        x = end;
-        continue;
-      }
-      if (key !== 'z') while (end < row.length && row[end] === key) end++;
-      const extra = key === 'z' ? ` class="dust" style="animation-delay:${(-0.41 * dust++).toFixed(2)}s"` : '';
-      out += `<rect x="${x + shift}" y="${y}" width="${end - x}" height="1" fill="${PALETTE[key]}"${extra}/>`;
-      x = end;
-    }
-  });
-  return out;
+/** Fetches every strip once the page is quiet, so a mood change never shows a blank cat. */
+export function preloadStrips() {
+  const load = () => {
+    for (const name of STRIPS) new Image().src = `/assets/img/glitch/${name}.webp`;
+  };
+  if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 2000 });
+  else setTimeout(load, 600);
 }
 
 export class Cat {
-  constructor(svg) {
-    this.svg = svg;
+  constructor(sprite) {
+    this.sprite = sprite;
     this.mood = 'neutral';
-    this.dx = 0;
-    this.dy = 0;
+    this.facing = null;
     this.moodTimer = 0;
     this.tearTimer = 0;
-    svg.setAttribute('viewBox', `-2 -2 ${SIZE + 4} ${SIZE + 4}`);
-    svg.setAttribute('shape-rendering', 'crispEdges');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('focusable', 'false');
-    this.draw();
+    sprite.setAttribute('aria-hidden', 'true');
+    this.render();
   }
 
-  grid() {
-    const grid = BODY.map((row) => [...row]);
-    const eyes = EYES[this.mood] ?? EYES.neutral;
-    const [lx, ly] = EYE_ORIGIN.left;
-    const [rx, ry] = EYE_ORIGIN.right;
-    stamp(grid, eyes.left, [lx + this.dx, ly + this.dy]);
-    stamp(grid, eyes.right, [rx + this.dx, ry + this.dy]);
-    return grid;
+  /** Puts a strip on screen. Setting the same strip again replays it from the first frame. */
+  show(anim, frame) {
+    const { sprite } = this;
+    if (sprite.dataset.anim === anim) {
+      sprite.dataset.anim = '';
+      void sprite.offsetWidth;
+    }
+    sprite.dataset.anim = anim;
+    if (frame === undefined) sprite.style.removeProperty('--f');
+    else sprite.style.setProperty('--f', frame);
   }
 
-  draw(shifts = null) {
-    this.svg.innerHTML = toRects(this.grid(), shifts);
+  render() {
+    const [anim, frame] = (MOODS[this.mood] ?? MOODS.neutral).split(':');
+    if (anim === 'idle' && this.facing) return this.show('look', FACING[this.facing]);
+    this.show(anim, frame);
   }
 
   /** Changes mood; with `ms`, goes back to neutral afterwards. */
   setMood(mood, ms = 0) {
     clearTimeout(this.moodTimer);
     this.mood = mood;
-    this.draw();
+    this.facing = null;
+    this.render();
     if (ms) this.moodTimer = setTimeout(() => this.setMood('neutral'), ms);
   }
 
-  /** Moves the eyes one cell toward a point on screen. */
-  lookAt(x, y) {
-    if (this.mood === 'sleep' || this.tearTimer) return;
-    const box = this.svg.getBoundingClientRect();
-    const cx = box.left + box.width / 2;
-    const cy = box.top + box.height * 0.32;
-    const dx = x < cx - 40 ? -1 : x > cx + 40 ? 1 : 0;
-    const dy = y < cy - 60 ? -1 : 0;
-    if (dx === this.dx && dy === this.dy) return;
-    this.dx = dx;
-    this.dy = dy;
-    this.draw();
+  /** Turns toward a point on screen while sitting still. */
+  lookAt(x) {
+    if (this.mood !== 'neutral' || this.tearTimer) return;
+    const box = this.sprite.getBoundingClientRect();
+    const middle = box.left + box.width / 2;
+    const facing = x < middle - box.width * 0.4 ? 'left' : x > middle + box.width * 0.4 ? 'right' : null;
+    if (facing === this.facing) return;
+    this.facing = facing;
+    this.render();
   }
 
   lookAtElement(element) {
     const box = element.getBoundingClientRect();
-    this.lookAt(box.left + box.width / 2, box.top + box.height / 2);
+    this.lookAt(box.left + box.width / 2);
   }
 
-  /** Tears the picture into shifted rows, like a monitor losing sync. Calls `done` after. */
+  /** Shows the corrupted picture torn into bands, then calls `done`. */
   tear(ms, done, still = false) {
-    clearInterval(this.tearTimer);
-    if (still) {
-      this.draw(BODY.map((_, y) => (y % 5 === 2 ? 2 : y % 7 === 4 ? -2 : 0)));
-      this.tearTimer = setTimeout(() => this.untear(done), ms);
-      return;
-    }
-    const started = performance.now();
-    this.tearTimer = setInterval(() => {
-      if (performance.now() - started > ms) return this.untear(done);
-      this.draw(BODY.map(() => (Math.random() < 0.22 ? Math.round(Math.random() * 6 - 3) : 0)));
-    }, 70);
-  }
-
-  untear(done) {
-    clearInterval(this.tearTimer);
     clearTimeout(this.tearTimer);
-    this.tearTimer = 0;
-    this.draw();
-    done?.();
+    clearTimeout(this.moodTimer);
+    this.mood = 'error';
+    this.show('corrupted');
+    this.sprite.classList.add('tearing');
+    this.sprite.classList.toggle('still', still);
+    this.tearTimer = setTimeout(() => {
+      this.tearTimer = 0;
+      this.sprite.classList.remove('tearing', 'still');
+      done?.();
+    }, ms);
   }
 }

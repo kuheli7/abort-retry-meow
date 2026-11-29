@@ -1,4 +1,5 @@
-/* Disk 404: the shared screen. Amber phosphor on CRT charcoal, about 1987.
+/* Disk 404: the shared screen. A 1987 PC with a colour monitor, running the
+   CGA palette 1 colours (magenta, cyan, white on black) pushed toward Glitch's pinks.
    Pixel fonts render crisply at whole multiples of their cell size:
    IBM VGA 9x16 at 16px or 32px, IBM BIOS 8x8 at 16px, 24px or 32px. */
 
@@ -15,14 +16,15 @@
 }
 
 :root {
-  --charcoal: #1a1a16;
-  --amber: #ffcf7b;
-  --amber-dim: #c9a25f;   /* secondary text, 7.3:1 on charcoal */
-  --amber-deep: #6e5a37;  /* decoration only, never text */
-  --bezel: #666258;       /* decoration only, never text */
-  --inode: #9dff7a;
-  --ink: #12120f;
-  --well: #201f1a;
+  --bg: #0f0b1a;       /* the tube, switched off */
+  --fg: #ffb8d9;       /* body text, 12:1 on --bg */
+  --hot: #ff7eb6;      /* magenta: headings, frames, inverse video, 8:1 */
+  --fg-dim: #c9a8ff;   /* secondary text, 9.7:1 */
+  --cyan: #6fe8ff;     /* paths, focus and recovered things, 13:1 */
+  --fg-deep: #5b2c4f;  /* decoration only, never text */
+  --bezel: #3d2e52;    /* decoration only, never text */
+  --ink: #08060e;
+  --well: #1a1326;
   --mono: "IBM VGA 9x16", "Courier New", monospace;
   --chunky: "IBM BIOS", "IBM VGA 9x16", monospace;
   color-scheme: dark;
@@ -49,10 +51,10 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: radial-gradient(ellipse at 50% 35%, #23231d 0%, var(--charcoal) 55%, #141411 100%) fixed;
-  color: var(--amber);
+  background: var(--bg);
+  color: var(--fg);
   font: 16px/1.375 var(--mono);
-  text-shadow: 0 0 5px rgba(255, 207, 123, 0.28);
+  text-shadow: 0 0 4px rgba(255, 126, 182, 0.22);
 }
 
 /* Scanlines and the curve of the tube. Purely decorative. */
@@ -70,6 +72,7 @@ body::after {
 h1,
 h2,
 h3 {
+  color: var(--hot);
   font-family: var(--chunky);
   font-weight: normal;
   line-height: 1.25;
@@ -96,34 +99,34 @@ p {
 }
 
 a {
-  color: var(--amber);
+  color: var(--fg);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 a:hover {
-  background: var(--amber);
-  color: var(--charcoal);
+  background: var(--hot);
+  color: var(--bg);
   text-shadow: none;
 }
 
 :focus-visible {
-  outline: 3px solid var(--inode);
+  outline: 3px solid var(--cyan);
   outline-offset: 2px;
 }
 
 code {
   font: inherit;
-  color: var(--inode);
-  text-shadow: 0 0 5px rgba(157, 255, 122, 0.3);
+  color: var(--cyan);
+  text-shadow: 0 0 4px rgba(111, 232, 255, 0.25);
   overflow-wrap: anywhere;
 }
 
 kbd {
   font: inherit;
   padding: 0 0.3em;
-  background: var(--amber);
-  color: var(--charcoal);
+  background: var(--hot);
+  color: var(--bg);
   text-shadow: none;
 }
 
@@ -145,8 +148,8 @@ kbd {
   top: -4rem;
   z-index: 200;
   padding: 0.5rem 0.75rem;
-  background: var(--amber);
-  color: var(--charcoal);
+  background: var(--hot);
+  color: var(--bg);
 }
 
 .skip:focus {
@@ -160,8 +163,8 @@ kbd {
   justify-content: space-between;
   gap: 0 1.5rem;
   padding: 0.25rem 1rem;
-  background: var(--amber);
-  color: var(--charcoal);
+  background: var(--hot);
+  color: var(--bg);
   text-shadow: none;
 }
 
@@ -178,11 +181,11 @@ kbd {
 }
 
 .dim {
-  color: var(--amber-dim);
+  color: var(--fg-dim);
 }
 
 .ok {
-  color: var(--inode);
+  color: var(--cyan);
 }
 
 /* A choice row: the whole row is the target, and it inverts on hover and focus. */
@@ -192,9 +195,9 @@ kbd {
   gap: 0.75rem;
   width: 100%;
   padding: 0.5rem 0.75rem;
-  border: 2px solid var(--amber);
+  border: 2px solid var(--hot);
   background: transparent;
-  color: var(--amber);
+  color: var(--fg);
   font: inherit;
   text-align: left;
   text-decoration: none;
@@ -204,15 +207,15 @@ kbd {
 
 .opt:hover,
 .opt:focus-visible {
-  background: var(--amber);
-  color: var(--charcoal);
+  background: var(--hot);
+  color: var(--bg);
   text-shadow: none;
 }
 
 .opt:hover kbd,
 .opt:focus-visible kbd {
-  background: var(--charcoal);
-  color: var(--amber);
+  background: var(--bg);
+  color: var(--hot);
 }
 
 .opt .why {
@@ -242,7 +245,7 @@ kbd {
   padding: 0.15rem 0;
   border: 0;
   background: none;
-  color: var(--amber);
+  color: var(--fg);
   font: inherit;
   text-decoration: none;
   text-shadow: inherit;
@@ -252,7 +255,7 @@ kbd {
 .keybar a:hover,
 .keybar button:hover {
   background: none;
-  color: var(--amber);
+  color: var(--hot);
   text-decoration: underline;
 }
 
@@ -282,8 +285,8 @@ kbd {
   height: 1em;
   margin-left: 0.15em;
   vertical-align: -0.12em;
-  background: var(--amber);
-  box-shadow: 0 0 6px rgba(255, 207, 123, 0.5);
+  background: var(--hot);
+  box-shadow: 0 0 6px rgba(255, 126, 182, 0.5);
   animation: blink 1.06s steps(1) infinite;
 }
 
@@ -307,7 +310,7 @@ kbd {
 
 .box {
   padding: 0.75rem 1rem;
-  border: 2px solid var(--amber);
+  border: 2px solid var(--hot);
 }
 
 @media (max-width: 30rem) {

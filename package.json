@@ -2,7 +2,7 @@
   "name": "disk-404",
   "version": "1.0.0",
   "private": true,
-  "description": "A 1987 amber-screen PC with a cat in it. The 404 page is the main event.",
+  "description": "A 1987 colour PC with a cat in it. The 404 page is the main event.",
   "type": "module",
   "scripts": {
     "start": "node scripts/serve.mjs",

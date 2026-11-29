@@ -6,12 +6,14 @@
   <title>File not found (404) · Disk 404</title>
   <meta name="description" content="This page isn't on the disk. Go home, open the closest page, or help Glitch the cat dig through drive A: for it.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#1a1a16">
+  <meta name="theme-color" content="#0f0b1a">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/ibm-vga-9x16.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="/assets/fonts/ibm-bios.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/recovery.css">
+  <link rel="stylesheet" href="/assets/css/glitch.css">
+  <link rel="preload" href="/assets/img/glitch/idle.webp" as="image" type="image/webp">
   <script type="module" src="/assets/js/pages/404.js"></script>
 </head>
 <body>
@@ -59,7 +61,7 @@
 
       <figure class="cat" id="cat" hidden>
         <p class="says" id="says">Play with me and I can fix it. Maybe.</p>
-        <button class="cat-btn" id="pet" type="button" aria-label="Pet Glitch"><svg id="sprite" xmlns="http://www.w3.org/2000/svg"></svg></button>
+        <button class="cat-btn" id="pet" type="button" aria-label="Pet Glitch"><span class="glitch" id="sprite"></span></button>
         <figcaption class="hearts" id="hearts"></figcaption>
         <div class="halt" id="halt" hidden>
           <p>Internal stack overflow<br>System halted</p>

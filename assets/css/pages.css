@@ -2,7 +2,7 @@
 
 .cmd {
   margin: 0;
-  color: var(--amber-dim);
+  color: var(--fg-dim);
 }
 
 .home {
@@ -25,7 +25,7 @@
   caption-side: bottom;
   padding-top: 0.5rem;
   text-align: left;
-  color: var(--amber-dim);
+  color: var(--fg-dim);
 }
 
 .tries {
@@ -36,7 +36,7 @@
 
 .tries li::before {
   content: "> " / "";
-  color: var(--amber-dim);
+  color: var(--fg-dim);
 }
 
 .nap {
@@ -50,7 +50,7 @@
   max-width: 19rem;
   margin: 0;
   padding: 0.35rem 0.75rem;
-  border: 2px solid var(--amber);
+  border: 2px solid var(--hot);
   text-align: center;
 }
 
@@ -61,21 +61,13 @@
   cursor: pointer;
 }
 
-.nap svg {
-  display: block;
-  width: 160px;
-  height: 160px;
-  filter: drop-shadow(0 0 3px rgba(255, 207, 123, 0.45));
+.nap .glitch {
+  --glitch-w: 200px;
 }
 
-.nap .dust {
-  animation: dust 1.3s steps(1) infinite;
-}
-
-@keyframes dust {
-  40% {
-    opacity: 0;
-  }
+.nap button:hover .glitch,
+.nap button:focus-visible .glitch {
+  filter: drop-shadow(0 0 4px rgba(255, 126, 182, 0.55));
 }
 
 .keys {
@@ -108,7 +100,7 @@
 }
 
 .hoard .when {
-  color: var(--amber-dim);
+  color: var(--fg-dim);
 }
 
 .forget {
@@ -122,5 +114,21 @@
 
   .nap {
     justify-items: start;
+  }
+}
+
+/* A phone is narrower than an 80-column screen: drop the dates, let the notes wrap. */
+@media (max-width: 30rem) {
+  .dir th,
+  .dir td {
+    padding-right: 0.75rem;
+  }
+
+  .dir tr > :nth-child(4) {
+    display: none;
+  }
+
+  .dir td.dim {
+    white-space: normal;
   }
 }

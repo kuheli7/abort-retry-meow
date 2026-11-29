@@ -5,7 +5,7 @@ import { $, el, announce, reducedMotion, isTyping, hasModifier } from '../lib/do
 import { countVisit, rememberLost, lostList } from '../lib/store.js';
 import { guessRoute, toDosPath, displayPath } from '../core/guess.js';
 import { buildDisk } from '../core/disk.js';
-import { Cat } from '../glitch/cat.js';
+import { Cat, preloadStrips } from '../glitch/cat.js';
 import { LINES, pick } from '../glitch/lines.js';
 import { SectorMap } from '../recovery/sectors.js';
 import { Inspector } from '../recovery/inspector.js';
@@ -71,6 +71,7 @@ const halt = $('#halt');
 figure.hidden = false;
 
 const cat = new Cat($('#sprite'));
+preloadStrips();
 const say = (text) => {
   says.textContent = text;
 };
@@ -94,7 +95,6 @@ function crash() {
   crashed = true;
   pets = [];
   say('');
-  cat.setMood('error');
   const still = reducedMotion();
   cat.tear(still ? 500 : 900, () => {
     halt.hidden = false;
@@ -106,27 +106,49 @@ function crash() {
 $('#reboot').addEventListener('click', () => {
   halt.hidden = true;
   crashed = false;
-  cat.setMood('neutral');
+  cat.setMood('happy', 900);
   say(LINES.rebooted);
   petButton.focus();
 });
 
-// The eyes follow the pointer, and whatever has keyboard focus.
+// Glitch turns toward the pointer, and toward whatever has keyboard focus.
 let frame = 0;
-let pointer = [0, 0];
+let pointerX = 0;
 addEventListener(
   'pointermove',
   (event) => {
-    pointer = [event.clientX, event.clientY];
+    pointerX = event.clientX;
     if (!frame) {
       frame = requestAnimationFrame(() => {
         frame = 0;
-        cat.lookAt(...pointer);
+        cat.lookAt(pointerX);
+        stir();
       });
     }
   },
   { passive: true },
 );
+
+// Leave the page alone for a while and Glitch dozes off. Any movement wakes them.
+const DOZE_AFTER = 45000;
+let dozeTimer = 0;
+let napping = false;
+
+function stir() {
+  clearTimeout(dozeTimer);
+  if (cat.mood === 'sleep' && !napping) {
+    cat.setMood('happy', 900);
+    say(LINES.woke);
+  }
+  dozeTimer = setTimeout(() => {
+    if (cat.mood !== 'neutral' || crashed) return;
+    cat.setMood('sleep');
+    say('zzz');
+  }, DOZE_AFTER);
+}
+
+for (const type of ['keydown', 'pointerdown', 'scroll']) addEventListener(type, stir, { passive: true });
+stir();
 document.addEventListener('focusin', (event) => {
   if (event.target instanceof HTMLElement && event.target !== petButton) cat.lookAtElement(event.target);
 });
@@ -166,7 +188,7 @@ function onSelect(cell, button) {
     cat.setMood('confused', 1400);
     say(LINES.cat);
   } else if (cell.kind === 'bad') {
-    cat.setMood('confused', 1200);
+    cat.setMood('sulk', 1600);
     say(LINES.bad);
   } else if (cell.kind === 'free') {
     say(LINES.free);
@@ -213,12 +235,14 @@ function keyboardNap() {
   const line = el('p', { class: 'cmd', 'aria-hidden': 'true' });
   const error = el('p', { class: 'cmd', 'aria-hidden': 'true' });
   cmd.before(line, error);
-  cat.setMood('sleep');
+  napping = true;
+  cat.setMood('keyboard');
   say('zzz');
 
   const wake = () => {
+    napping = false;
     error.textContent = 'Bad command or file name';
-    cat.setMood('confused', 1600);
+    cat.setMood('happy', 1600);
     say(LINES.keyboard);
   };
   if (reducedMotion()) {

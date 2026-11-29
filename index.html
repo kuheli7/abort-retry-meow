@@ -4,13 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>C:\ · Disk 404</title>
-  <meta name="description" content="An amber-screen PC from about 1987, with a cat called Glitch living in it. Its 404 page is the main event.">
-  <meta name="theme-color" content="#1a1a16">
+  <meta name="description" content="A colour PC from about 1987, with a cat called Glitch living in it. Its 404 page is the main event.">
+  <meta name="theme-color" content="#0f0b1a">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/ibm-vga-9x16.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/recovery.css">
   <link rel="stylesheet" href="/assets/css/pages.css">
+  <link rel="stylesheet" href="/assets/css/glitch.css">
+  <link rel="preload" href="/assets/img/glitch/sleep.webp" as="image" type="image/webp">
   <script type="module" src="/assets/js/pages/home.js"></script>
 </head>
 <body>
@@ -27,7 +29,7 @@
         <p class="cmd" aria-hidden="true">C:\&gt; DIR</p>
         <h1>Disk 404</h1>
         <p>
-          An amber-screen PC from about 1987. A small black cat called Glitch lives in it,
+          A pink-screen PC from about 1987. A small black cat called Glitch lives in it,
           and sleeps on whatever is warm. Usually that is the disk.
         </p>
 
@@ -56,7 +58,7 @@
 
       <figure class="nap" id="cat" hidden>
         <p class="says" id="says">zzz</p>
-        <button id="pet" type="button" aria-label="Wake Glitch"><svg id="sprite" xmlns="http://www.w3.org/2000/svg"></svg></button>
+        <button id="pet" type="button" aria-label="Wake Glitch"><span class="glitch" id="sprite"></span></button>
       </figure>
     </div>
   </main>

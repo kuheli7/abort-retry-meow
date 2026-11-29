@@ -1,0 +1,135 @@
+/* Glitch, drawn from WebP strips: one row of frames per animation.
+   The script sets data-anim (and --f for a single frame); this file picks the
+   strip, the number of frames and the timing. */
+
+.glitch {
+  --n: 4;
+  --f: 0;
+  position: relative;
+  display: block;
+  width: var(--glitch-w, 220px);
+  aspect-ratio: 274 / 238;
+  background-image: url("/assets/img/glitch/idle.webp");
+  background-repeat: no-repeat;
+  background-size: calc(var(--n) * 100%) 100%;
+  background-position: calc(var(--f) / (var(--n) - 1) * 100%) 0;
+  animation: glitch-frames 1.4s steps(var(--n), jump-none) infinite;
+}
+
+@keyframes glitch-frames {
+  from {
+    background-position-x: 0%;
+  }
+
+  to {
+    background-position-x: 100%;
+  }
+}
+
+/* Lying down: loops frames 2 to 4, so the zzz comes and goes. */
+@keyframes glitch-sleep {
+  from {
+    background-position-x: 33.333%;
+  }
+
+  to {
+    background-position-x: 100%;
+  }
+}
+
+.glitch[data-anim="sleep"] {
+  --f: 1;
+  background-image: url("/assets/img/glitch/sleep.webp");
+  animation: glitch-sleep 2.7s steps(3, jump-none) infinite;
+}
+
+.glitch[data-anim="caught"] {
+  background-image: url("/assets/img/glitch/caught.webp");
+  animation: glitch-frames 0.9s steps(4, jump-none) 1 forwards;
+}
+
+.glitch[data-anim="pounce"] {
+  --n: 7;
+  background-image: url("/assets/img/glitch/pounce.webp");
+  animation: glitch-frames 1s steps(7, jump-none) 1 forwards;
+}
+
+/* Single poses from one strip: 0 looks left, 1 looks right, 2 over the shoulder, 3 back turned. */
+.glitch[data-anim="look"] {
+  background-image: url("/assets/img/glitch/look.webp");
+  animation: none;
+}
+
+.glitch[data-anim="keyboard"],
+.glitch[data-anim="corrupted"] {
+  background-size: contain;
+  background-position: center bottom;
+  animation: none;
+}
+
+.glitch[data-anim="keyboard"] {
+  background-image: url("/assets/img/glitch/keyboard.webp");
+}
+
+.glitch[data-anim="corrupted"] {
+  background-image: url("/assets/img/glitch/corrupted.webp");
+}
+
+/* The crash: two copies of the picture, cut into bands and pushed sideways,
+   like a monitor losing horizontal sync. */
+.glitch::before,
+.glitch::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  background-color: var(--bg);
+  visibility: hidden;
+}
+
+.glitch.tearing {
+  animation: glitch-jitter 0.14s steps(2) infinite;
+}
+
+.glitch.tearing::before,
+.glitch.tearing::after {
+  visibility: visible;
+}
+
+.glitch.tearing::before {
+  clip-path: inset(14% 0 68% 0);
+  translate: 10px 0;
+  animation: glitch-band-a 0.3s steps(1) infinite;
+}
+
+.glitch.tearing::after {
+  clip-path: inset(62% 0 22% 0);
+  translate: -9px 0;
+  animation: glitch-band-b 0.22s steps(1) infinite;
+}
+
+.glitch.tearing.still,
+.glitch.tearing.still::before,
+.glitch.tearing.still::after {
+  animation: none;
+}
+
+@keyframes glitch-jitter {
+  50% {
+    translate: 3px 0;
+  }
+}
+
+@keyframes glitch-band-a {
+  50% {
+    clip-path: inset(46% 0 36% 0);
+    translate: -12px 0;
+  }
+}
+
+@keyframes glitch-band-b {
+  50% {
+    clip-path: inset(24% 0 60% 0);
+    translate: 8px 0;
+  }
+}

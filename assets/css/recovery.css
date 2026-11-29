@@ -9,12 +9,12 @@
 
 .cmd {
   margin: 0;
-  color: var(--amber-dim);
+  color: var(--fg-dim);
   overflow-wrap: anywhere;
 }
 
 .cmd .said {
-  color: var(--amber);
+  color: var(--fg);
 }
 
 .explain {
@@ -59,11 +59,11 @@
   flex: 1;
   min-width: 0;
   padding: 0.45rem 0.6rem;
-  border: 2px solid var(--amber);
+  border: 2px solid var(--hot);
   background: var(--well);
-  color: var(--amber);
+  color: var(--fg);
   font: inherit;
-  caret-color: var(--amber);
+  caret-color: var(--hot);
 }
 
 .find button {
@@ -74,7 +74,7 @@
   display: block;
   min-height: 1.5em;
   margin-top: 0.4rem;
-  color: var(--amber-dim);
+  color: var(--fg-dim);
 }
 
 /* Glitch. The sprite is 32x32 cells, drawn at 6 screen pixels per cell. */
@@ -92,7 +92,7 @@
   min-height: 2.9em;
   margin: 0;
   padding: 0.35rem 0.75rem;
-  border: 2px solid var(--amber);
+  border: 2px solid var(--hot);
   text-align: center;
 }
 
@@ -105,9 +105,9 @@
   height: 14px;
   translate: -50% 0;
   rotate: 45deg;
-  border: solid var(--amber);
+  border: solid var(--hot);
   border-width: 0 2px 2px 0;
-  background: var(--charcoal);
+  background: var(--bg);
 }
 
 .cat-btn {
@@ -117,32 +117,13 @@
   cursor: pointer;
 }
 
-.cat-btn svg {
-  display: block;
-  width: 192px;
-  height: 192px;
-  filter: drop-shadow(0 0 3px rgba(255, 207, 123, 0.45));
-  animation: idle 2.4s steps(1) infinite;
+.cat-btn .glitch {
+  --glitch-w: 220px;
 }
 
-.cat-btn:hover svg {
-  filter: drop-shadow(0 0 6px rgba(255, 207, 123, 0.7));
-}
-
-@keyframes idle {
-  50% {
-    translate: 0 -6px;
-  }
-}
-
-.cat-btn .dust {
-  animation: dust 1.3s steps(1) infinite;
-}
-
-@keyframes dust {
-  40% {
-    opacity: 0;
-  }
+.cat-btn:hover .glitch:not(.tearing),
+.cat-btn:focus-visible .glitch:not(.tearing) {
+  filter: drop-shadow(0 0 4px rgba(255, 126, 182, 0.55));
 }
 
 .hearts {
@@ -157,18 +138,18 @@
 }
 
 .hearts .on {
-  color: var(--amber);
+  color: var(--hot);
 }
 
 .hearts .off {
-  color: var(--amber-deep);
+  color: var(--fg-deep);
   text-shadow: none;
 }
 
 .hearts .todo {
   display: block;
   margin-top: 0.4rem;
-  color: var(--amber-dim);
+  color: var(--fg-dim);
 }
 
 .halt {
@@ -178,8 +159,8 @@
   place-content: center;
   gap: 0.5rem;
   padding: 1rem;
-  background: var(--charcoal);
-  border: 2px solid var(--amber);
+  background: var(--bg);
+  border: 2px solid var(--hot);
   text-align: center;
 }
 
@@ -216,11 +197,11 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  color: var(--amber-dim);
+  color: var(--fg-dim);
 }
 
 .legend b {
-  color: var(--amber);
+  color: var(--fg);
   font-weight: normal;
 }
 
@@ -239,9 +220,9 @@
   width: var(--cell);
   height: var(--cell);
   padding: 0;
-  border: 1px solid #34322a;
+  border: 1px solid #2c2140;
   background: var(--well);
-  color: var(--amber-dim);
+  color: var(--fg-dim);
   font: 16px/1 var(--mono);
   text-shadow: none;
   cursor: pointer;
@@ -251,24 +232,24 @@
 .cluster[data-kind="toy"],
 .cluster[data-kind="cat"],
 .cluster[data-kind="bad"] {
-  color: var(--amber);
+  color: var(--fg);
 }
 
 .cluster[data-kind="lost"] {
-  background: var(--amber);
-  color: var(--charcoal);
+  background: var(--hot);
+  color: var(--bg);
 }
 
 .cluster.seen[data-kind="lost"] {
-  background: var(--inode);
+  background: var(--cyan);
 }
 
 .cluster.seen:not([data-kind="lost"]) {
-  border-color: var(--amber-deep);
+  border-color: var(--fg-deep);
 }
 
 .cluster[aria-current="true"] {
-  outline: 2px solid var(--amber);
+  outline: 2px solid var(--hot);
   outline-offset: 1px;
 }
 
@@ -276,20 +257,20 @@
 .cluster:focus-visible {
   position: relative;
   z-index: 1;
-  outline: 3px solid var(--inode);
+  outline: 3px solid var(--cyan);
   outline-offset: 1px;
 }
 
 .inspector {
   min-height: 15rem;
   padding: 0.75rem 1rem;
-  border: 2px solid var(--amber);
+  border: 2px solid var(--hot);
 }
 
 .inspector .hex {
   margin: 0 0 0.75rem;
   overflow-x: auto;
-  color: var(--amber-dim);
+  color: var(--fg-dim);
   font: clamp(11px, 3.4vw, 16px) / 1.3 var(--mono);
 }
 
@@ -323,7 +304,7 @@
 
 .tree li::before {
   content: "├── " / "";
-  color: var(--amber-dim);
+  color: var(--fg-dim);
   white-space: pre;
 }
 
@@ -332,7 +313,7 @@
 }
 
 .tree .gone {
-  color: var(--amber-dim);
+  color: var(--fg-dim);
 }
 
 @media (max-width: 54rem) {
@@ -343,6 +324,10 @@
 }
 
 @media (max-width: 25rem) {
+  .cat-btn .glitch {
+    --glitch-w: 184px;
+  }
+
   .map {
     --cell: 26px;
     gap: 2px;
