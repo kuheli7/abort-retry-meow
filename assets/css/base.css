@@ -278,7 +278,7 @@ kbd {
   background: var(--chrome);
 }
 
-.seg-pip.on {
+.seg-pip.lit {
   background: var(--hot);
   box-shadow: 0 0 6px rgba(255, 126, 182, 0.5);
 }

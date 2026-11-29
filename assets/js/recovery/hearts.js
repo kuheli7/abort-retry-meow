@@ -43,7 +43,7 @@ export class Hearts {
     const activePips = count * 2;
     const hearts = SOURCES.map((_, i) => el('span', { class: i < count ? 'on' : 'off', text: '♥' }));
     const pips = Array.from({ length: SEGMENTS }, (_, i) =>
-      el('span', { class: i < activePips ? (this.full ? 'seg-pip done' : 'seg-pip on') : 'seg-pip' }),
+      el('span', { class: i < activePips ? (this.full ? 'seg-pip done' : 'seg-pip lit') : 'seg-pip' }),
     );
     const left = this.todo();
     this.root.replaceChildren(
