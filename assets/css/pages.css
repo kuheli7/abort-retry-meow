@@ -1,0 +1,126 @@
+/* The pages that do exist: the home listing, README, MANUAL and LOSTFND. */
+
+.cmd {
+  margin: 0;
+  color: var(--amber-dim);
+}
+
+.home {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 2rem 3rem;
+  align-items: start;
+}
+
+.home .dir a {
+  text-decoration: none;
+}
+
+.home .dir a:hover,
+.home .dir a:focus-visible {
+  text-decoration: underline;
+}
+
+.dir caption {
+  caption-side: bottom;
+  padding-top: 0.5rem;
+  text-align: left;
+  color: var(--amber-dim);
+}
+
+.tries {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tries li::before {
+  content: "> " / "";
+  color: var(--amber-dim);
+}
+
+.nap {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.nap .says {
+  max-width: 19rem;
+  margin: 0;
+  padding: 0.35rem 0.75rem;
+  border: 2px solid var(--amber);
+  text-align: center;
+}
+
+.nap button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.nap svg {
+  display: block;
+  width: 160px;
+  height: 160px;
+  filter: drop-shadow(0 0 3px rgba(255, 207, 123, 0.45));
+}
+
+.nap .dust {
+  animation: dust 1.3s steps(1) infinite;
+}
+
+@keyframes dust {
+  40% {
+    opacity: 0;
+  }
+}
+
+.keys {
+  border-collapse: collapse;
+}
+
+.keys th,
+.keys td {
+  padding: 0.25rem 1.25rem 0.25rem 0;
+  text-align: left;
+  font-weight: normal;
+  vertical-align: top;
+}
+
+.keys th {
+  white-space: nowrap;
+}
+
+.hoard {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.hoard li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  padding: 0.2rem 0;
+}
+
+.hoard .when {
+  color: var(--amber-dim);
+}
+
+.forget {
+  width: auto;
+}
+
+@media (max-width: 54rem) {
+  .home {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nap {
+    justify-items: start;
+  }
+}

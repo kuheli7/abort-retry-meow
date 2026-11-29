@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>README.TXT · Disk 404</title>
+  <meta name="description" content="What Disk 404 is, every page on it, and how its 404 page works.">
+  <meta name="theme-color" content="#1a1a16">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-vga-9x16.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the text</a>
+
+  <header class="topbar">
+    <span>README.TXT</span>
+    <span><a href="/">C:\</a></span>
+  </header>
+
+  <main id="main" class="screen page">
+    <p class="cmd" aria-hidden="true">C:\&gt; TYPE README.TXT</p>
+    <h1>README.TXT</h1>
+
+    <section aria-labelledby="what">
+      <h2 id="what">What this is</h2>
+      <p>
+        Disk 404 is a small website made to look like an IBM PC clone from about 1987, with an amber monitor.
+        Its main page is the one you get when a page is missing. There, the old MS-DOS error
+        <q>Abort, Retry, Fail?</q> becomes three real ways out, and Glitch the cat helps you dig through the disk.
+      </p>
+    </section>
+
+    <section aria-labelledby="pages">
+      <h2 id="pages">Every page on this disk</h2>
+      <ul>
+        <li><a href="/">C:\</a> - the home page and the file listing</li>
+        <li><a href="/readme/">README.TXT</a> - this page</li>
+        <li><a href="/manual/">MANUAL.TXT</a> - every key and what the symbols mean</li>
+        <li><a href="/lostfnd/">LOSTFND</a> - every address you have lost here</li>
+      </ul>
+      <p>Anything else is the 404 page. Try <a href="/ghost">/ghost</a>.</p>
+    </section>
+
+    <section aria-labelledby="how">
+      <h2 id="how">How the 404 works</h2>
+      <p>
+        The site is hosted on GitHub Pages. When an address doesn't match a file, Pages sends
+        <code>404.html</code> with a real <code>404 Not Found</code> status, at any depth. Nothing redirects.
+        The page works with scripts turned off: the text and the three ways out are plain HTML.
+      </p>
+      <p>
+        With scripts on, it guesses the closest real page from the words in the address, builds a disk
+        map from the address (the same address always gives the same disk), and lets you pet the cat.
+        It remembers your visits and lost addresses in this browser only. Nothing is sent anywhere.
+      </p>
+    </section>
+
+    <section aria-labelledby="credits">
+      <h2 id="credits">Credits</h2>
+      <ul>
+        <li>Fonts: IBM VGA 9x16 and IBM BIOS from VileR's Ultimate Oldschool PC Font Pack (<a href="https://int10h.org/oldschool-pc-fonts/">int10h.org</a>), CC BY-SA 4.0.</li>
+        <li>Code written with help from Claude Code, an AI coding assistant.</li>
+        <li>Made for haX.baby's 404 Hackathon.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="keybar">
+    <a href="/">C:\ Home</a>
+    <a href="/manual/">Manual &amp; keys</a>
+    <a href="/lostfnd/">Lost &amp; found</a>
+  </footer>
+</body>
+</html>

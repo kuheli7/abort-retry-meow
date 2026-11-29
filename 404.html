@@ -1,4 +1,117 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>404 — File not found</title><link rel="icon" href="/favicon.svg"></head>
-<body style="background:#1a1a16;color:#ffcf7b;font-family:monospace"><main><h1>File not found</h1><p>GLITCH-404-MARKER: this page does not exist.</p><p><a style="color:#9dff7a" href="/">Abort: go to C:\ (home)</a></p></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>File not found (404) · Disk 404</title>
+  <meta name="description" content="This page isn't on the disk. Go home, open the closest page, or help Glitch the cat dig through drive A: for it.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1a1a16">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-vga-9x16.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-bios.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/recovery.css">
+  <script type="module" src="/assets/js/pages/404.js"></script>
+</head>
+<body>
+  <a class="skip" href="#ways-out">Skip to the ways out</a>
+
+  <header class="topbar">
+    <span>GLITCH DISK RECOVERY 1.04</span>
+    <span>DRIVE A: · DISK 404</span>
+  </header>
+
+  <main id="main" class="screen">
+    <div class="recovery">
+      <div>
+        <p class="cmd" id="cmd" aria-hidden="true">C:\&gt; TYPE <span class="said" data-dos-path>C:\???.HTM</span></p>
+        <h1>File not found (404)</h1>
+        <p class="explain">
+          There is no page at <code data-path>this address</code> on this disk.
+          It may have moved, or there may be a typo in the address.
+          Glitch, the cat who lives in this computer, has been sleeping on the disk again.
+        </p>
+
+        <p class="arf" id="ways-out">Abort, Retry, Fail?<span class="cursor" aria-hidden="true"></span></p>
+        <ul class="options">
+          <li>
+            <a class="opt" href="/"><kbd>A</kbd><span>Abort</span><span class="why">go to the home page</span></a>
+          </li>
+          <li>
+            <a class="opt" id="retry" href="/readme/"><kbd>R</kbd><span>Retry</span><span class="why">open README.TXT, a map of every page here</span></a>
+          </li>
+          <li>
+            <a class="opt" id="fail" href="#tree"><kbd>F</kbd><span>Fail</span><span class="why">see what is still on the disk</span></a>
+          </li>
+        </ul>
+        <button class="opt back" id="back" type="button" hidden><kbd>B</kbd><span>Back</span><span class="why">to the page you came from</span></button>
+
+        <form class="find" id="find" role="search" hidden>
+          <label for="q">Looking for something? Type a word and press Enter.</label>
+          <div class="row">
+            <input id="q" name="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help, about, home…">
+            <button class="opt" type="submit">Go</button>
+          </div>
+          <output id="hint" for="q"></output>
+        </form>
+      </div>
+
+      <figure class="cat" id="cat" hidden>
+        <p class="says" id="says">Play with me and I can fix it. Maybe.</p>
+        <button class="cat-btn" id="pet" type="button" aria-label="Pet Glitch"><svg id="sprite" xmlns="http://www.w3.org/2000/svg"></svg></button>
+        <figcaption class="hearts" id="hearts"></figcaption>
+        <div class="halt" id="halt" hidden>
+          <p>Internal stack overflow<br>System halted</p>
+          <p class="dim">(Glitch purred too hard.)</p>
+          <button class="opt" id="reboot" type="button">Reboot the cat</button>
+        </div>
+      </figure>
+    </div>
+
+    <section class="disk" id="disk" aria-labelledby="disk-title" hidden>
+      <header>
+        <h2 id="disk-title">DRIVE A: · 80 CLUSTERS</h2>
+        <p>
+          Your page came apart while Glitch napped on it. Three pieces of the address are still
+          on the disk, shown as <b>?</b>. Pick a cluster to look inside it, with a click, a tap,
+          or the arrow keys and Enter.
+        </p>
+        <ul class="legend" aria-label="What the symbols mean">
+          <li><b>?</b> lost piece</li>
+          <li><b>▓</b> file</li>
+          <li><b>☻</b> Glitch</li>
+          <li><b>B</b> bad sector</li>
+          <li><b>·</b> free</li>
+        </ul>
+      </header>
+      <div class="map" id="map" role="group" aria-label="Clusters on drive A"></div>
+      <div class="inspector" id="inspector" aria-live="polite">
+        <h3>NO CLUSTER SELECTED</h3>
+        <p class="dim">Pick a cluster on the map to read it.</p>
+      </div>
+      <div class="box recovered chkdsk" id="chkdsk" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="tree" id="tree" aria-labelledby="tree-title">
+      <h2 id="tree-title">TREE A:\ · WHAT STILL OPENS</h2>
+      <ul>
+        <li><a href="/">INDEX.HTM</a><span class="dim">the home page</span></li>
+        <li><a href="/readme/">README.TXT</a><span class="dim">what this disk is</span></li>
+        <li><a href="/manual/">MANUAL.TXT</a><span class="dim">Glitch's manual and every key</span></li>
+        <li><a href="/lostfnd/">LOSTFND\</a><span class="dim">every address you lost here</span></li>
+        <li class="gone"><span>???.HTM</span><span>the page you wanted (not on this disk)</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="keybar">
+    <a href="/"><kbd>A</kbd>Home</a>
+    <a href="/readme/">README</a>
+    <a href="/manual/">Manual &amp; keys</a>
+    <a href="/lostfnd/">Lost &amp; found</a>
+  </footer>
+
+  <p class="sr-only" id="live" aria-live="polite"></p>
+</body>
+</html>

@@ -1,4 +1,70 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>C:\ — Glitch's disk</title><link rel="icon" href="/favicon.svg"></head>
-<body style="background:#1a1a16;color:#ffcf7b;font-family:monospace"><main><h1>C:\&gt; working directory</h1><p>Disk is being built. Try a <a style="color:#9dff7a" href="/ghost">missing page</a>.</p></main></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C:\ · Disk 404</title>
+  <meta name="description" content="An amber-screen PC from about 1987, with a cat called Glitch living in it. Its 404 page is the main event.">
+  <meta name="theme-color" content="#1a1a16">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-vga-9x16.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/recovery.css">
+  <link rel="stylesheet" href="/assets/css/pages.css">
+  <script type="module" src="/assets/js/pages/home.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the listing</a>
+
+  <header class="topbar">
+    <span>DISK 404</span>
+    <span>C:\ · GLITCH'S COMPUTER</span>
+  </header>
+
+  <main id="main" class="screen" tabindex="-1">
+    <div class="home">
+      <div>
+        <p class="cmd" aria-hidden="true">C:\&gt; DIR</p>
+        <h1>Disk 404</h1>
+        <p>
+          An amber-screen PC from about 1987. A small black cat called Glitch lives in it,
+          and sleeps on whatever is warm. Usually that is the disk.
+        </p>
+
+        <table class="dir">
+          <caption>5 File(s) &nbsp; 404 bytes free</caption>
+          <thead class="sr-only">
+            <tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Size</th><th scope="col">Date</th><th scope="col">What it is</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="/readme/">README</a></td><td>TXT</td><td class="num">1,987</td><td>11-29-87</td><td class="dim">what this disk is</td></tr>
+            <tr><td><a href="/manual/">MANUAL</a></td><td>TXT</td><td class="num">4,040</td><td>11-29-87</td><td class="dim">Glitch's manual</td></tr>
+            <tr><td><a href="/lostfnd/">LOSTFND</a></td><td>&lt;DIR&gt;</td><td class="num"></td><td>11-29-87</td><td class="dim">lost and found</td></tr>
+            <tr><td><a href="/ghost">GHOST</a></td><td>HTM</td><td class="num">0</td><td>11-29-87</td><td class="dim">empty. try it.</td></tr>
+            <tr><td><a href="/cat/">CAT</a></td><td>&lt;DIR&gt;</td><td class="num"></td><td>11-29-87</td><td class="dim">Glitch's folder</td></tr>
+          </tbody>
+        </table>
+
+        <h2>The fun is in what isn't here</h2>
+        <p>Go to any address that doesn't exist and Glitch will try to dig it back out of drive A:. Some to try:</p>
+        <ul class="tries">
+          <li><a href="/ghost">/ghost</a></li>
+          <li><a href="/deep/lost/page">/deep/lost/page</a></li>
+          <li><a href="/manaul">/manaul</a> <span class="dim">(a typo, on purpose)</span></li>
+        </ul>
+      </div>
+
+      <figure class="nap" id="cat" hidden>
+        <p class="says" id="says">zzz</p>
+        <button id="pet" type="button" aria-label="Wake Glitch"><svg id="sprite" xmlns="http://www.w3.org/2000/svg"></svg></button>
+      </figure>
+    </div>
+  </main>
+
+  <footer class="keybar">
+    <a href="/readme/">README</a>
+    <a href="/manual/">Manual &amp; keys</a>
+    <a href="/lostfnd/">Lost &amp; found</a>
+  </footer>
+</body>
+</html>
