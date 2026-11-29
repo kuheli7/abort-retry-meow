@@ -31,8 +31,8 @@ export class Hearts {
     const chainsLeft = CHAIN_IDS.filter((id) => !this.earned.has(id)).length;
     const left = [];
     if (!this.earned.has('pet')) left.push('pet Glitch');
-    if (chainsLeft) left.push(`find ${chainsLeft} lost ${chainsLeft === 1 ? 'piece' : 'pieces'} on the disk`);
-    if (!this.earned.has('toy')) left.push("find Glitch's mouse");
+    if (chainsLeft) left.push(`find ${chainsLeft} ?`);
+    if (!this.earned.has('toy')) left.push('catch the mouse');
     return left;
   }
 
@@ -41,10 +41,10 @@ export class Hearts {
     const left = this.todo();
     this.root.replaceChildren(
       el('span', { class: 'row', 'aria-hidden': 'true' }, hearts),
-      el('span', { class: 'sr-only', text: `${this.earned.size} of ${SOURCES.length} hearts.` }),
+      el('span', { class: 'sr-only', text: `${this.earned.size} of ${SOURCES.length} hearts. ${left.join(', ').replace('?', 'address pieces marked with question marks')}` }),
       el('span', {
-        class: 'todo',
-        text: left.length ? `To fix it: ${left.join(' · ')}.` : 'All five. Glitch fixed it. Sort of.',
+        class: 'todo', 'aria-hidden': 'true',
+        text: left.length ? left.join(' · ') : 'All five. Disk recovered.',
       }),
     );
   }

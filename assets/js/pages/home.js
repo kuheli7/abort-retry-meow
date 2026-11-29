@@ -1,23 +1,59 @@
-// The home page: Glitch asleep on the warm part of the screen. A click wakes them for a moment.
-
-import { $ } from '../lib/dom.js';
+import { $, el, announce } from '../lib/dom.js';
 import { Cat, preloadStrips } from '../glitch/cat.js';
+import { lostList, forgetAll } from '../lib/store.js';
+import { chkName } from '../recovery/chkdsk.js';
 
-const figure = $('#cat');
 const cat = new Cat($('#sprite'));
-const says = $('#says');
-let timer = 0;
-
 cat.setMood('sleep');
-figure.hidden = false;
 preloadStrips();
 
-$('#pet').addEventListener('click', () => {
+const pet = $('#pet');
+pet.hidden = false;
+let timer;
+pet.addEventListener('click', () => {
   clearTimeout(timer);
   cat.setMood('happy');
-  says.textContent = "go and break a link. I'll be here.";
+  $('#says').textContent = 'prrrt.';
   timer = setTimeout(() => {
     cat.setMood('sleep');
-    says.textContent = 'zzz';
+    $('#says').textContent = 'zzz';
   }, 2600);
 });
+
+const list = $('#hoard');
+const forget = $('#forget');
+const formatDate = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' });
+
+function diskLabel(item) {
+  const target = new URL(location.origin);
+  // Assigning the pathname keeps even a double-slash address on this disk.
+  const href = String(item.href ?? item.path);
+  const split = href.indexOf('?');
+  target.pathname = split < 0 ? href : href.slice(0, split);
+  target.search = split < 0 ? '' : href.slice(split);
+  const date = new Date(item.at);
+  return el('li', {}, [
+    el('span', { text: chkName(item.no) }),
+    el('a', { href: target.href, text: item.path }),
+    Number.isNaN(date.getTime()) ? null : el('time', { datetime: date.toISOString(), text: formatDate.format(date) }),
+  ]);
+}
+
+function showLost() {
+  const lost = lostList();
+  list.replaceChildren(...lost.map(diskLabel));
+  list.hidden = !lost.length;
+  forget.hidden = !lost.length;
+  $('#empty').hidden = Boolean(lost.length);
+}
+
+forget.addEventListener('click', () => {
+  forgetAll();
+  showLost();
+  $('#lost-title').focus();
+  announce('Addresses and visits forgotten.');
+});
+
+showLost();
+addEventListener('pageshow', showLost);
+addEventListener('storage', showLost);

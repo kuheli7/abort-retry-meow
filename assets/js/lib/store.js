@@ -1,6 +1,4 @@
-// Everything Glitch remembers lives in one localStorage key, on this device only.
-// Storage can be blocked (private modes, strict settings); then the disk simply forgets.
-
+// Glitch remembers the last twelve addresses in this browser.
 const KEY = 'disk404';
 
 function load() {
@@ -15,43 +13,42 @@ function save(data) {
   try {
     localStorage.setItem(KEY, JSON.stringify(data));
   } catch {
-    /* blocked or full: nothing to do */
+    // The current visit still works when browser storage is unavailable.
   }
 }
 
-export function get(key, fallback) {
-  const value = load()[key];
-  return value === undefined ? fallback : value;
-}
-
-export function set(key, value) {
-  const data = load();
-  data[key] = value;
-  save(data);
-}
-
-/** Counts visits to the 404 screen and returns the new total. */
 export function countVisit() {
-  const visits = get('visits', 0) + 1;
-  set('visits', visits);
-  return visits;
+  const data = load();
+  data.visits = (Number(data.visits) || 0) + 1;
+  save(data);
+  return data.visits;
 }
 
-/** Keeps the last 12 lost addresses, newest first. */
-export function rememberLost(path) {
-  const list = get('lost', []).filter((item) => item.path !== path);
-  list.unshift({ path, at: new Date().toISOString() });
-  set('lost', list.slice(0, 12));
+function entries(data) {
+  if (!Array.isArray(data.lost)) return [];
+  // Older disks numbered their labels from oldest to newest at display time.
+  return data.lost.map((item, index) => ({ no: data.lost.length - index - 1, ...item }));
+}
+
+export function rememberLost(path, href = path) {
+  const data = load();
+  const list = entries(data);
+  const previous = list.find((item) => (item.href ?? item.path) === href);
+  const no = previous?.no ?? 1 + Math.max(-1, ...list.map((item) => item.no));
+  const record = { no, path, href, at: new Date().toISOString() };
+  data.lost = [record, ...list.filter((item) => item !== previous)].slice(0, 12);
+  save(data);
+  return record;
 }
 
 export function lostList() {
-  return get('lost', []);
+  return entries(load());
 }
 
 export function forgetAll() {
   try {
     localStorage.removeItem(KEY);
   } catch {
-    /* nothing stored */
+    // Storage may be disabled.
   }
 }

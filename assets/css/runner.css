@@ -1,0 +1,89 @@
+.mouse-away #pet {
+  visibility: hidden;
+}
+
+.mouse-runner,
+.mouse-target {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.mouse-runner {
+  width: clamp(76px, 12vw, 112px);
+  aspect-ratio: 112 / 104;
+}
+
+.mouse-runner::after {
+  --frames: 8;
+  --speed: 0.52s;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--strip) left top / calc(var(--frames) * 100%) 100% no-repeat;
+  transform: scaleX(var(--facing, 1));
+  animation: runner-frames var(--speed) steps(var(--frames), jump-none) infinite;
+}
+
+@keyframes runner-frames {
+  to { background-position-x: 100%; }
+}
+
+.mouse-runner[data-pose="idle"]::after {
+  --strip: url("/assets/img/runner/idle.webp");
+  --frames: 4;
+  --speed: 1.2s;
+}
+
+.mouse-runner[data-pose="run"]::after { --strip: url("/assets/img/runner/run.webp"); }
+.mouse-runner[data-pose="runup"]::after { --strip: url("/assets/img/runner/runup.webp"); }
+.mouse-runner[data-pose="rundown"]::after { --strip: url("/assets/img/runner/rundown.webp"); }
+
+.mouse-runner[data-pose="pounce"]::after {
+  --strip: url("/assets/img/runner/pounce.webp");
+  --frames: 7;
+  --speed: 0.4s;
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+}
+
+.mouse-runner[data-pose="caught"]::after {
+  --strip: url("/assets/img/runner/caught.webp");
+  --frames: 4;
+  --speed: 0.6s;
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mouse-runner[data-pose="caught"]::after { background-position-x: 100%; }
+}
+
+/* A two-button serial mouse with a bent cord. */
+.mouse-target {
+  width: 18px;
+  height: 24px;
+  margin: -12px 0 0 -9px;
+  border: 2px solid var(--ink);
+  border-radius: 5px 5px 8px 8px;
+  background:
+    linear-gradient(var(--ink), var(--ink)) center top / 2px 8px no-repeat,
+    linear-gradient(var(--ink), var(--ink)) center 8px / 100% 2px no-repeat,
+    var(--cyan);
+  box-shadow: 0 0 0 1px var(--cyan);
+}
+
+.mouse-target::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  bottom: 100%;
+  width: 9px;
+  height: 9px;
+  border: solid var(--cyan);
+  border-width: 2px 0 0 2px;
+  border-top-left-radius: 4px;
+}

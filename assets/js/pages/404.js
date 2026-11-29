@@ -2,10 +2,11 @@
 // this adds the guess, Glitch, the disk and the keys.
 
 import { $, el, announce, reducedMotion, isTyping, hasModifier } from '../lib/dom.js';
-import { countVisit, rememberLost, lostList } from '../lib/store.js';
+import { countVisit, rememberLost } from '../lib/store.js';
 import { guessRoute, toDosPath, displayPath } from '../core/guess.js';
 import { buildDisk } from '../core/disk.js';
 import { Cat, preloadStrips } from '../glitch/cat.js';
+import { runMouse } from '../glitch/mouse.js';
 import { LINES, pick } from '../glitch/lines.js';
 import { SectorMap } from '../recovery/sectors.js';
 import { Inspector } from '../recovery/inspector.js';
@@ -15,7 +16,7 @@ import { renderChkdsk } from '../recovery/chkdsk.js';
 const path = location.pathname;
 const shown = displayPath(path + location.search);
 const visits = countVisit();
-rememberLost(shown);
+const lostFile = rememberLost(shown, location.pathname + location.search);
 const guess = guessRoute(path);
 
 /* ---------- the words on screen ---------- */
@@ -25,9 +26,7 @@ for (const node of document.querySelectorAll('[data-dos-path]')) node.textConten
 
 const retry = $('#retry');
 retry.href = guess.route.path;
-$('.why', retry).textContent = guess.word
-  ? `open ${guess.route.name}, the closest page to “${guess.word}”`
-  : `open ${guess.route.name}, a map of every page here`;
+$('.why', retry).textContent = guess.route.name;
 
 const back = $('#back');
 const cameFromHere = (() => {
@@ -54,8 +53,8 @@ query.addEventListener('input', () => {
   if (!text) return (hint.textContent = '');
   const found = guessFor(text);
   hint.textContent = found.word
-    ? `Closest page: ${found.route.name} (${found.route.title}). Enter opens it.`
-    : `Nothing close to “${text}”. Enter opens README.TXT, which lists every page.`;
+    ? `${found.route.name} · ${found.route.title}`
+    : `No match. Try ${found.route.name}.`;
 });
 find.addEventListener('submit', (event) => {
   event.preventDefault();
@@ -79,9 +78,10 @@ say(visits > 1 ? LINES.again : LINES.hello);
 
 let pets = [];
 let crashed = false;
+let chasing = false;
 
 petButton.addEventListener('click', () => {
-  if (crashed) return;
+  if (crashed || chasing) return;
   const now = performance.now();
   pets = pets.filter((time) => now - time < 3000);
   pets.push(now);
@@ -117,10 +117,12 @@ let pointerX = 0;
 addEventListener(
   'pointermove',
   (event) => {
+    if (chasing) return;
     pointerX = event.clientX;
     if (!frame) {
       frame = requestAnimationFrame(() => {
         frame = 0;
+        if (chasing) return;
         cat.lookAt(pointerX);
         stir();
       });
@@ -136,6 +138,7 @@ let napping = false;
 
 function stir() {
   clearTimeout(dozeTimer);
+  if (chasing) return;
   if (cat.mood === 'sleep' && !napping) {
     cat.setMood('happy', 900);
     say(LINES.woke);
@@ -150,7 +153,7 @@ function stir() {
 for (const type of ['keydown', 'pointerdown', 'scroll']) addEventListener(type, stir, { passive: true });
 stir();
 document.addEventListener('focusin', (event) => {
-  if (event.target instanceof HTMLElement && event.target !== petButton) cat.lookAtElement(event.target);
+  if (!chasing && event.target instanceof HTMLElement && event.target !== petButton) cat.lookAtElement(event.target);
 });
 
 /* ---------- the disk ---------- */
@@ -160,30 +163,51 @@ disk.hidden = false;
 
 const hearts = new Hearts($('#hearts'), {
   onFull() {
-    const lost = lostList();
-    renderChkdsk($('#chkdsk'), { path: shown, route: guess.route, fileNo: Math.max(0, lost.length - 1) });
+    renderChkdsk($('#chkdsk'), { path: shown, route: guess.route, fileNo: lostFile.no });
     cat.setMood('happy', 2400);
     say(LINES.full);
     announce(`All five hearts. CHKDSK put your address back together. The closest real page is ${guess.route.name}.`);
   },
 });
 
-const inspector = new Inspector($('#inspector'));
+const inspector = new Inspector($('#inspector'), {
+  onRunMouse(event) {
+    if (crashed) return announce('Reboot Glitch to run MOUSE.COM.');
+    if (chasing) return;
+    chasing = true;
+    clearTimeout(dozeTimer);
+    say(LINES.toy);
+    announce('Mouse driver loaded. Glitch follows your pointer or keyboard focus. Escape recalls them.');
+    runMouse(event, figure, {
+      onCatch() {
+        say('caught it!');
+        if (!hearts.full) announce('Glitch caught the mouse.');
+        hearts.earn('toy');
+      },
+      onReturn(caught) {
+        chasing = false;
+        cat.setMood(caught ? 'happy' : 'neutral', caught ? 900 : 0);
+        if (!caught) say('back in my sector.');
+        stir();
+      },
+    });
+  },
+});
 const map = new SectorMap($('#map'), buildDisk(shown), { onSelect });
 
 function onSelect(cell, button) {
   inspector.show(cell);
-  cat.lookAtElement(button);
-  map.mark(cell.index);
+  if (!chasing) cat.lookAtElement(button);
   if (crashed) return;
+  map.mark(cell.index);
   if (cell.kind === 'lost') {
     const fresh = hearts.earn(`chain${cell.chain}`);
+    if (hearts.full) return;
     cat.setMood(fresh ? 'excited' : 'happy', 1200);
     say(fresh ? LINES.lost : LINES.lostAgain);
   } else if (cell.kind === 'toy') {
-    hearts.earn('toy');
-    cat.setMood('excited', 1400);
-    say(LINES.toy);
+    cat.setMood('confused', 900);
+    say('did that file squeak?');
   } else if (cell.kind === 'cat') {
     cat.setMood('confused', 1400);
     say(LINES.cat);
@@ -206,7 +230,7 @@ function openDisk(event) {
 
 const fail = $('#fail');
 fail.href = '#disk';
-$('.why', fail).textContent = 'let Glitch dig through the disk for your page';
+$('.why', fail).textContent = 'disk map';
 fail.addEventListener('click', openDisk);
 
 /* ---------- keys: the DOS letters still work ---------- */
@@ -242,6 +266,7 @@ function keyboardNap() {
   const wake = () => {
     napping = false;
     error.textContent = 'Bad command or file name';
+    if (crashed || chasing || cat.mood !== 'keyboard') return;
     cat.setMood('happy', 1600);
     say(LINES.keyboard);
   };

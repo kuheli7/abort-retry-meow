@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/recovery.css">
   <link rel="stylesheet" href="/assets/css/glitch.css">
+  <link rel="stylesheet" href="/assets/css/runner.css">
   <link rel="preload" href="/assets/img/glitch/idle.webp" as="image" type="image/webp">
   <script type="module" src="/assets/js/pages/404.js"></script>
 </head>
@@ -28,32 +29,30 @@
     <div class="recovery">
       <div>
         <p class="cmd" id="cmd" aria-hidden="true">C:\&gt; TYPE <span class="said" data-dos-path>C:\???.HTM</span></p>
-        <h1>File not found (404)</h1>
+        <h1><span class="error-code">404</span> File not found</h1>
         <p class="explain">
-          There is no page at <code data-path>this address</code> on this disk.
-          It may have moved, or there may be a typo in the address.
-          Glitch, the cat who lives in this computer, has been sleeping on the disk again.
+          Nothing at <code data-path>this address</code>. Glitch sat on the disk again.
         </p>
 
         <p class="arf" id="ways-out">Abort, Retry, Fail?<span class="cursor" aria-hidden="true"></span></p>
         <ul class="options">
           <li>
-            <a class="opt" href="/"><kbd>A</kbd><span>Abort</span><span class="why">go to the home page</span></a>
+            <a class="opt" href="/"><kbd>A</kbd><span>Abort</span><span class="why">Home</span></a>
           </li>
           <li>
-            <a class="opt" id="retry" href="/readme/"><kbd>R</kbd><span>Retry</span><span class="why">open README.TXT, a map of every page here</span></a>
+            <a class="opt" id="retry" href="/#about"><kbd>R</kbd><span>Retry</span><span class="why">README.TXT</span></a>
           </li>
           <li>
-            <a class="opt" id="fail" href="#tree"><kbd>F</kbd><span>Fail</span><span class="why">see what is still on the disk</span></a>
+            <a class="opt" id="fail" href="/#play"><kbd>F</kbd><span>Fail</span><span class="why">Recovery guide</span></a>
           </li>
         </ul>
-        <button class="opt back" id="back" type="button" hidden><kbd>B</kbd><span>Back</span><span class="why">to the page you came from</span></button>
+        <button class="opt back" id="back" type="button" hidden><kbd>B</kbd><span>Back</span><span class="why">Previous page</span></button>
 
         <form class="find" id="find" role="search" hidden>
-          <label for="q">Looking for something? Type a word and press Enter.</label>
+          <label class="sr-only" for="q">Search this disk</label>
           <div class="row">
-            <input id="q" name="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="help, about, home…">
-            <button class="opt" type="submit">Go</button>
+            <input id="q" name="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search the disk…">
+            <button class="opt" type="submit">Find</button>
           </div>
           <output id="hint" for="q"></output>
         </form>
@@ -74,11 +73,7 @@
     <section class="disk" id="disk" aria-labelledby="disk-title" hidden>
       <header>
         <h2 id="disk-title">DRIVE A: · 80 CLUSTERS</h2>
-        <p>
-          Your page came apart while Glitch napped on it. Three pieces of the address are still
-          on the disk, shown as <b>?</b>. Pick a cluster to look inside it, with a click, a tap,
-          or the arrow keys and Enter.
-        </p>
+        <p class="dim">Tap a cluster, or use arrow keys and Enter.</p>
         <ul class="legend" aria-label="What the symbols mean">
           <li><b>?</b> lost piece</li>
           <li><b>▓</b> file</li>
@@ -89,29 +84,19 @@
       </header>
       <div class="map" id="map" role="group" aria-label="Clusters on drive A"></div>
       <div class="inspector" id="inspector" aria-live="polite">
-        <h3>NO CLUSTER SELECTED</h3>
-        <p class="dim">Pick a cluster on the map to read it.</p>
+        <p class="dim">Select a cluster to read it.</p>
       </div>
       <div class="box recovered chkdsk" id="chkdsk" aria-live="polite" hidden></div>
     </section>
 
-    <section class="tree" id="tree" aria-labelledby="tree-title">
-      <h2 id="tree-title">TREE A:\ · WHAT STILL OPENS</h2>
-      <ul>
-        <li><a href="/">INDEX.HTM</a><span class="dim">the home page</span></li>
-        <li><a href="/readme/">README.TXT</a><span class="dim">what this disk is</span></li>
-        <li><a href="/manual/">MANUAL.TXT</a><span class="dim">Glitch's manual and every key</span></li>
-        <li><a href="/lostfnd/">LOSTFND\</a><span class="dim">every address you lost here</span></li>
-        <li class="gone"><span>???.HTM</span><span>the page you wanted (not on this disk)</span></li>
-      </ul>
-    </section>
   </main>
 
   <footer class="keybar">
     <a href="/"><kbd>A</kbd>Home</a>
-    <a href="/readme/">README</a>
-    <a href="/manual/">Manual &amp; keys</a>
-    <a href="/lostfnd/">Lost &amp; found</a>
+    <a href="/#play">How to play</a>
+    <a href="/#keys">Keys</a>
+    <a href="/#lost">Lost &amp; found</a>
+    <a href="/#about">Credits</a>
   </footer>
 
   <p class="sr-only" id="live" aria-live="polite"></p>

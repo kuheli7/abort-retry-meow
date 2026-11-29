@@ -1,134 +1,100 @@
-/* The pages that do exist: the home listing, README, MANUAL and LOSTFND. */
-
-.cmd {
-  margin: 0;
-  color: var(--fg-dim);
-}
-
+.desk { max-width: 60rem; }
 .home {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: 2rem 3rem;
-  align-items: start;
+  grid-template-columns: 1fr minmax(13rem, 20rem);
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem 0 3rem;
 }
-
-.home .dir a {
+.intro h1 { font-size: clamp(2.25rem, 5vw, 4rem); margin: 0 0 1rem; }
+.intro > p:first-of-type { font-size: 1.3rem; }
+.boot {
+  display: inline-block;
+  padding: .65rem 1.25rem;
+  background: var(--hot);
+  color: var(--ink);
+  box-shadow: 4px 4px var(--fg-deep);
+  font-family: var(--chunky);
   text-decoration: none;
 }
+.boot:hover { background: var(--cyan); }
+.tries { margin: 1.4rem 0 0; color: var(--fg-dim); }
+.tries a { display: inline-block; }
 
-.home .dir a:hover,
-.home .dir a:focus-visible {
-  text-decoration: underline;
-}
-
-.dir caption {
-  caption-side: bottom;
-  padding-top: 0.5rem;
-  text-align: left;
-  color: var(--fg-dim);
-}
-
-.tries {
+/* The shutter, label and write-protect notch form the recovery floppy. */
+.floppy {
+  position: relative;
   margin: 0;
-  padding: 0;
-  list-style: none;
+  width: 100%;
+  aspect-ratio: 1.04;
+  border: 3px solid var(--hot);
+  background: #39243e;
+  box-shadow: 6px 6px var(--fg-deep);
+  clip-path: polygon(0 0, 93% 0, 100% 7%, 100% 100%, 0 100%);
 }
-
-.tries li::before {
-  content: "> " / "";
-  color: var(--fg-dim);
+.floppy::after {
+  content: "";
+  position: absolute;
+  bottom: 4%;
+  right: 3%;
+  width: 4%;
+  aspect-ratio: 1;
+  background: var(--ink);
 }
-
-.nap {
-  display: grid;
-  justify-items: center;
-  gap: 0.75rem;
-  margin: 0;
+.shutter {
+  position: relative;
+  margin: 0 auto;
+  width: 52%;
+  height: 28%;
+  background: var(--fg-dim);
+  border: 3px solid var(--ink);
+  border-top: 0;
 }
-
-.nap .says {
-  max-width: 19rem;
-  margin: 0;
-  padding: 0.35rem 0.75rem;
-  border: 2px solid var(--hot);
-  text-align: center;
+.shutter::after {
+  content: "";
+  position: absolute;
+  inset: 12% 12% 12% 66%;
+  background: var(--ink);
 }
-
-.nap button {
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-}
-
-.nap .glitch {
-  --glitch-w: 200px;
-}
-
-.nap button:hover .glitch,
-.nap button:focus-visible .glitch {
-  filter: drop-shadow(0 0 4px rgba(255, 126, 182, 0.55));
-}
-
-.keys {
-  border-collapse: collapse;
-}
-
-.keys th,
-.keys td {
-  padding: 0.25rem 1.25rem 0.25rem 0;
-  text-align: left;
-  font-weight: normal;
-  vertical-align: top;
-}
-
-.keys th {
-  white-space: nowrap;
-}
-
-.hoard {
-  margin: 0 0 1rem;
-  padding: 0;
-  list-style: none;
-}
-
-.hoard li {
+.sticker {
+  position: absolute;
+  inset: 35% 10% 6%;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.25rem;
-  padding: 0.2rem 0;
+  flex-direction: column;
+  border: 2px solid var(--hot);
+  background: var(--bg);
 }
-
-.hoard .when {
-  color: var(--fg-dim);
+.disk-label {
+  padding: .1rem .5rem;
+  color: var(--ink);
+  background: var(--hot);
 }
-
-.forget {
-  width: auto;
-}
-
-@media (max-width: 54rem) {
-  .home {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .nap {
-    justify-items: start;
-  }
-}
-
-/* A phone is narrower than an 80-column screen: drop the dates, let the notes wrap. */
-@media (max-width: 30rem) {
-  .dir th,
-  .dir td {
-    padding-right: 0.75rem;
-  }
-
-  .dir tr > :nth-child(4) {
-    display: none;
-  }
-
-  .dir td.dim {
-    white-space: normal;
-  }
+.nap { position: relative; min-height: 0; flex: 1; display: grid; place-items: center; }
+.nap .glitch { width: auto; height: 100%; max-width: 75%; }
+.nap button { position: absolute; inset: 0; width: 100%; border: 0; background: transparent; cursor: pointer; }
+.nap .says { position: absolute; top: .1rem; right: .4rem; color: var(--cyan); pointer-events: none; }
+.directory, .keys, .tiles, .hoard { margin: 0; padding: 0; list-style: none; }
+.directory { display: flex; flex-wrap: wrap; border-block: 2px solid var(--bezel); }
+.directory a { flex: 1 0 auto; padding: .65rem .85rem; text-align: center; }
+.desk section { padding: 1.75rem 0; border-bottom: 1px dashed var(--bezel); scroll-margin-top: 1rem; }
+.desk section > :last-child { margin-bottom: 0; }
+.tiles, .hoard { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .75rem; }
+.tiles li { display: grid; align-content: center; gap: .35rem; padding: .75rem 1rem; border: 1px solid var(--fg-deep); background: var(--well); }
+.tiles b { font: 2rem/1 var(--mono); color: var(--hot); }
+.tiles + p { margin: .7rem 0 0; }
+.hoard li { padding: .7rem .85rem; border: 2px solid var(--fg-dim); border-top-width: .45rem; display: grid; gap: .25rem; }
+.hoard time { color: var(--fg-dim); }
+.hoard a { overflow-wrap: anywhere; }
+.forget { width: auto; margin-top: 1rem; }
+.keys { display: flex; flex-wrap: wrap; gap: .75rem 1.4rem; }
+.keys li { white-space: nowrap; }
+.keys kbd { display: inline-block; border-bottom: 2px solid var(--fg-deep); }
+summary { width: fit-content; color: var(--cyan); cursor: pointer; }
+details li + li { margin-top: .4rem; }
+@media (max-width: 38rem) {
+  .home { grid-template-columns: 1fr; gap: 1.5rem; padding: 1rem 0 2rem; }
+  .floppy { width: min(70%, 14rem); justify-self: center; }
+  .directory a { flex-basis: 50%; }
+  .tiles { grid-template-columns: 1fr; }
+  .tiles li { grid-template-columns: 5rem 1fr; align-items: center; }
 }

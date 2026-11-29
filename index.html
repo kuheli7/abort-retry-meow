@@ -3,70 +3,81 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>C:\ · Disk 404</title>
-  <meta name="description" content="A colour PC from about 1987, with a cat called Glitch living in it. Its 404 page is the main event.">
+  <title>Disk 404 · Glitch's computer</title>
+  <meta name="description" content="Open a missing page and help a small black cat recover your address from a pink-screen PC.">
   <meta name="theme-color" content="#0f0b1a">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/ibm-vga-9x16.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="/assets/css/base.css">
-  <link rel="stylesheet" href="/assets/css/recovery.css">
   <link rel="stylesheet" href="/assets/css/pages.css">
   <link rel="stylesheet" href="/assets/css/glitch.css">
   <link rel="preload" href="/assets/img/glitch/sleep.webp" as="image" type="image/webp">
   <script type="module" src="/assets/js/pages/home.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to the listing</a>
-
-  <header class="topbar">
-    <span>DISK 404</span>
-    <span>C:\ · GLITCH'S COMPUTER</span>
-  </header>
-
-  <main id="main" class="screen" tabindex="-1">
+  <a class="skip" href="#main">Skip to disk</a>
+  <header class="topbar"><span>DISK 404</span><span>GLITCH'S COMPUTER</span></header>
+  <main id="main" class="screen desk" tabindex="-1">
     <div class="home">
-      <div>
-        <p class="cmd" aria-hidden="true">C:\&gt; DIR</p>
+      <div class="intro">
         <h1>Disk 404</h1>
-        <p>
-          A pink-screen PC from about 1987. A small black cat called Glitch lives in it,
-          and sleeps on whatever is warm. Usually that is the disk.
-        </p>
-
-        <table class="dir">
-          <caption>5 File(s) &nbsp; 404 bytes free</caption>
-          <thead class="sr-only">
-            <tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Size</th><th scope="col">Date</th><th scope="col">What it is</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><a href="/readme/">README</a></td><td>TXT</td><td class="num">1,987</td><td>11-29-87</td><td class="dim">what this disk is</td></tr>
-            <tr><td><a href="/manual/">MANUAL</a></td><td>TXT</td><td class="num">4,040</td><td>11-29-87</td><td class="dim">Glitch's manual</td></tr>
-            <tr><td><a href="/lostfnd/">LOSTFND</a></td><td>&lt;DIR&gt;</td><td class="num"></td><td>11-29-87</td><td class="dim">lost and found</td></tr>
-            <tr><td><a href="/ghost">GHOST</a></td><td>HTM</td><td class="num">0</td><td>11-29-87</td><td class="dim">empty. try it.</td></tr>
-            <tr><td><a href="/cat/">CAT</a></td><td>&lt;DIR&gt;</td><td class="num"></td><td>11-29-87</td><td class="dim">Glitch's folder</td></tr>
-          </tbody>
-        </table>
-
-        <h2>The fun is in what isn't here</h2>
-        <p>Go to any address that doesn't exist and Glitch will try to dig it back out of drive A:. Some to try:</p>
-        <ul class="tries">
-          <li><a href="/ghost">/ghost</a></li>
-          <li><a href="/deep/lost/page">/deep/lost/page</a></li>
-          <li><a href="/manaul">/manaul</a> <span class="dim">(a typo, on purpose)</span></li>
-        </ul>
+        <p>Glitch fell asleep on the disk.<br>Open a missing page and help dig it out.</p>
+        <a class="boot" href="/ghost">Open /ghost</a>
+        <p class="tries">Other lost pages &nbsp;<a href="/deep/lost/page">/deep/lost/page</a> · <a href="/manaul">/manaul</a></p>
       </div>
-
-      <figure class="nap" id="cat" hidden>
-        <p class="says" id="says">zzz</p>
-        <button id="pet" type="button" aria-label="Wake Glitch"><span class="glitch" id="sprite"></span></button>
+      <figure class="floppy" aria-label="Glitch asleep on a recovery disk">
+        <div class="shutter" aria-hidden="true"></div>
+        <div class="sticker">
+          <span class="disk-label">A: RECOVERY</span>
+          <div class="nap">
+            <span class="glitch" id="sprite" data-anim="sleep" aria-hidden="true"></span>
+            <button id="pet" type="button" aria-label="Wake Glitch" hidden></button>
+            <span class="says" id="says" aria-live="polite">zzz</span>
+          </div>
+        </div>
       </figure>
     </div>
+    <nav class="directory" aria-label="Disk directory">
+      <a href="/#play">MANUAL.TXT</a><a href="/#lost">LOSTFND\</a><a href="/#keys">KEYS.TXT</a><a href="/#about">README.TXT</a>
+    </nav>
+    <section id="play" aria-labelledby="play-title">
+      <h2 id="play-title">How to play</h2>
+      <ul class="tiles">
+        <li><b aria-hidden="true">♥</b><span>Pet Glitch</span></li>
+        <li><b aria-hidden="true">???</b><span>Find three address pieces</span></li>
+        <li><b aria-hidden="true">▓</b><span>Run MOUSE.COM</span></li>
+      </ul>
+      <p class="dim">Five hearts put your address back together.</p>
+    </section>
+    <section id="lost" aria-labelledby="lost-title">
+      <h2 id="lost-title" tabindex="-1">Lost &amp; found</h2>
+      <p id="empty" hidden>Empty disk sleeve. <a href="/ghost">Lose a page.</a></p>
+      <noscript><p>Turn on JavaScript to see addresses saved in this browser.</p></noscript>
+      <ul class="hoard" id="hoard" hidden></ul>
+      <button class="opt forget" id="forget" type="button" hidden>Forget addresses &amp; visits</button>
+      <p class="sr-only" id="live" aria-live="polite"></p>
+    </section>
+    <section id="keys" aria-labelledby="keys-title">
+      <h2 id="keys-title">Recovery keys</h2>
+      <ul class="keys">
+        <li><kbd>A</kbd> Home</li><li><kbd>R</kbd> Closest page</li><li><kbd>F</kbd> Disk map</li>
+        <li><kbd>B</kbd> Back</li><li><kbd>P</kbd> Pet</li><li><kbd>/</kbd> Search</li>
+        <li><kbd>Arrows</kbd> Move</li><li><kbd>Enter</kbd> Open</li><li><kbd>Esc</kbd> Recall Glitch</li>
+      </ul>
+    </section>
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About this disk</h2>
+      <p>A 1987-style PC for haX.baby's 404 Hackathon. Every missing address makes its own disk.</p>
+      <details><summary>Credits</summary>
+        <ul>
+          <li>Glitch's pictures: generated with ChatGPT (OpenAI image generation) from my own character design.</li>
+          <li>Fonts: IBM VGA 9x16 and IBM BIOS from VileR's Ultimate Oldschool PC Font Pack (<a href="https://int10h.org/oldschool-pc-fonts/">int10h.org</a>), CC BY-SA 4.0.</li>
+          <li>Colours: the CGA palette 1 idea (magenta and cyan on black), pushed toward Glitch's pinks.</li>
+          <li>Code written with help from Claude Code and OpenAI Codex (GPT-6).</li>
+        </ul>
+      </details>
+    </section>
   </main>
-
-  <footer class="keybar">
-    <a href="/readme/">README</a>
-    <a href="/manual/">Manual &amp; keys</a>
-    <a href="/lostfnd/">Lost &amp; found</a>
-  </footer>
+  <footer class="keybar"><a href="#main">Back to top</a></footer>
 </body>
 </html>

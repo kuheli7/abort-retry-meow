@@ -77,7 +77,7 @@
   color: var(--fg-dim);
 }
 
-/* Glitch. The sprite is 32x32 cells, drawn at 6 screen pixels per cell. */
+/* Glitch and the recovery meter. */
 .cat {
   position: relative;
   display: grid;
@@ -172,7 +172,7 @@
   justify-content: center;
 }
 
-/* The disk: a cluster map you can walk with the arrow keys, and a hex inspector. */
+/* The disk: a cluster map you can walk with the arrow keys. */
 .disk {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -262,58 +262,23 @@
 }
 
 .inspector {
-  min-height: 15rem;
-  padding: 0.75rem 1rem;
-  border: 2px solid var(--hot);
+  align-self: start;
+  padding: 1rem;
+  border: 2px solid var(--fg-deep);
+  background: var(--well);
 }
-
-.inspector .hex {
-  margin: 0 0 0.75rem;
-  overflow-x: auto;
-  color: var(--fg-dim);
-  font: clamp(11px, 3.4vw, 16px) / 1.3 var(--mono);
-}
-
+.inspector p { margin: 0; overflow-wrap: anywhere; }
+.inspector strong { color: var(--cyan); }
 .inspector .open {
   display: inline-block;
-  margin-top: 0.25rem;
+  width: auto;
+  margin-top: 0.65rem;
 }
 
 .recovered {
   margin-top: 1rem;
   padding-top: 0.75rem;
   border-top: 2px dashed var(--bezel);
-}
-
-/* TREE of what still exists. Real links, so it also works with scripts off. */
-.tree {
-  margin-top: 3rem;
-}
-
-.tree ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.tree li {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1rem;
-}
-
-.tree li::before {
-  content: "├── " / "";
-  color: var(--fg-dim);
-  white-space: pre;
-}
-
-.tree li:last-child::before {
-  content: "└── " / "";
-}
-
-.tree .gone {
-  color: var(--fg-dim);
 }
 
 @media (max-width: 54rem) {
@@ -334,24 +299,18 @@
     padding: 6px;
   }
 
-  .cat-btn svg {
-    width: 160px;
-    height: 160px;
-  }
 
-  @keyframes idle {
-    50% {
-      translate: 0 -5px;
-    }
-  }
 }
 
 .disk .chkdsk {
   grid-column: 1 / -1;
 }
 
-.chkdsk pre {
-  margin: 0 0 1rem;
-  font: inherit;
-  white-space: pre-wrap;
+.chkdsk p:last-child { margin: 0; }
+
+.error-code {
+  display: block;
+  font-size: clamp(3rem, 7vw, 5rem);
+  line-height: 1.1;
+  text-shadow: 4px 4px var(--fg-deep);
 }

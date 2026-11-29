@@ -8,26 +8,32 @@ export const ROUTES = [
     words: ['home', 'index', 'start', 'main', 'root', 'dir'],
   },
   {
-    path: '/readme/',
+    path: '/#about',
     name: 'README.TXT',
     title: 'what this disk is',
     words: ['readme', 'about', 'info', 'credits', 'contact', 'who', 'map', 'sitemap'],
   },
   {
-    path: '/manual/',
+    path: '/#play',
     name: 'MANUAL.TXT',
     title: "Glitch's owner's manual",
-    words: ['manual', 'help', 'docs', 'guide', 'faq', 'keys', 'controls', 'cat', 'glitch', 'kitten'],
+    words: ['manual', 'help', 'docs', 'guide', 'faq', 'play', 'cat', 'glitch', 'kitten'],
   },
   {
-    path: '/lostfnd/',
+    path: '/#keys',
+    name: 'KEYS.TXT',
+    title: 'recovery shortcuts',
+    words: ['keys', 'controls', 'keyboard', 'shortcuts'],
+  },
+  {
+    path: '/#lost',
     name: 'LOSTFND\\',
     title: 'every address you lost here',
     words: ['lostfnd', 'lost', 'found', 'lostandfound', 'history', 'hoard', 'chk', 'recovered'],
   },
 ];
 
-/** Where Retry points when nothing is close: README lists everything on the disk. */
+/** Where Retry points when nothing is close: the disk's README. */
 export const FALLBACK = ROUTES[1];
 
 export const routeByPath = (path) => ROUTES.find((route) => route.path === path);

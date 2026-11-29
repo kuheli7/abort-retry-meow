@@ -1,7 +1,7 @@
 // Lays out drive A: for one lost address. The same address always gives the same disk.
 
 import { hash, rng, shuffle } from '../lib/rng.js';
-import { FILES, FUR } from './files.js';
+import { FILES } from './files.js';
 
 export const COLS = 10;
 export const ROWS = 8;
@@ -30,7 +30,7 @@ export function splitPath(path, parts = CHAINS) {
 
 /**
  * Returns one cell per cluster. Each cell has `index` and `kind`:
- * free, lost (with `chain` and `text`), file / toy / cat (with `id`, `part`, `count`), or bad (with `text`).
+ * free, lost (with `chain` and `text`), file / toy / cat (with `id`, `part`, `count`), or bad.
  */
 export function buildDisk(path) {
   const rand = rng(hash(path));
@@ -46,7 +46,7 @@ export function buildDisk(path) {
   for (const [id, count] of LAYOUT) {
     for (let part = 0; part < count; part++) place({ kind: FILES[id].kind, id, part, count });
   }
-  for (let n = 0; n < BAD_SECTORS; n++) place({ kind: 'bad', text: FUR[Math.floor(rand() * FUR.length)] });
+  for (let n = 0; n < BAD_SECTORS; n++) place({ kind: 'bad' });
   return cells;
 }
 
