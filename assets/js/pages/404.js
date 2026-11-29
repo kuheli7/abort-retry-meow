@@ -11,17 +11,21 @@ import { LINES, pick } from '../glitch/lines.js';
 import { SectorMap } from '../recovery/sectors.js';
 import { Inspector } from '../recovery/inspector.js';
 import { Hearts } from '../recovery/hearts.js';
-import { renderChkdsk } from '../recovery/chkdsk.js';
+import { renderChkdsk, renderFragments } from '../recovery/chkdsk.js';
 
 const path = location.pathname;
 const shown = displayPath(path + location.search);
+const crtShown = displayPath(path + location.search, 36);
 const visits = countVisit();
 const lostFile = rememberLost(shown, location.pathname + location.search);
 const guess = guessRoute(path);
 
 /* ---------- the words on screen ---------- */
 
-for (const node of document.querySelectorAll('[data-path]')) node.textContent = shown;
+for (const node of document.querySelectorAll('[data-path]')) {
+  node.textContent = crtShown;
+  if (crtShown !== shown) node.title = shown;
+}
 for (const node of document.querySelectorAll('[data-dos-path]')) node.textContent = toDosPath(path);
 
 const retry = $('#retry');
@@ -68,6 +72,7 @@ const petButton = $('#pet');
 const says = $('#says');
 const halt = $('#halt');
 figure.hidden = false;
+says.hidden = false;
 
 const cat = new Cat($('#sprite'));
 preloadStrips();
@@ -86,7 +91,7 @@ petButton.addEventListener('click', () => {
   pets = pets.filter((time) => now - time < 3000);
   pets.push(now);
   if (pets.length >= 6) return crash();
-  cat.setMood('happy', 900);
+  if (!hearts.full) cat.setMood('happy', 900);
   say(pick(LINES.pet, pets.length - 1));
   hearts.earn('pet');
 });
@@ -106,7 +111,7 @@ function crash() {
 $('#reboot').addEventListener('click', () => {
   halt.hidden = true;
   crashed = false;
-  cat.setMood('happy', 900);
+  cat.setMood(hearts.full ? 'whitedown' : 'happy', hearts.full ? 0 : 900);
   say(LINES.rebooted);
   petButton.focus();
 });
@@ -160,13 +165,19 @@ document.addEventListener('focusin', (event) => {
 
 const disk = $('#disk');
 disk.hidden = false;
+$('#progress-dock').hidden = false;
+
+const cells = buildDisk(shown);
+const foundChains = new Set();
+const fragmentsEl = $('#fragments');
+renderFragments(fragmentsEl, cells, foundChains);
 
 const hearts = new Hearts($('#hearts'), {
   onFull() {
     renderChkdsk($('#chkdsk'), { path: shown, route: guess.route, fileNo: lostFile.no });
-    cat.setMood('happy', 2400);
-    say(LINES.full);
-    announce(`All five hearts. CHKDSK put your address back together. The closest real page is ${guess.route.name}.`);
+    if (!chasing) cat.takeHoodOff(reducedMotion());
+    say('File recovered!');
+    announce(`All five hearts. File recovered. The closest real page is ${guess.route.name}.`);
   },
 });
 
@@ -186,14 +197,19 @@ const inspector = new Inspector($('#inspector'), {
       },
       onReturn(caught) {
         chasing = false;
-        cat.setMood(caught ? 'happy' : 'neutral', caught ? 900 : 0);
-        if (!caught) say('back in my sector.');
+        if (hearts.full) {
+          cat.takeHoodOff(reducedMotion());
+          say('File recovered!');
+        } else {
+          cat.setMood(caught ? 'happy' : 'neutral', caught ? 900 : 0);
+          if (!caught) say('back in my sector.');
+        }
         stir();
       },
     });
   },
 });
-const map = new SectorMap($('#map'), buildDisk(shown), { onSelect });
+const map = new SectorMap($('#map'), cells, { onSelect });
 
 function onSelect(cell, button) {
   inspector.show(cell);
@@ -201,23 +217,25 @@ function onSelect(cell, button) {
   if (crashed) return;
   map.mark(cell.index);
   if (cell.kind === 'lost') {
+    foundChains.add(cell.chain);
+    renderFragments(fragmentsEl, cells, foundChains);
     const fresh = hearts.earn(`chain${cell.chain}`);
     if (hearts.full) return;
     cat.setMood(fresh ? 'excited' : 'happy', 1200);
     say(fresh ? LINES.lost : LINES.lostAgain);
   } else if (cell.kind === 'toy') {
-    cat.setMood('confused', 900);
+    if (!hearts.full) cat.setMood('confused', 900);
     say('did that file squeak?');
   } else if (cell.kind === 'cat') {
-    cat.setMood('confused', 1400);
+    if (!hearts.full) cat.setMood('confused', 1400);
     say(LINES.cat);
   } else if (cell.kind === 'bad') {
-    cat.setMood('sulk', 1600);
+    if (!hearts.full) cat.setMood('sulk', 1600);
     say(LINES.bad);
   } else if (cell.kind === 'free') {
     say(LINES.free);
   } else {
-    cat.setMood('happy', 900);
+    if (!hearts.full) cat.setMood('happy', 900);
     say(LINES.file);
   }
 }
@@ -230,7 +248,7 @@ function openDisk(event) {
 
 const fail = $('#fail');
 fail.href = '#disk';
-$('.why', fail).textContent = 'disk map';
+$('.why', fail).textContent = 'Disk map';
 fail.addEventListener('click', openDisk);
 
 /* ---------- keys: the DOS letters still work ---------- */
@@ -266,7 +284,7 @@ function keyboardNap() {
   const wake = () => {
     napping = false;
     error.textContent = 'Bad command or file name';
-    if (crashed || chasing || cat.mood !== 'keyboard') return;
+    if (crashed || chasing || hearts.full || cat.mood !== 'keyboard') return;
     cat.setMood('happy', 1600);
     say(LINES.keyboard);
   };

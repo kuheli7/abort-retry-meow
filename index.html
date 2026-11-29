@@ -16,39 +16,95 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to disk</a>
-  <header class="topbar"><span>DISK 404</span><span>GLITCH'S COMPUTER</span></header>
+  <header class="topbar">
+    <a class="topbar-brand" href="/">
+      <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+        <path fill="currentColor" d="M2 1h1v1h1v1h1v1h6V3h1V2h1V1h1v13H2z"/>
+        <path fill="var(--ink, #08060e)" d="M4 7h1v1H4zm2 0h1v1H6zm-1 1h1v1H5zm-1 1h1v1H4zm2 0h1v1H6zm3-2h1v1H9zm2 0h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1H9zm2 0h1v1h-1zm-4 2h2v1H7z"/>
+      </svg>
+      <span>GLITCH OS</span>
+    </a>
+    <span class="topbar-drive">
+      <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+        <path fill="currentColor" d="M2 2h10l2 2v10H2z"/>
+        <path fill="var(--ink, #08060e)" d="M4 2h6v4H4zm4 1h1v2H8zM4 8h8v5H4z"/>
+      </svg>
+      <span>DRIVE A: · GLITCH'S COMPUTER</span>
+    </span>
+  </header>
+
   <main id="main" class="screen desk" tabindex="-1">
-    <div class="home">
-      <div class="intro">
+    <section class="home-room" aria-label="Disk 404 cozy room">
+      <picture class="room-pic">
+        <source media="(max-width: 40rem)" srcset="/assets/img/room/tall-standin.svg">
+        <img class="room-img" src="/assets/img/room/wide-standin.svg" alt="" width="320" height="180">
+      </picture>
+
+      <figure class="home-cat" aria-label="Glitch asleep on top of the monitor">
+        <span class="glitch" id="sprite" data-anim="whitesleep" aria-hidden="true"></span>
+        <button id="pet" type="button" aria-label="Wake Glitch" hidden></button>
+      </figure>
+      <span class="home-says" id="says" aria-live="polite">zzz</span>
+
+      <div class="home-crt">
+        <p class="eyebrow">A: RECOVERY DISK</p>
         <h1>Disk 404</h1>
-        <p>Glitch fell asleep on the disk.<br>Open a missing page and help dig it out.</p>
-        <a class="boot" href="/ghost">Open /ghost</a>
+        <p class="home-pitch">Glitch fell asleep on the disk.<br>Open a missing page to dig it out.</p>
+      </div>
+
+      <div class="home-desk">
+        <a class="boot" href="/ghost">
+          <span>Open /ghost</span>
+          <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 7h8V5h2v2h2v2h-2v2h-2V9H2z"/></svg>
+        </a>
         <p class="tries">Other lost pages &nbsp;<a href="/deep/lost/page">/deep/lost/page</a> · <a href="/manaul">/manaul</a></p>
       </div>
-      <figure class="floppy" aria-label="Glitch asleep on a recovery disk">
-        <div class="shutter" aria-hidden="true"></div>
-        <div class="sticker">
-          <span class="disk-label">A: RECOVERY</span>
-          <div class="nap">
-            <span class="glitch" id="sprite" data-anim="sleep" aria-hidden="true"></span>
-            <button id="pet" type="button" aria-label="Wake Glitch" hidden></button>
-            <span class="says" id="says" aria-live="polite">zzz</span>
-          </div>
-        </div>
-      </figure>
-    </div>
+    </section>
+
     <nav class="directory" aria-label="Disk directory">
-      <a href="/#play">MANUAL.TXT</a><a href="/#lost">LOSTFND\</a><a href="/#keys">KEYS.TXT</a><a href="/#about">README.TXT</a>
+      <a href="/#play">
+        <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 3h5l1 2h6v8H2z"/></svg>
+        <span>MANUAL.TXT</span>
+      </a>
+      <a href="/#lost">
+        <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 2h10l2 2v10H2z"/><path fill="var(--ink, #08060e)" d="M4 2h6v4H4zm4 1h1v2H8zM4 8h8v5H4z"/></svg>
+        <span>LOSTFND\</span>
+      </a>
+      <a href="/#keys">
+        <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M7 1h2v4h2v2h4v2h-4v2H9v4H7v-4H5V9H1V7h4V5h2z"/></svg>
+        <span>KEYS.TXT</span>
+      </a>
+      <a href="/#about">
+        <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 1h1v1h1v1h1v1h6V3h1V2h1V1h1v13H2z"/><path fill="var(--ink, #08060e)" d="M4 7h1v1H4zm2 0h1v1H6zm-1 1h1v1H5zm-1 1h1v1H4zm2 0h1v1H6zm3-2h1v1H9zm2 0h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1H9zm2 0h1v1h-1zm-4 2h2v1H7z"/></svg>
+        <span>README.TXT</span>
+      </a>
     </nav>
+
     <section id="play" aria-labelledby="play-title">
       <h2 id="play-title">How to play</h2>
       <ul class="tiles">
-        <li><b aria-hidden="true">♥</b><span>Pet Glitch</span></li>
-        <li><b aria-hidden="true">???</b><span>Find three address pieces</span></li>
-        <li><b aria-hidden="true">▓</b><span>Run MOUSE.COM</span></li>
+        <li>
+          <span class="tile-badge" aria-hidden="true">
+            <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M3 3h3v1h1v1h2V4h1V3h3v1h1v4h-1v2h-2v2H9v2H7v-2H5v-2H3V8H2V4h1z"/></svg>
+          </span>
+          <span>Pet Glitch</span>
+        </li>
+        <li>
+          <span class="tile-badge" aria-hidden="true">
+            <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M7 1h2v4h2v2h4v2h-4v2H9v4H7v-4H5V9H1V7h4V5h2z"/><path fill="var(--ink, #08060e)" d="M7 7h2v2H7z"/></svg>
+          </span>
+          <span>Find three address pieces</span>
+        </li>
+        <li>
+          <span class="tile-badge" aria-hidden="true">
+            <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M7 1h2v2H7zM4 4h8v9H4z"/><path fill="var(--ink, #08060e)" d="M7 4h2v3H7zM5 7h6v1H5z"/></svg>
+          </span>
+          <span>Run MOUSE.COM</span>
+        </li>
       </ul>
       <p class="dim">Five hearts put your address back together.</p>
     </section>
+
     <section id="lost" aria-labelledby="lost-title">
       <h2 id="lost-title" tabindex="-1">Lost &amp; found</h2>
       <p id="empty" hidden>Empty disk sleeve. <a href="/ghost">Lose a page.</a></p>
@@ -57,6 +113,7 @@
       <button class="opt forget" id="forget" type="button" hidden>Forget addresses &amp; visits</button>
       <p class="sr-only" id="live" aria-live="polite"></p>
     </section>
+
     <section id="keys" aria-labelledby="keys-title">
       <h2 id="keys-title">Recovery keys</h2>
       <ul class="keys">
@@ -65,6 +122,7 @@
         <li><kbd>Arrows</kbd> Move</li><li><kbd>Enter</kbd> Open</li><li><kbd>Esc</kbd> Recall Glitch</li>
       </ul>
     </section>
+
     <section id="about" aria-labelledby="about-title">
       <h2 id="about-title">About this disk</h2>
       <p>A 1987-style PC for haX.baby's 404 Hackathon. Every missing address makes its own disk.</p>
@@ -73,7 +131,7 @@
           <li>Glitch's pictures: generated with ChatGPT (OpenAI image generation) from my own character design.</li>
           <li>Fonts: IBM VGA 9x16 and IBM BIOS from VileR's Ultimate Oldschool PC Font Pack (<a href="https://int10h.org/oldschool-pc-fonts/">int10h.org</a>), CC BY-SA 4.0.</li>
           <li>Colours: the CGA palette 1 idea (magenta and cyan on black), pushed toward Glitch's pinks.</li>
-          <li>Code written with help from Claude Code and OpenAI Codex (GPT-6).</li>
+          <li>Code and UI written with help from Claude Code, OpenAI Codex (GPT-6), and Antigravity (Gemini).</li>
         </ul>
       </details>
     </section>

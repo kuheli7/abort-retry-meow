@@ -4,7 +4,7 @@ import { lostList, forgetAll } from '../lib/store.js';
 import { chkName } from '../recovery/chkdsk.js';
 
 const cat = new Cat($('#sprite'));
-cat.setMood('sleep');
+cat.setMood('whitesleep');
 preloadStrips();
 
 const pet = $('#pet');
@@ -12,10 +12,10 @@ pet.hidden = false;
 let timer;
 pet.addEventListener('click', () => {
   clearTimeout(timer);
-  cat.setMood('happy');
+  cat.setMood('whitedown');
   $('#says').textContent = 'prrrt.';
   timer = setTimeout(() => {
-    cat.setMood('sleep');
+    cat.setMood('whitesleep');
     $('#says').textContent = 'zzz';
   }, 2600);
 });

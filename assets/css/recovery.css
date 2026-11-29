@@ -1,116 +1,44 @@
-/* The recovery screen on 404.html: the prompt, Glitch, and the disk. */
+/* Glitch OS 404 room hero (percentage-positioned CRT + desk overlays) and Disk Map window. */
 
-.recovery {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 20rem;
-  gap: 2rem 3rem;
-  align-items: start;
-}
-
-.cmd {
-  margin: 0;
-  color: var(--fg-dim);
-  overflow-wrap: anywhere;
-}
-
-.cmd .said {
-  color: var(--fg);
-}
-
-.explain {
-  max-width: 60ch;
-}
-
-.arf {
-  margin: 1.5rem 0 0.75rem;
-  font: 16px/1.5 var(--chunky);
-}
-
-.options {
-  display: grid;
-  gap: 0.5rem;
-  max-width: 36rem;
-  margin: 0 0 1rem;
-  padding: 0;
-  list-style: none;
-}
-
-.back {
-  max-width: 36rem;
-  margin-bottom: 1.5rem;
-}
-
-.find {
-  max-width: 36rem;
-  margin-top: 1.5rem;
-}
-
-.find label {
-  display: block;
-  margin-bottom: 0.35rem;
-}
-
-.find .row {
-  display: flex;
-  gap: 0.5rem;
-}
-
-.find input {
-  flex: 1;
-  min-width: 0;
-  padding: 0.45rem 0.6rem;
+/* Fixed 16:9 room stage on desktop; switches to 9:16 tall room at <= 40rem. */
+.room-stage {
+  position: relative;
+  width: 100%;
+  max-width: 62rem;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
   border: 2px solid var(--hot);
-  background: var(--well);
-  color: var(--fg);
-  font: inherit;
-  caret-color: var(--hot);
+  background: var(--ink);
+  box-shadow: 8px 8px 0 var(--ink), var(--glow-pink);
+  overflow: hidden;
 }
 
-.find button {
-  width: auto;
-}
-
-.find output {
+.room-pic,
+.room-img {
+  position: absolute;
+  inset: 0;
   display: block;
-  min-height: 1.5em;
-  margin-top: 0.4rem;
-  color: var(--fg-dim);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
 }
 
-/* Glitch and the recovery meter. */
+/* Glitch peeking over the top edge of the CRT monitor. */
 .cat {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 0.75rem;
-  margin: 0;
-}
-
-.says {
-  position: relative;
-  max-width: 19rem;
-  min-height: 2.9em;
-  margin: 0;
-  padding: 0.35rem 0.75rem;
-  border: 2px solid var(--hot);
-  text-align: center;
-}
-
-.says::after {
-  content: "";
   position: absolute;
   left: 50%;
-  bottom: -10px;
-  width: 14px;
-  height: 14px;
-  translate: -50% 0;
-  rotate: 45deg;
-  border: solid var(--hot);
-  border-width: 0 2px 2px 0;
-  background: var(--bg);
+  top: 0;
+  width: 14.5%;
+  margin: 0;
+  transform: translateX(-50%);
+  z-index: 4;
 }
 
 .cat-btn {
+  display: block;
+  width: 100%;
   padding: 0;
   border: 0;
   background: none;
@@ -118,49 +46,56 @@
 }
 
 .cat-btn .glitch {
-  --glitch-w: 220px;
+  --glitch-w: 100%;
 }
 
 .cat-btn:hover .glitch:not(.tearing),
 .cat-btn:focus-visible .glitch:not(.tearing) {
-  filter: drop-shadow(0 0 4px rgba(255, 126, 182, 0.55));
+  filter: drop-shadow(0 0 6px rgba(255, 126, 182, 0.7));
 }
 
-.hearts {
+.says {
+  position: absolute;
+  left: 59.5%;
+  top: 2.5%;
+  z-index: 4;
+  max-width: 29%;
   margin: 0;
-  text-align: center;
+  padding: 0.35rem 0.65rem;
+  border: 2px solid var(--hot);
+  background: var(--ink);
+  box-shadow: 3px 3px 0 var(--fg-deep);
+  font-size: clamp(12px, 1.35vw, 15px);
+  line-height: 1.25;
 }
 
-.hearts .row {
-  font-size: 32px;
-  line-height: 1;
-  letter-spacing: 0.15em;
-}
-
-.hearts .on {
-  color: var(--hot);
-}
-
-.hearts .off {
-  color: var(--fg-deep);
-  text-shadow: none;
-}
-
-.hearts .todo {
-  display: block;
-  margin-top: 0.4rem;
-  color: var(--fg-dim);
+.says::after {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  translate: 0 -50%;
+  rotate: 45deg;
+  border: solid var(--hot);
+  border-width: 0 0 2px 2px;
+  background: var(--ink);
 }
 
 .halt {
-  position: absolute;
-  inset: 0;
+  position: fixed;
+  inset: auto 1rem 1rem;
+  z-index: 60;
+  max-width: 22rem;
+  margin: 0 auto;
   display: grid;
   place-content: center;
   gap: 0.5rem;
   padding: 1rem;
   background: var(--bg);
   border: 2px solid var(--hot);
+  box-shadow: 6px 6px 0 var(--ink), var(--glow-pink);
   text-align: center;
 }
 
@@ -172,51 +107,365 @@
   justify-content: center;
 }
 
-/* The disk: a cluster map you can walk with the arrow keys. */
-.disk {
+/* Live HTML overlaid inside the blank CRT screen (percentages match wide-standin.svg). */
+.crt-overlay {
+  position: absolute;
+  left: 30%;
+  top: 20.5%;
+  width: 40%;
+  height: 34%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.45rem 0.65rem;
+  text-align: center;
+  overflow: hidden;
+}
+
+.cmd {
+  margin: 0;
+  color: var(--fg-dim);
+  font-size: clamp(10px, 1.2vw, 14px);
+  line-height: 1.15;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cmd .said {
+  color: var(--cyan);
+}
+
+.oops {
+  margin: 0;
+  color: var(--cyan);
+  font-family: var(--chunky);
+  font-size: clamp(10px, 1.25vw, 14px);
+  letter-spacing: 0.16em;
+}
+
+.crt-overlay h1 {
+  margin: 0;
+  line-height: 1;
+}
+
+.error-code {
+  display: block;
+  font-size: clamp(28px, 6.2vw, 68px);
+  line-height: 1;
+  text-shadow: 3px 3px 0 var(--fg-deep), 0 0 14px rgba(255, 126, 182, 0.4);
+}
+
+.explain {
+  margin: 0.15rem 0 0;
+  max-width: 100%;
+  font-size: clamp(11px, 1.35vw, 16px);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+/* Three big icon cards sitting on the lower dark desk surface. */
+.desk-actions {
+  position: absolute;
+  left: 16%;
+  top: 63.5%;
+  width: 68%;
+  z-index: 4;
+}
+
+.options {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 1.5rem 2.5rem;
-  margin-top: 3rem;
-  padding-top: 1.5rem;
-  border-top: 2px dashed var(--bezel);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.4rem, 1.2vw, 0.85rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.disk > header {
-  grid-column: 1 / -1;
+.card-opt {
+  position: relative;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  height: 100%;
+  padding: clamp(0.4rem, 1vw, 0.7rem) 0.45rem;
+  border: 2px solid var(--hot);
+  background: var(--panel);
+  box-shadow: 4px 4px 0 var(--ink);
+  text-align: center;
 }
 
-.disk > header p {
-  max-width: 64ch;
+.card-icon {
+  display: grid;
+  place-items: center;
+  width: clamp(1.75rem, 3vw, 2.3rem);
+  height: clamp(1.75rem, 3vw, 2.3rem);
+  border: 2px solid var(--fg-deep);
+  background: var(--well);
+  color: var(--cyan);
+}
+
+.card-icon .px-icon {
+  width: clamp(1rem, 1.8vw, 1.3rem);
+  height: clamp(1rem, 1.8vw, 1.3rem);
+}
+
+.card-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--chunky);
+  font-size: clamp(11px, 1.25vw, 13px);
+}
+
+.card-opt .why {
+  font-size: clamp(11px, 1.2vw, 14px);
+  color: var(--fg-dim);
+  opacity: 1;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-opt .why::before {
+  content: none;
+}
+
+.card-opt:hover,
+.card-opt:focus-visible {
+  background: var(--hot);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink), var(--glow-pink);
+}
+
+.card-opt:hover .card-icon,
+.card-opt:focus-visible .card-icon {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--hot);
+}
+
+.card-opt:hover .why,
+.card-opt:focus-visible .why {
+  color: var(--ink);
+}
+
+/* Recovery progress bar docked at the bottom edge of the desk. */
+.progress-dock {
+  position: absolute;
+  left: 16%;
+  bottom: 2.5%;
+  width: 68%;
+  z-index: 4;
+  padding: 0.4rem 0.7rem;
+  border: 2px solid var(--hot);
+  background: var(--ink);
+  box-shadow: 3px 3px 0 var(--fg-deep);
+}
+
+.hearts {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.progress-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.6rem;
+}
+
+.progress-label {
+  color: var(--hot);
+  font-family: var(--chunky);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+
+.hearts .row {
+  display: inline-flex;
+  gap: 0.2rem;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.hearts .on {
+  color: var(--hot);
+}
+
+.hearts .off {
+  color: var(--fg-deep);
+  text-shadow: none;
+}
+
+.progress-count {
+  color: var(--cyan);
+  font-family: var(--chunky);
+  font-size: 11px;
+}
+
+.hearts .todo {
+  display: block;
+  color: var(--fg-dim);
+  font-size: 13px;
+  line-height: 1.15;
+}
+
+/* Search & Back utility strip right below the room hero. */
+.utility-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: 0.65rem;
+  max-width: 62rem;
+  margin: 1rem auto 0;
+}
+
+.back {
+  width: auto;
+  background: var(--panel);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.find {
+  flex: 1 1 16rem;
+}
+
+.find .row {
+  display: flex;
+  align-items: stretch;
+}
+
+.find-icon {
+  display: grid;
+  place-items: center;
+  padding: 0 0.65rem;
+  border: 2px solid var(--hot);
+  border-right: 0;
+  background: var(--chrome);
+  color: var(--cyan);
+}
+
+.find input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.45rem 0.65rem;
+  border: 2px solid var(--hot);
+  border-left: 0;
+  background: var(--ink);
+  color: var(--fg);
+  font: inherit;
+  caret-color: var(--hot);
+}
+
+.find button {
+  width: auto;
+  margin-left: 0.5rem;
+  background: var(--panel);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.find output {
+  display: block;
+  min-height: 1.3em;
+  margin-top: 0.3rem;
+  color: var(--fg-dim);
+}
+
+/* The Disk Map OS window. */
+.disk {
+  max-width: 62rem;
+  margin: 1rem auto 0;
+}
+
+.disk h2 {
+  margin: 0;
+  font-size: inherit;
+}
+
+.disk-subhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px dashed var(--bezel);
+  background: var(--well);
+}
+
+.disk-subhead p {
+  margin: 0;
 }
 
 .legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
+  align-items: center;
+  gap: 0.35rem 0.9rem;
   margin: 0;
   padding: 0;
   list-style: none;
   color: var(--fg-dim);
+  font-size: 14px;
 }
 
-.legend b {
-  color: var(--fg);
-  font-weight: normal;
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ic-lost { color: var(--hot); }
+.ic-file { color: var(--fg); }
+.ic-mouse { color: var(--cyan); }
+.ic-cat { color: var(--fg); }
+.ic-bad { color: var(--fg-dim); }
+.empty-swatch {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  border: 1px solid #3c2f56;
+  background: var(--well);
+}
+
+.disk-body {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1rem;
+  align-items: start;
+}
+
+.disk-left {
+  display: grid;
+  gap: 0.85rem;
+  justify-items: start;
 }
 
 .map {
-  --cell: 28px;
+  --cell: 34px;
   display: grid;
   grid-template-columns: repeat(10, var(--cell));
   gap: 3px;
   width: max-content;
+  max-width: 100%;
   padding: 8px;
   border: 2px solid var(--bezel);
   background: var(--ink);
 }
 
 .cluster {
+  display: grid;
+  place-items: center;
   width: var(--cell);
   height: var(--cell);
   padding: 0;
@@ -228,20 +477,46 @@
   cursor: pointer;
 }
 
-.cluster[data-kind="file"],
-.cluster[data-kind="toy"],
-.cluster[data-kind="cat"],
-.cluster[data-kind="bad"] {
+.cluster .px-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.cluster[data-kind="file"] {
   color: var(--fg);
 }
 
+.cluster[data-kind="toy"] {
+  border-color: var(--fg-deep);
+  color: var(--cyan);
+}
+
+.cluster[data-kind="toy"].seen {
+  border-color: var(--cyan);
+  background: rgba(111, 232, 255, 0.14);
+}
+
+.cluster[data-kind="cat"] {
+  color: var(--fg);
+  border-color: var(--fg-deep);
+}
+
+.cluster[data-kind="bad"] {
+  color: var(--fg-dim);
+}
+
 .cluster[data-kind="lost"] {
-  background: var(--hot);
-  color: var(--bg);
+  border-color: var(--hot);
+  background: rgba(255, 126, 182, 0.22);
+  color: var(--hot);
+  box-shadow: inset 0 0 8px rgba(255, 126, 182, 0.28);
 }
 
 .cluster.seen[data-kind="lost"] {
+  border-color: var(--cyan);
   background: var(--cyan);
+  color: var(--ink);
+  box-shadow: none;
 }
 
 .cluster.seen:not([data-kind="lost"]) {
@@ -261,56 +536,302 @@
   outline-offset: 1px;
 }
 
+/* Recovered fragments tray. */
+.fragments-tray {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 2px solid var(--fg-deep);
+  background: var(--ink);
+}
+
+.frag-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.45rem;
+  color: var(--fg-dim);
+  font-family: var(--chunky);
+  font-size: 11px;
+}
+
+.frag-count {
+  color: var(--cyan);
+}
+
+.frag-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.frag-slot {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.35rem 0.5rem;
+  border: 1px dashed var(--fg-deep);
+  background: var(--well);
+  color: var(--fg-dim);
+  font-size: 14px;
+}
+
+.frag-slot span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.frag-slot.found {
+  border-style: solid;
+  border-color: var(--cyan);
+  background: rgba(111, 232, 255, 0.12);
+  color: var(--cyan);
+}
+
+/* Compact 1-line Cluster Inspector + OPEN button. */
 .inspector {
-  align-self: start;
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
   padding: 1rem;
   border: 2px solid var(--fg-deep);
   background: var(--well);
 }
-.inspector p { margin: 0; overflow-wrap: anywhere; }
-.inspector strong { color: var(--cyan); }
-.inspector .open {
-  display: inline-block;
-  width: auto;
-  margin-top: 0.65rem;
+
+.inspector p {
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 
+.insp-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.insp-preview {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  border: 2px solid var(--hot);
+  background: var(--ink);
+  color: var(--hot);
+}
+
+.insp-preview.kind-toy,
+.insp-preview.kind-cat {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.insp-preview .px-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.insp-info strong {
+  display: block;
+  color: var(--cyan);
+  font-family: var(--chunky);
+  font-size: 13px;
+}
+
+.insp-addr {
+  color: var(--fg-dim);
+  font-size: 14px;
+}
+
+.inspector .open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: auto;
+  justify-self: start;
+  background: var(--ink);
+  box-shadow: 3px 3px 0 var(--fg-deep);
+}
+
+/* Celebratory ending banner when all 5 hearts are earned. */
 .recovered {
-  margin-top: 1rem;
-  padding-top: 0.75rem;
-  border-top: 2px dashed var(--bezel);
+  margin: 0 1rem 1rem;
+  padding: 1rem;
+  border: 2px solid var(--cyan);
+  background: var(--ink);
+  box-shadow: var(--glow-cyan);
+}
+
+.chk-head {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.4rem;
+  color: var(--cyan);
+}
+
+.chk-head h3 {
+  margin: 0;
+  color: var(--cyan);
+  font-size: 14px;
+}
+
+.chk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.chk-actions .opt {
+  width: auto;
+  border-color: var(--cyan);
+}
+
+.chk-actions .opt:hover,
+.chk-actions .opt:focus-visible {
+  background: var(--cyan);
+  color: var(--ink);
 }
 
 @media (max-width: 54rem) {
-  .recovery,
-  .disk {
+  .disk-body {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .disk-left {
+    justify-items: center;
+  }
+}
+
+/* Below 40rem: switch to the tall 9:16 phone room layout. */
+@media (max-width: 40rem) {
+  .room-stage {
+    aspect-ratio: 9 / 16;
+  }
+
+  .cat {
+    top: 4.5%;
+    width: 28%;
+  }
+
+  .crt-overlay {
+    left: 11.7%;
+    top: 23.2%;
+    width: 76.6%;
+    height: 19.6%;
+    padding: 0.35rem 0.5rem;
+  }
+
+  .cmd {
+    font-size: 11px;
+  }
+
+  .oops {
+    font-size: 11px;
+  }
+
+  .error-code {
+    font-size: clamp(30px, 10vw, 44px);
+  }
+
+  .explain {
+    font-size: 13px;
+  }
+
+  .says {
+    left: 6%;
+    top: 48.2%;
+    width: 88%;
+    max-width: none;
+    padding: 0.35rem 0.6rem;
+    text-align: center;
+    font-size: 13px;
+  }
+
+  .says::after {
+    left: 50%;
+    top: -7px;
+    translate: -50% 0;
+    border-width: 2px 0 0 2px;
+  }
+
+  .desk-actions {
+    left: 4%;
+    top: 60%;
+    width: 92%;
+  }
+
+  .options {
+    gap: 0.4rem;
+  }
+
+  .card-opt {
+    padding: 0.45rem 0.3rem;
+  }
+
+  .card-icon {
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+
+  .card-icon .px-icon {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .card-title {
+    gap: 0.25rem;
+    font-size: 10px;
+  }
+
+  .card-title kbd {
+    padding: 0 0.22em;
+  }
+
+  .card-opt .why {
+    font-size: 11px;
+  }
+
+  .progress-dock {
+    left: 4%;
+    bottom: 2.5%;
+    width: 92%;
+    padding: 0.4rem 0.55rem;
+  }
+
+  .hearts .row {
+    font-size: 15px;
+  }
+
+  .hearts .todo {
+    font-size: 12px;
   }
 }
 
 @media (max-width: 25rem) {
-  .cat-btn .glitch {
-    --glitch-w: 184px;
+  .disk-body {
+    padding: 0.75rem;
   }
 
   .map {
-    --cell: 26px;
+    --cell: 25px;
     gap: 2px;
     padding: 6px;
   }
 
+  .cluster .px-icon {
+    width: 13px;
+    height: 13px;
+  }
 
-}
+  .frag-slots {
+    grid-template-columns: 1fr;
+  }
 
-.disk .chkdsk {
-  grid-column: 1 / -1;
-}
-
-.chkdsk p:last-child { margin: 0; }
-
-.error-code {
-  display: block;
-  font-size: clamp(3rem, 7vw, 5rem);
-  line-height: 1.1;
-  text-shadow: 4px 4px var(--fg-deep);
+  .recovered {
+    margin: 0 0.75rem 0.75rem;
+  }
 }

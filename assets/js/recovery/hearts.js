@@ -5,6 +5,7 @@ import { CHAINS } from '../core/disk.js';
 
 const CHAIN_IDS = Array.from({ length: CHAINS }, (_, i) => `chain${i}`);
 export const SOURCES = ['pet', 'toy', ...CHAIN_IDS];
+const SEGMENTS = 10;
 
 export class Hearts {
   constructor(root, { onFull } = {}) {
@@ -37,14 +38,26 @@ export class Hearts {
   }
 
   render() {
-    const hearts = SOURCES.map((_, i) => el('span', { class: i < this.earned.size ? 'on' : 'off', text: '♥' }));
+    const count = this.earned.size;
+    const total = SOURCES.length;
+    const activePips = count * 2;
+    const hearts = SOURCES.map((_, i) => el('span', { class: i < count ? 'on' : 'off', text: '♥' }));
+    const pips = Array.from({ length: SEGMENTS }, (_, i) =>
+      el('span', { class: i < activePips ? (this.full ? 'seg-pip done' : 'seg-pip on') : 'seg-pip' }),
+    );
     const left = this.todo();
     this.root.replaceChildren(
-      el('span', { class: 'row', 'aria-hidden': 'true' }, hearts),
-      el('span', { class: 'sr-only', text: `${this.earned.size} of ${SOURCES.length} hearts. ${left.join(', ').replace('?', 'address pieces marked with question marks')}` }),
+      el('div', { class: 'progress-top' }, [
+        el('span', { class: 'progress-label', text: 'RECOVERY' }),
+        el('span', { class: 'row', 'aria-hidden': 'true' }, hearts),
+        el('span', { class: 'progress-count', 'aria-hidden': 'true', text: `${count} of ${total}` }),
+      ]),
+      el('div', { class: 'seg-bar', 'aria-hidden': 'true' }, pips),
+      el('span', { class: 'sr-only', text: `${count} of ${total} hearts. ${left.join(', ').replace('?', 'address pieces marked with question marks')}` }),
       el('span', {
-        class: 'todo', 'aria-hidden': 'true',
-        text: left.length ? left.join(' · ') : 'All five. Disk recovered.',
+        class: 'todo',
+        'aria-hidden': 'true',
+        text: left.length ? left.join(' · ') : 'All five. File recovered!',
       }),
     );
   }

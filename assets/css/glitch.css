@@ -48,6 +48,23 @@
   animation: glitch-frames 0.9s steps(4, jump-none) 1 forwards;
 }
 
+/* Stand-in hood-off and hood-down white cat animations until new ChatGPT sheets arrive in .handoff/new-art/. */
+.glitch[data-anim="hoodoff"] {
+  background-image: url("/assets/img/glitch/caught.webp");
+  animation: glitch-frames 1.1s steps(4, jump-none) 1 forwards;
+}
+
+.glitch[data-anim="whitedown"] {
+  background-image: url("/assets/img/glitch/caught.webp");
+  animation: glitch-frames 1.6s steps(4, jump-none) infinite;
+}
+
+.glitch[data-anim="whitesleep"] {
+  --f: 1;
+  background-image: url("/assets/img/glitch/sleep.webp");
+  animation: glitch-sleep 2.7s steps(3, jump-none) infinite;
+}
+
 .glitch[data-anim="pounce"] {
   --n: 7;
   background-image: url("/assets/img/glitch/pounce.webp");

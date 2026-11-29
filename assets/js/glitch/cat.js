@@ -11,6 +11,9 @@ const MOODS = {
   sleep: 'sleep',
   keyboard: 'keyboard',
   error: 'corrupted',
+  hoodoff: 'hoodoff',
+  whitedown: 'whitedown',
+  whitesleep: 'whitesleep',
 };
 
 const FACING = { left: 0, right: 1 };
@@ -61,6 +64,19 @@ export class Cat {
     this.facing = null;
     this.render();
     if (ms) this.moodTimer = setTimeout(() => this.setMood('neutral'), ms);
+  }
+
+  /** Plays the hood-off sequence and settles into the white cat pose. */
+  takeHoodOff(still = false) {
+    clearTimeout(this.moodTimer);
+    if (still) {
+      this.setMood('whitedown');
+      return;
+    }
+    this.setMood('hoodoff');
+    this.moodTimer = setTimeout(() => {
+      this.setMood('whitedown');
+    }, 1150);
   }
 
   /** Turns toward a point on screen while sitting still. */

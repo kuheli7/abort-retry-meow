@@ -21,71 +21,151 @@
   <a class="skip" href="#ways-out">Skip to the ways out</a>
 
   <header class="topbar">
-    <span>GLITCH DISK RECOVERY 1.04</span>
-    <span>DRIVE A: · DISK 404</span>
+    <a class="topbar-brand" href="/">
+      <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+        <path fill="currentColor" d="M2 1h1v1h1v1h1v1h6V3h1V2h1V1h1v13H2z"/>
+        <path fill="var(--ink, #08060e)" d="M4 7h1v1H4zm2 0h1v1H6zm-1 1h1v1H5zm-1 1h1v1H4zm2 0h1v1H6zm3-2h1v1H9zm2 0h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1H9zm2 0h1v1h-1zm-4 2h2v1H7z"/>
+      </svg>
+      <span>GLITCH OS</span>
+    </a>
+    <span class="topbar-drive">
+      <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+        <path fill="currentColor" d="M2 2h10l2 2v10H2z"/>
+        <path fill="var(--ink, #08060e)" d="M4 2h6v4H4zm4 1h1v2H8zM4 8h8v5H4z"/>
+      </svg>
+      <span>DRIVE A: · DISK 404</span>
+    </span>
   </header>
 
   <main id="main" class="screen">
-    <div class="recovery">
-      <div>
-        <p class="cmd" id="cmd" aria-hidden="true">C:\&gt; TYPE <span class="said" data-dos-path>C:\???.HTM</span></p>
-        <h1><span class="error-code">404</span> File not found</h1>
-        <p class="explain">
-          Nothing at <code data-path>this address</code>. Glitch sat on the disk again.
-        </p>
-
-        <p class="arf" id="ways-out">Abort, Retry, Fail?<span class="cursor" aria-hidden="true"></span></p>
-        <ul class="options">
-          <li>
-            <a class="opt" href="/"><kbd>A</kbd><span>Abort</span><span class="why">Home</span></a>
-          </li>
-          <li>
-            <a class="opt" id="retry" href="/#about"><kbd>R</kbd><span>Retry</span><span class="why">README.TXT</span></a>
-          </li>
-          <li>
-            <a class="opt" id="fail" href="/#play"><kbd>F</kbd><span>Fail</span><span class="why">Recovery guide</span></a>
-          </li>
-        </ul>
-        <button class="opt back" id="back" type="button" hidden><kbd>B</kbd><span>Back</span><span class="why">Previous page</span></button>
-
-        <form class="find" id="find" role="search" hidden>
-          <label class="sr-only" for="q">Search this disk</label>
-          <div class="row">
-            <input id="q" name="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search the disk…">
-            <button class="opt" type="submit">Find</button>
-          </div>
-          <output id="hint" for="q"></output>
-        </form>
-      </div>
+    <section class="room-stage" aria-label="Glitch OS 404 recovery room">
+      <picture class="room-pic">
+        <source media="(max-width: 40rem)" srcset="/assets/img/room/tall-standin.svg">
+        <img class="room-img" src="/assets/img/room/wide-standin.svg" alt="" width="320" height="180">
+      </picture>
 
       <figure class="cat" id="cat" hidden>
-        <p class="says" id="says">Play with me and I can fix it. Maybe.</p>
         <button class="cat-btn" id="pet" type="button" aria-label="Pet Glitch"><span class="glitch" id="sprite"></span></button>
-        <figcaption class="hearts" id="hearts"></figcaption>
         <div class="halt" id="halt" hidden>
           <p>Internal stack overflow<br>System halted</p>
           <p class="dim">(Glitch purred too hard.)</p>
           <button class="opt" id="reboot" type="button">Reboot the cat</button>
         </div>
       </figure>
+
+      <p class="says" id="says" hidden>Looks like this file wandered off...</p>
+
+      <div class="crt-overlay">
+        <p class="cmd" id="cmd" aria-hidden="true">C:\&gt; <span class="said" data-dos-path>C:\???.HTM</span></p>
+        <p class="oops" aria-hidden="true">OOPS!</p>
+        <h1><span class="error-code">404</span><span class="sr-only"> File not found</span></h1>
+        <p class="explain">Nothing at <code data-path>this address</code>.</p>
+      </div>
+
+      <nav class="desk-actions" aria-label="Ways out">
+        <p class="arf sr-only" id="ways-out">Abort, Retry, Fail?</p>
+        <ul class="options">
+          <li>
+            <a class="opt card-opt" href="/">
+              <span class="card-icon" aria-hidden="true">
+                <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M7 2h2v1h2v1h2v2h2v2h-2v6H9v-4H7v4H3V8H1V6h2V4h2V3h2z"/></svg>
+              </span>
+              <span class="card-title"><kbd>A</kbd><span>Home</span></span>
+              <span class="why">Abort</span>
+            </a>
+          </li>
+          <li>
+            <a class="opt card-opt" id="retry" href="/#about">
+              <span class="card-icon" aria-hidden="true">
+                <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M4 2h5v1h1v1h1v5h-1v1h-1v1H4v-1H3V9H2V4h1V3h1zm1 2v1H4v3h1v1h3V8h1V5H8V4zm5 6h2v1h1v1h1v2h-2v-1h-1v-1h-1z"/></svg>
+              </span>
+              <span class="card-title"><kbd>R</kbd><span>Retry</span></span>
+              <span class="why">README.TXT</span>
+            </a>
+          </li>
+          <li>
+            <a class="opt card-opt" id="fail" href="/#play">
+              <span class="card-icon" aria-hidden="true">
+                <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M2 2h10l2 2v10H2z"/><path fill="var(--ink, #08060e)" d="M4 2h6v4H4zm4 1h1v2H8zM4 8h8v5H4z"/></svg>
+              </span>
+              <span class="card-title"><kbd>F</kbd><span>Explore</span></span>
+              <span class="why">Guide</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="progress-dock" id="progress-dock" hidden>
+        <div class="hearts" id="hearts"></div>
+      </div>
+    </section>
+
+    <div class="utility-strip">
+      <button class="opt back" id="back" type="button" hidden><kbd>B</kbd><span>Back</span></button>
+      <form class="find" id="find" role="search" hidden>
+        <label class="sr-only" for="q">Search this disk</label>
+        <div class="row">
+          <span class="find-icon" aria-hidden="true">
+            <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="currentColor" d="M4 2h5v1h1v1h1v5h-1v1h-1v1H4v-1H3V9H2V4h1V3h1zm1 2v1H4v3h1v1h3V8h1V5H8V4zm5 6h2v1h1v1h1v2h-2v-1h-1v-1h-1z"/></svg>
+          </span>
+          <input id="q" name="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search disk… (/)">
+          <button class="opt" type="submit">Find</button>
+        </div>
+        <output id="hint" for="q"></output>
+      </form>
     </div>
 
-    <section class="disk" id="disk" aria-labelledby="disk-title" hidden>
-      <header>
-        <h2 id="disk-title">DRIVE A: · 80 CLUSTERS</h2>
-        <p class="dim">Tap a cluster, or use arrow keys and Enter.</p>
-        <ul class="legend" aria-label="What the symbols mean">
-          <li><b>?</b> lost piece</li>
-          <li><b>▓</b> file</li>
-          <li><b>☻</b> Glitch</li>
-          <li><b>B</b> bad sector</li>
-          <li><b>·</b> free</li>
-        </ul>
+    <section class="disk os-win" id="disk" aria-labelledby="disk-title" hidden>
+      <header class="os-win-bar">
+        <div class="os-win-title">
+          <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <path fill="currentColor" d="M2 3h5l1 2h6v8H2z"/>
+          </svg>
+          <h2 id="disk-title">DISK MAP · DRIVE A:</h2>
+        </div>
+        <div class="os-win-ctrl" aria-hidden="true"><span>_</span><span>□</span><span>×</span></div>
       </header>
-      <div class="map" id="map" role="group" aria-label="Clusters on drive A"></div>
-      <div class="inspector" id="inspector" aria-live="polite">
-        <p class="dim">Select a cluster to read it.</p>
+
+      <div class="disk-subhead">
+        <p class="dim">Arrows + Enter, or click a cluster.</p>
+        <ul class="legend" aria-label="What the symbols mean">
+          <li>
+            <svg class="px-icon ic-lost" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M7 1h2v4h2v2h4v2h-4v2H9v4H7v-4H5V9H1V7h4V5h2z"/><path fill="var(--ink, #08060e)" d="M7 7h2v2H7z"/></svg>
+            lost piece
+          </li>
+          <li>
+            <svg class="px-icon ic-file" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 3h5l1 2h6v8H2z"/></svg>
+            file
+          </li>
+          <li>
+            <svg class="px-icon ic-mouse" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M7 1h2v2H7zM4 4h8v9H4z"/><path fill="var(--ink, #08060e)" d="M7 4h2v3H7zM5 7h6v1H5z"/></svg>
+            MOUSE.COM
+          </li>
+          <li>
+            <svg class="px-icon ic-cat" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 1h1v1h1v1h1v1h6V3h1V2h1V1h1v13H2z"/><path fill="var(--ink, #08060e)" d="M4 7h1v1H4zm2 0h1v1H6zm-1 1h1v1H5zm-1 1h1v1H4zm2 0h1v1H6zm3-2h1v1H9zm2 0h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1H9zm2 0h1v1h-1zm-4 2h2v1H7z"/></svg>
+            Glitch
+          </li>
+          <li>
+            <svg class="px-icon ic-bad" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M3 3h2v2h2v2h2V5h2V3h2v2h-2v2H9v2h2v2h2v2h-2v-2H9V9H7v2H5v2H3v-2h2V9h2V7H5V5H3z"/></svg>
+            bad
+          </li>
+          <li>
+            <span class="empty-swatch" aria-hidden="true"></span>
+            free
+          </li>
+        </ul>
       </div>
+
+      <div class="disk-body">
+        <div class="disk-left">
+          <div class="map" id="map" role="group" aria-label="Clusters on drive A"></div>
+          <div class="fragments-tray" id="fragments" aria-label="Recovered fragments"></div>
+        </div>
+        <div class="inspector" id="inspector" aria-live="polite">
+          <p class="dim">Pick a cluster to inspect.</p>
+        </div>
+      </div>
+
       <div class="box recovered chkdsk" id="chkdsk" aria-live="polite" hidden></div>
     </section>
 

@@ -1,12 +1,18 @@
 // The cluster map: one button per cluster, walked with the arrow keys (one tab stop for the whole map).
 
 import { el } from '../lib/dom.js';
+import { icon } from '../lib/icons.js';
 import { COLS, clusterName } from '../core/disk.js';
 import { FILES } from '../core/files.js';
 
-/** Characters from the IBM PC's own character set. */
-const GLYPH = { free: '·', file: '▓', toy: '▓', cat: '☻', bad: 'B', lost: '?' };
-const FOUND = '√';
+function cellGraphic(kind, seen = false) {
+  if (kind === 'lost') return icon(seen ? 'check' : 'sparkle');
+  if (kind === 'toy') return icon('mouse');
+  if (kind === 'file') return icon('folder');
+  if (kind === 'cat') return icon('cat');
+  if (kind === 'bad') return icon('bad');
+  return null;
+}
 
 export function describe(cell, found = false) {
   const at = `Cluster ${clusterName(cell.index)}`;
@@ -22,16 +28,19 @@ export class SectorMap {
     this.onSelect = onSelect;
     this.current = 0;
     this.buttons = cells.map((cell) =>
-      el('button', {
-        type: 'button',
-        class: 'cluster',
-        'data-kind': cell.kind,
-        'aria-label': describe(cell),
-        tabindex: '-1',
-        text: GLYPH[cell.kind],
-        onclick: () => this.select(cell.index),
-        onfocus: () => this.setCurrent(cell.index),
-      }),
+      el(
+        'button',
+        {
+          type: 'button',
+          class: 'cluster',
+          'data-kind': cell.kind,
+          'aria-label': describe(cell),
+          tabindex: '-1',
+          onclick: () => this.select(cell.index),
+          onfocus: () => this.setCurrent(cell.index),
+        },
+        cellGraphic(cell.kind, false),
+      ),
     );
     this.buttons[0].tabIndex = 0;
     root.replaceChildren(...this.buttons);
@@ -56,13 +65,13 @@ export class SectorMap {
     this.onSelect(this.cells[index], this.buttons[index]);
   }
 
-  /** Marks a cluster as looked at. A lost piece that has been found gets a tick. */
+  /** Marks a cluster as looked at. Lost pieces get a checkmark. */
   mark(index) {
     const button = this.buttons[index];
     const cell = this.cells[index];
     button.classList.add('seen');
     if (cell.kind === 'lost') {
-      button.textContent = FOUND;
+      button.replaceChildren(cellGraphic(cell.kind, true));
       button.setAttribute('aria-label', describe(cell, true));
     }
   }

@@ -36,7 +36,7 @@ Expect 200, 404 and 404 respectively. A browser console entry for the missing do
 ## Credits
 
 - Glitch's pictures: generated with ChatGPT (OpenAI image generation) from my own character design.
-- Code written with help from Claude Code and OpenAI Codex (GPT-6).
+- Code and UI written with help from Claude Code, OpenAI Codex (GPT-6), and Antigravity (Gemini).
 - Fonts: IBM VGA 9x16 and IBM BIOS from VileR's Ultimate Oldschool PC Font Pack, used under CC BY-SA 4.0. [Font pack](https://int10h.org/oldschool-pc-fonts/) · [Font license](assets/fonts/LICENSE-oldschool-pc-fonts.txt)
 - Colours: the CGA palette 1 idea (magenta and cyan on black), pushed toward Glitch's pinks.
 
