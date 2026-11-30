@@ -3,7 +3,7 @@ import { Cat } from '../glitch/cat.js';
 import { lostList, forgetAll } from '../lib/store.js';
 import { chkName } from '../recovery/chkdsk.js';
 import { sound, mountSoundToggle } from '../lib/sound.js';
-import { liveRoom } from '../lib/room-video.js';
+import { scrollBuddy } from '../lib/scroll-buddy.js';
 
 const figure = $('#cat');
 const says = $('#says');
@@ -27,10 +27,10 @@ pet.addEventListener('click', () => {
 });
 
 mountSoundToggle($('#sound-slot'));
-liveRoom(document.querySelector('.room-center'));
+scrollBuddy(figure);
 document.addEventListener('click', (event) => {
   const target = event.target instanceof Element ? event.target.closest('button, a') : null;
-  if (target && target !== pet && !target.classList.contains('sound-toggle')) sound.play('click');
+  if (target && target !== pet && !target.classList.contains('sound-toggle') && !target.hasAttribute('data-own-sound')) sound.play('click');
 });
 
 const list = $('#hoard');
