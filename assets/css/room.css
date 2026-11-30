@@ -768,3 +768,31 @@
     transform: none !important;
   }
 }
+
+/* "Abort, Retry, Meow?" on the CRT: the ways out, always in the first screen. */
+.crt-prompt {
+  margin: 0.35em 0 0;
+  font-size: clamp(9px, 4.8cqw, 14px);
+  color: var(--fg, #ffd6ec);
+}
+.crt-prompt a,
+.crt-prompt button {
+  display: inline-block;
+  padding: 0.15em 0.1em;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--cyan, #6fe8ff);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.crt-prompt a::first-letter,
+.crt-prompt button::first-letter { color: #fff; }
+.crt-prompt a:hover,
+.crt-prompt button:hover { color: #fff; }
+.crt-prompt a:focus-visible,
+.crt-prompt button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 40rem) {
+  .crt-prompt { display: none; }
+}

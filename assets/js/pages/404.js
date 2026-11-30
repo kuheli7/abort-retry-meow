@@ -33,6 +33,10 @@ for (const node of document.querySelectorAll('[data-dos-path]')) node.textConten
 const retry = $('#retry');
 retry.href = guess.route.path;
 $('.why', retry).textContent = guess.route.name;
+// The DOS line on the CRT: the same ways out, inside the first screen.
+const crtRetry = $('#crt-retry');
+crtRetry.href = guess.route.path;
+crtRetry.setAttribute('aria-label', `Retry, go to ${guess.route.name}`);
 
 const back = $('#back');
 const cameFromHere = (() => {
@@ -101,6 +105,8 @@ petButton.addEventListener('click', () => {
   say(pick(LINES.pet, pets.length - 1));
   hearts.earn('pet');
 });
+$('#crt-meow-wrap').hidden = false;
+$('#crt-meow').addEventListener('click', () => petButton.click());
 
 function crash() {
   crashed = true;
