@@ -1012,6 +1012,9 @@ function initSurprises() {
     if (meowBuffer === 'meow') {
       meowBuffer = '';
       triggerMeow();
+    } else if (meowBuffer === 'fish') {
+      meowBuffer = '';
+      fishMod?.dropFish(true);
     }
   });
 
@@ -1066,6 +1069,10 @@ function initSurprises() {
   fineQuery?.addEventListener('change', () => {
     if (!hasFinePointer()) stopTrails();
   });
+
+  // An odd fish falls into the room now and then (Home and 404 only).
+  let fishMod = null;
+  if (document.querySelector('.room-center') && !reducedMotion()) import('./fish.js').then((m) => { fishMod = m; m.startFish(); }).catch(() => {});
 
   // Boot (never play sounds on load)
   resizeBg();

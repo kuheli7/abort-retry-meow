@@ -256,6 +256,46 @@
   100% { left: 110%; top: 12%; rotate: -4deg; }
 }
 
+/* The moon's eye (alive.js): opens now and then, follows the mouse, blinks, closes. */
+.alive-eye {
+  width: 1.15%;
+  aspect-ratio: 8 / 5;
+  transform: translate(-50%, -50%);
+}
+
+.alive-layer.is-tall .alive-eye { width: 3.2%; }
+
+.alive-eye .alive-eyeball {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5' shape-rendering='crispEdges'%3E%3Cpath fill='%230e0308' d='M2 0h4v1H2zM1 1h1v1H1zM6 1h1v1H6zM0 2h1v1H0zM7 2h1v1H7zM1 3h1v1H1zM6 3h1v1H6zM2 4h4v1H2z'/%3E%3Cpath fill='%23fff4ee' d='M2 1h4v1H2zM1 2h6v1H1zM2 3h4v1H2z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  opacity: 0;
+  transform: scaleY(0.2);
+  transition: transform 0.3s steps(3, end), opacity 0s linear 0.3s;
+}
+
+.alive-eye.is-open .alive-eyeball {
+  opacity: 1;
+  transform: none;
+  transition: transform 0.3s steps(3, end), opacity 0s;
+}
+
+.alive-eye.is-open.is-blink .alive-eyeball {
+  transform: scaleY(0.2);
+  transition-duration: 0.12s, 0s;
+}
+
+.alive-eye .alive-pupil {
+  left: 37.5%;
+  top: 40%;
+  width: 25%;
+  height: 40%;
+  background: #0e0308;
+  transition: transform 0.2s steps(2, end);
+}
+
 .alive-off,
 .alive-off i,
 .alive-off i i { animation-play-state: paused !important; }

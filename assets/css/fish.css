@@ -1,0 +1,91 @@
+/* The odd fish that falls into the room now and then (fish.js). Decoration, gone in seconds. */
+.fish-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fish-drop {
+  position: absolute;
+  display: block;
+  width: clamp(40px, 4.4%, 72px);
+  aspect-ratio: 20 / 14;
+  transform: translate(-50%, -100%);
+  pointer-events: auto;
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%230e0308' d='M5 0h3v1H5zM4 1h5v1H4zM2 2h9v1H2zM1 3h11v1H1zM1 4h13v2H1zM2 6h12v2H2zM2 8h11v1H2zM2 9h10v1H2zM3 10h8v1H3zM3 11h7v1H3zM4 12h5v1H4zM5 13h3v1H5z'/%3E%3Cpath fill='%23ffe8ef' d='M5 1h3v2H5zM2 3h2v1H2zM5 3h3v1H5zM9 3h2v1H9zM2 4h9v1H2zM2 5h11v1H2zM3 6h10v2H3zM3 8h9v1H3zM3 9h8v1H3zM4 10h6v1H4zM4 11h5v1H4zM5 12h3v1H5z'/%3E%3Cpath fill='%23ff7e9e' d='M6 2h1v2H6zM3 4h1v2H3zM9 4h1v2H9zM11 6h1v2H11zM5 7h3v1H5zM4 8h5v2H4zM5 10h3v1H5z'/%3E%3C/svg%3E") 12 2,
+    pointer;
+}
+
+.fish-body {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 2px 0 rgba(14, 3, 8, 0.65));
+}
+
+.fish-body svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fish-drop.is-flip .fish-body svg { transform: scaleX(-1); }
+
+/* lands with a squash, then flops about */
+.fish-drop.is-landed .fish-body { animation: fish-flop 0.56s steps(1, end) 4; }
+
+@keyframes fish-flop {
+  0% { transform: scale(1.2, 0.76); }
+  25% { transform: translateY(-30%) rotate(-14deg); }
+  50% { transform: scale(1.12, 0.86); }
+  75% { transform: translateY(-16%) rotate(12deg); }
+  100% { transform: none; }
+}
+
+/* gets up and walks off on its little legs */
+.fish-drop.is-walk .fish-body { animation: fish-walk 0.4s steps(1, end) infinite; }
+
+@keyframes fish-walk {
+  0% { transform: none; }
+  50% { transform: translateY(-9%) rotate(-5deg); }
+}
+
+/* clicked: boings back up through the ceiling */
+.fish-drop.is-boing .fish-body { animation: fish-spin 0.7s steps(7, end) forwards; }
+
+@keyframes fish-spin {
+  to { transform: rotate(-720deg) scale(0.8); }
+}
+
+.fish-blub {
+  position: absolute;
+  left: 72%;
+  bottom: 96%;
+  font: 400 12px/1 "IBM VGA 9x16", monospace;
+  color: #6fe8ff;
+  text-shadow: 1px 1px 0 #0e0308;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.fish-drop.is-flip .fish-blub { left: auto; right: 72%; }
+.fish-drop.is-blub .fish-blub { animation: fish-blub 1.5s steps(6, end) forwards; }
+
+@keyframes fish-blub {
+  0% { opacity: 1; transform: none; }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-14px); }
+}
+
+@media (max-width: 40rem) {
+  .fish-drop { width: clamp(34px, 10%, 56px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fish-drop { display: none; }
+}

@@ -67,12 +67,60 @@ function sky([x, y, w, h]) {
   return box;
 }
 
+// The moon in the window: now and then a little eye opens in the crescent, looks at you, blinks, closes.
+const EYES = { 'room-wide': [18.6, 21], 'room-tall': [55.6, 13.3] };
+const eyes = [];
+function moonEye([x, y]) {
+  const eye = document.createElement('i');
+  eye.className = 'alive-eye';
+  Object.assign(eye.style, { left: `${x}%`, top: `${y}%` });
+  const ball = document.createElement('i');
+  ball.className = 'alive-eyeball';
+  const pupil = document.createElement('i');
+  pupil.className = 'alive-pupil';
+  ball.append(pupil);
+  eye.append(ball);
+  eyes.push({ eye, pupil });
+  return eye;
+}
+
+function lookAt(event) {
+  for (const { eye, pupil } of eyes) {
+    if (!eye.classList.contains('is-open')) continue;
+    const r = eye.getBoundingClientRect();
+    if (!r.width) continue;
+    const dx = event.clientX - (r.left + r.width / 2);
+    const dy = event.clientY - (r.top + r.height / 2);
+    const tx = dx < -30 ? -50 : dx > 30 ? 50 : 0;
+    const ty = dy < -30 ? -50 : 0;
+    pupil.style.transform = `translate(${tx}%, ${ty}%)`;
+  }
+}
+
+function moonWatch() {
+  if (!eyes.length) return;
+  window.addEventListener('pointermove', lookAt, { passive: true });
+  const cycle = (wait) => setTimeout(() => {
+    const shown = eyes.find(({ eye }) => eye.getClientRects().length && !eye.closest('.alive-off'));
+    if (shown && !document.hidden && !reduce.matches) {
+      const { eye } = shown;
+      eye.classList.add('is-open');
+      setTimeout(() => eye.classList.add('is-blink'), 1700);
+      setTimeout(() => eye.classList.remove('is-blink'), 1850);
+      setTimeout(() => eye.classList.remove('is-open'), 3600);
+    }
+    cycle(rnd(9000, 16000));
+  }, wait);
+  cycle(rnd(6000, 9000));
+}
+
 function layer(name, motes) {
   const box = document.createElement('div');
   box.className = 'alive-layer';
   box.setAttribute('aria-hidden', 'true');
   (SPOTS[name] || []).forEach((s) => box.append(spot(s)));
   if (SKIES[name]) box.append(sky(SKIES[name]));
+  if (EYES[name]) box.append(moonEye(EYES[name]));
   for (let i = 0; i < motes; i += 1) {
     const m = document.createElement('i');
     m.className = 'alive-mote';
@@ -135,6 +183,7 @@ function roomLayer() {
   room.prepend(wide);
   watch(wide);
   watch(tall);
+  moonWatch();
 }
 
 // Stickers: each kind gets its own idle, only where nothing else already moves it.
