@@ -12,6 +12,7 @@ import { SectorMap } from '../recovery/sectors.js';
 import { Inspector } from '../recovery/inspector.js';
 import { Hearts } from '../recovery/hearts.js';
 import { renderChkdsk, renderFragments } from '../recovery/chkdsk.js';
+import { sound, mountSoundToggle } from '../lib/sound.js';
 
 const path = location.pathname;
 const shown = displayPath(path + location.search);
@@ -90,7 +91,11 @@ petButton.addEventListener('click', () => {
   const now = performance.now();
   pets = pets.filter((time) => now - time < 3000);
   pets.push(now);
-  if (pets.length >= 6) return crash();
+  if (pets.length >= 6) {
+    sound.play('error');
+    return crash();
+  }
+  sound.play('purr');
   if (!hearts.full) cat.setMood('happy', 900);
   say(pick(LINES.pet, pets.length - 1));
   hearts.earn('pet');
@@ -109,6 +114,7 @@ function crash() {
 }
 
 $('#reboot').addEventListener('click', () => {
+  sound.play('boot');
   halt.hidden = true;
   crashed = false;
   cat.setMood(hearts.full ? 'whitedown' : 'happy', hearts.full ? 0 : 900);
@@ -197,6 +203,23 @@ const hearts = new Hearts($('#hearts'), {
   },
 });
 
+// Every heart chimes; address pieces get their own three notes, and the last heart plays the jingle.
+const earnHeart = hearts.earn.bind(hearts);
+hearts.earn = (source) => {
+  const fresh = earnHeart(source);
+  if (fresh) sound.play(hearts.full ? 'win' : source.startsWith('chain') ? 'piece' : 'heart');
+  return fresh;
+};
+
+// A small blip for every button and link, except the ones with their own sound.
+mountSoundToggle($('#sound-slot'));
+document.addEventListener('click', (event) => {
+  const target = event.target instanceof Element ? event.target.closest('button, a') : null;
+  if (target && target !== petButton && target.id !== 'reboot' && !target.classList.contains('sound-toggle')) {
+    sound.play('click');
+  }
+});
+
 const inspector = new Inspector($('#inspector'), {
   onRunMouse(event) {
     if (crashed) return announce('Reboot Glitch to run MOUSE.COM.');
@@ -208,6 +231,7 @@ const inspector = new Inspector($('#inspector'), {
     runMouse(event, figure, {
       onCatch() {
         say('caught it!');
+        sound.play('catch');
         if (!hearts.full) announce('Glitch caught the mouse.');
         hearts.earn('toy');
       },
@@ -246,6 +270,7 @@ function onSelect(cell, button) {
     if (!hearts.full) cat.setMood('confused', 1400);
     say(LINES.cat);
   } else if (cell.kind === 'bad') {
+    sound.play('error');
     if (!hearts.full) cat.setMood('sulk', 1600);
     say(LINES.bad);
   } else if (cell.kind === 'free') {

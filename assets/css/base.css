@@ -222,6 +222,62 @@ kbd {
   text-decoration: none;
 }
 
+/* Sound on/off switch, mounted by sound.js. */
+.topbar-drive {
+  margin-left: auto;
+}
+
+.topbar-sound {
+  display: inline-flex;
+  align-items: center;
+}
+
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 30px;
+  padding: 0.25rem 0.55rem;
+  border: 2px solid var(--cyan);
+  background: var(--panel);
+  color: var(--cyan);
+  font-family: var(--chunky);
+  font-size: 10px;
+  line-height: 1;
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+}
+
+.sound-toggle.is-muted {
+  border-color: var(--fg-deep);
+  color: var(--fg-dim);
+}
+
+.sound-toggle:hover,
+.sound-toggle:focus-visible {
+  background: var(--cyan);
+  border-color: var(--cyan);
+  color: var(--ink);
+}
+
+.sound-toggle.is-muted:hover,
+.sound-toggle.is-muted:focus-visible {
+  background: var(--hot);
+  border-color: var(--hot);
+  color: var(--ink);
+}
+
+.sound-icon {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+}
+
+.sound-icon .px-icon {
+  width: 100%;
+  height: 100%;
+}
+
 .topbar a:hover {
   background: transparent;
   color: var(--cyan);

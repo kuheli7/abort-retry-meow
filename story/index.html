@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The way home · Glitch's computer</title>
+  <meta name="description" content="Walk with Glitch the cat through the computer to find the way home.">
+  <meta name="theme-color" content="#0f0b1a">
+  <link rel="icon" id="tab-icon" href="/assets/img/tab/hood.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-vga-9x16.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-bios.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/story.css">
+  <script type="module" src="/assets/js/pages/story.js"></script>
+</head>
+<body>
+  <a class="skip" href="#story-stage">Skip to story</a>
+
+  <header class="topbar">
+    <a class="topbar-brand" href="/">
+      <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+        <path fill="currentColor" d="M2 1h1v1h1v1h1v1h6V3h1V2h1V1h1v13H2z"/>
+        <path fill="var(--ink, #08060e)" d="M4 7h1v1H4zm2 0h1v1H6zm-1 1h1v1H5zm-1 1h1v1H4zm2 0h1v1H6zm3-2h1v1H9zm2 0h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1H9zm2 0h1v1h-1zm-4 2h2v1H7z"/>
+      </svg>
+      <span>GLITCH OS</span>
+      <span class="topbar-ver">v1.04</span>
+    </a>
+    <span class="topbar-drive">
+      <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+        <path fill="currentColor" d="M2 2h10l2 2v10H2z"/>
+        <path fill="var(--ink, #08060e)" d="M4 2h6v4H4zm4 1h1v2H8zM4 8h8v5H4z"/>
+      </svg>
+      <span>DRIVE A: · GLITCH.EXE</span>
+    </span>
+    <span class="topbar-sound" id="sound-slot"></span>
+  </header>
+
+  <main id="main" class="screen story-screen" tabindex="-1">
+    <section class="story-shell" id="story-stage" aria-labelledby="story-title" tabindex="0">
+      <header class="story-hud">
+        <div class="hud-title-wrap">
+          <h1 id="story-title">GLITCH.EXE · the way home</h1>
+          <p class="hud-scene" id="hud-scene">01 / 06 · the desk, 3am</p>
+        </div>
+        <div class="hud-pieces" id="hud-pieces" aria-label="Address pieces collected: 0 of 3">
+          <span class="hud-pieces-label">pieces <strong id="pieces-count">0</strong>/3</span>
+          <span class="hud-piece-slots" aria-hidden="true">
+            <img class="hud-piece" data-piece="0" src="/assets/img/stickers/piece-pink.webp" alt="" decoding="async">
+            <img class="hud-piece" data-piece="1" src="/assets/img/stickers/piece-lilac.webp" alt="" decoding="async">
+            <img class="hud-piece" data-piece="2" src="/assets/img/stickers/piece-cyan.webp" alt="" decoding="async">
+          </span>
+        </div>
+      </header>
+
+      <div class="stage-viewport" id="stage-viewport">
+        <div class="story-strip" id="story-strip" style="--scene: 0;">
+          <!-- Scene 1: the desk, 3am -->
+          <article class="scene scene-1" data-scene="0" aria-label="Scene 1: the desk, 3am">
+            <div class="s1-wall" aria-hidden="true">
+              <div class="s1-window">
+                <span class="s1-moon"></span>
+                <span class="s1-stars"></span>
+                <span class="s1-skyline"></span>
+              </div>
+              <img class="st st-vine" src="/assets/img/stickers/vine.webp" alt="" aria-hidden="true" decoding="async">
+              <div class="s1-shelf">
+                <img class="st st-jar" src="/assets/img/stickers/star-jar.webp" alt="" aria-hidden="true" decoding="async">
+                <img class="st st-books" src="/assets/img/stickers/books.webp" alt="" aria-hidden="true" decoding="async">
+              </div>
+            </div>
+            <div class="s1-desk" aria-hidden="true">
+              <img class="st st-plant" src="/assets/img/stickers/plant.webp" alt="" aria-hidden="true" decoding="async">
+              <img class="st st-mug" src="/assets/img/stickers/mug.webp" alt="" aria-hidden="true" decoding="async">
+            </div>
+            <button class="crt-prop" id="desk-crt" type="button" aria-label="Switch on the CRT monitor">
+              <span class="crt-case">
+                <span class="crt-glass">
+                  <span class="crt-scanlines" aria-hidden="true"></span>
+                  <span class="crt-boot-text" id="crt-boot-text" aria-hidden="true">OFF</span>
+                </span>
+                <span class="crt-controls" aria-hidden="true">
+                  <span class="crt-dots"><i></i><i></i><i></i></span>
+                  <span class="crt-power-led"></span>
+                </span>
+              </span>
+              <span class="crt-base" aria-hidden="true"></span>
+            </button>
+          </article>
+
+          <!-- Scene 2: inside the wires -->
+          <article class="scene scene-2" data-scene="1" aria-label="Scene 2: inside the wires">
+            <div class="s2-tunnel" aria-hidden="true">
+              <div class="cable-bank cable-top"></div>
+              <div class="cable-bank cable-mid"></div>
+              <div class="cable-bank cable-low"></div>
+              <div class="wire-leds">
+                <i class="led led-a"></i><i class="led led-b"></i><i class="led led-c"></i>
+                <i class="led led-d"></i><i class="led led-e"></i><i class="led led-f"></i>
+              </div>
+              <img class="st s2-chip" src="/assets/img/stickers/chip.webp" alt="" aria-hidden="true" decoding="async">
+              <img class="st s2-key" src="/assets/img/stickers/key.webp" alt="" aria-hidden="true" decoding="async">
+            </div>
+            <div class="wire-darkness" aria-hidden="true"></div>
+            <button class="prop-lantern" id="wire-lantern" type="button" aria-label="Switch on the lantern">
+              <span class="lantern-aura" aria-hidden="true"></span>
+              <img class="st" src="/assets/img/stickers/lantern.webp" alt="" aria-hidden="true" decoding="async">
+            </button>
+          </article>
+
+          <!-- Scene 3: the folder forest -->
+          <article class="scene scene-3" data-scene="2" aria-label="Scene 3: the folder forest">
+            <div class="s3-trees" aria-hidden="true">
+              <span class="folder-tree tree-a"></span>
+              <span class="folder-tree tree-b"></span>
+              <span class="folder-tree tree-c"></span>
+              <span class="folder-tree tree-d"></span>
+              <span class="paper-sheet p1"></span>
+              <span class="paper-sheet p2"></span>
+              <span class="paper-sheet p3"></span>
+              <img class="st s3-sparkles" src="/assets/img/stickers/sparkles.webp" alt="" aria-hidden="true" decoding="async">
+            </div>
+            <div class="s3-ground" aria-hidden="true"></div>
+            <div class="forest-folders" id="forest-folders">
+              <button class="forest-folder" type="button" data-folder="0" aria-label="Open first lost folder">
+                <img class="st folder-pic" src="/assets/img/stickers/folder.webp" alt="" aria-hidden="true" decoding="async">
+                <img class="st popped-piece" src="/assets/img/stickers/piece-pink.webp" alt="" aria-hidden="true" decoding="async">
+              </button>
+              <button class="forest-folder" type="button" data-folder="1" aria-label="Open second lost folder">
+                <img class="st folder-pic" src="/assets/img/stickers/folder.webp" alt="" aria-hidden="true" decoding="async">
+                <img class="st popped-piece" src="/assets/img/stickers/piece-lilac.webp" alt="" aria-hidden="true" decoding="async">
+              </button>
+              <button class="forest-folder" type="button" data-folder="2" aria-label="Open third lost folder">
+                <img class="st folder-pic" src="/assets/img/stickers/folder.webp" alt="" aria-hidden="true" decoding="async">
+                <img class="st popped-piece" src="/assets/img/stickers/piece-cyan.webp" alt="" aria-hidden="true" decoding="async">
+              </button>
+            </div>
+          </article>
+
+          <!-- Scene 4: the 404 gap -->
+          <article class="scene scene-4" data-scene="3" aria-label="Scene 4: the 404 gap">
+            <div class="s4-void" aria-hidden="true">
+              <div class="s4-sign" id="gap-sign">404</div>
+              <div class="s4-cliff cliff-left"></div>
+              <div class="s4-cliff cliff-right"></div>
+            </div>
+            <button class="bridge-gap" id="bridge-gap" type="button" aria-label="Use address pieces to fix the floppy bridge">
+              <span class="plank-slot" data-plank="0">
+                <img class="st plank-piece" src="/assets/img/stickers/piece-pink.webp" alt="" aria-hidden="true" decoding="async">
+                <img class="st plank-floppy" src="/assets/img/stickers/floppy-pink.webp" alt="" aria-hidden="true" decoding="async">
+              </span>
+              <span class="plank-slot" data-plank="1">
+                <img class="st plank-piece" src="/assets/img/stickers/piece-lilac.webp" alt="" aria-hidden="true" decoding="async">
+                <img class="st plank-floppy" src="/assets/img/stickers/floppy-purple.webp" alt="" aria-hidden="true" decoding="async">
+              </span>
+              <span class="plank-slot" data-plank="2">
+                <img class="st plank-piece" src="/assets/img/stickers/piece-cyan.webp" alt="" aria-hidden="true" decoding="async">
+                <img class="st plank-floppy" src="/assets/img/stickers/floppy-pink.webp" alt="" aria-hidden="true" decoding="async">
+              </span>
+            </button>
+          </article>
+
+          <!-- Scene 5: play with me! -->
+          <article class="scene scene-5" data-scene="4" aria-label="Scene 5: play with me!">
+            <div class="game-hud">
+              <div class="game-lives" id="game-lives" aria-label="3 lives left">
+                <img class="life-heart" src="/assets/img/stickers/heart-full.webp" alt="" aria-hidden="true" decoding="async">
+                <img class="life-heart" src="/assets/img/stickers/heart-full.webp" alt="" aria-hidden="true" decoding="async">
+                <img class="life-heart" src="/assets/img/stickers/heart-full.webp" alt="" aria-hidden="true" decoding="async">
+              </div>
+              <div class="game-scores">
+                <span id="game-score">caught 0/8</span>
+                <span class="game-best" id="game-best">best 0</span>
+              </div>
+              <button class="game-pause-btn" id="game-pause" type="button" hidden>PAUSE (P)</button>
+            </div>
+
+            <div class="game-arena" id="game-arena">
+              <div class="game-drops" id="game-drops" aria-hidden="true"></div>
+              <div class="game-catcher" id="game-catcher" style="left: 55%;" aria-hidden="true">
+                <img class="st" src="/assets/img/stickers/box.webp" alt="" decoding="async">
+              </div>
+              <div class="game-banner" id="game-banner">
+                <p class="game-banner-title" id="game-banner-title">catch 8 toys! dodge chips!</p>
+                <button class="game-start-btn" id="game-start" type="button">press v to play</button>
+              </div>
+            </div>
+            <div class="s5-floor" aria-hidden="true"></div>
+          </article>
+
+          <!-- Scene 6: the way home -->
+          <article class="scene scene-6" data-scene="5" aria-label="Scene 6: the way home">
+            <div class="s6-backdrop" aria-hidden="true">
+              <img class="st s6-sparkles" src="/assets/img/stickers/sparkles.webp" alt="" aria-hidden="true" decoding="async">
+              <img class="st s6-lantern" src="/assets/img/stickers/lantern.webp" alt="" aria-hidden="true" decoding="async">
+              <img class="st s6-jar" src="/assets/img/stickers/star-jar.webp" alt="" aria-hidden="true" decoding="async">
+              <img class="st s6-plant" src="/assets/img/stickers/plant.webp" alt="" aria-hidden="true" decoding="async">
+            </div>
+            <div class="s6-floor" aria-hidden="true"></div>
+            <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+            <nav class="home-signposts" aria-label="Places to go">
+              <a class="signpost" href="/">
+                <img class="st" src="/assets/img/stickers/house.webp" alt="" aria-hidden="true" decoding="async">
+                <span><strong>Home</strong><small>/</small></span>
+              </a>
+              <a class="signpost" href="/#play">
+                <img class="st" src="/assets/img/stickers/manual.webp" alt="" aria-hidden="true" decoding="async">
+                <span><strong>How to play</strong><small>/#play</small></span>
+              </a>
+              <a class="signpost" href="/#lost">
+                <img class="st" src="/assets/img/stickers/box.webp" alt="" aria-hidden="true" decoding="async">
+                <span><strong>Lost &amp; found</strong><small>/#lost</small></span>
+              </a>
+              <a class="signpost signpost-broken" href="/where-did-it-go">
+                <img class="st" src="/assets/img/stickers/map-disk.webp" alt="" aria-hidden="true" decoding="async">
+                <span><strong>a broken link</strong><small>see 404 again</small></span>
+              </a>
+            </nav>
+          </article>
+        </div>
+
+        <!-- ONE single Glitch actor on stage across all scenes -->
+        <button class="glitch-actor" id="glitch-actor" type="button" data-pose="idle" data-scene="0" aria-label="Pet Glitch">
+          <span class="glitch-sprite" aria-hidden="true"></span>
+          <span class="pet-heart" id="pet-heart" aria-hidden="true">
+            <img src="/assets/img/stickers/heart-full.webp" alt="" decoding="async">
+          </span>
+        </button>
+      </div>
+
+      <div class="stage-bar">
+        <div class="stage-controls">
+          <button class="ctrl-btn" id="btn-prev" type="button" aria-label="Walk back" disabled>&lt;</button>
+          <button class="ctrl-btn ctrl-use" id="btn-use" type="button" aria-label="Use in this scene">USE v</button>
+          <button class="ctrl-btn" id="btn-next" type="button" aria-label="Walk forward" disabled>&gt;</button>
+        </div>
+        <p class="key-hint" aria-hidden="true"><kbd>&lt;-</kbd> <kbd>-&gt;</kbd> walk &nbsp; <kbd>v</kbd> use</p>
+      </div>
+
+      <div class="caption-bar">
+        <p class="caption-text" id="caption-text" aria-live="polite">it's late. glitch is poking the computer again.</p>
+        <nav class="scene-dots" id="scene-dots" aria-label="Scenes">
+          <button class="scene-dot is-active" type="button" data-dot="0" aria-label="Scene 1: the desk, 3am" aria-current="step"></button>
+          <button class="scene-dot" type="button" data-dot="1" aria-label="Scene 2: inside the wires (locked)" aria-disabled="true"></button>
+          <button class="scene-dot" type="button" data-dot="2" aria-label="Scene 3: the folder forest (locked)" aria-disabled="true"></button>
+          <button class="scene-dot" type="button" data-dot="3" aria-label="Scene 4: the 404 gap (locked)" aria-disabled="true"></button>
+          <button class="scene-dot" type="button" data-dot="4" aria-label="Scene 5: play with me! (locked)" aria-disabled="true"></button>
+          <button class="scene-dot" type="button" data-dot="5" aria-label="Scene 6: the way home (locked)" aria-disabled="true"></button>
+        </nav>
+      </div>
+
+      <noscript>
+        <p class="noscript-note">JavaScript is off, so Glitch is resting at the desk. Turn on JavaScript to walk through the story, or head <a href="/">back Home</a>.</p>
+      </noscript>
+    </section>
+
+    <section class="chapter-book" aria-labelledby="chapters-title">
+      <div class="sec-head">
+        <h2 id="chapters-title">Chapter book</h2>
+        <img class="sec-sticker" src="/assets/img/stickers/scroll.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      </div>
+      <ol class="chapters" id="chapters">
+        <li>
+          <button class="chapter-card is-unlocked is-current" type="button" data-jump="0">
+            <span class="tape" aria-hidden="true"></span>
+            <span class="chapter-thumb">
+              <span class="chapter-num">01</span>
+              <img class="st" src="/assets/img/stickers/mug.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            </span>
+            <strong class="chapter-name">the desk, 3am</strong>
+            <span class="chapter-line">glitch pokes a sleeping crt.</span>
+          </button>
+        </li>
+        <li>
+          <button class="chapter-card" type="button" data-jump="1" aria-disabled="true">
+            <span class="tape" aria-hidden="true"></span>
+            <span class="chapter-thumb">
+              <span class="chapter-num">02</span>
+              <img class="st" src="/assets/img/stickers/lantern.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            </span>
+            <strong class="chapter-name">inside the wires</strong>
+            <span class="chapter-line">a dark tunnel lit by one lantern.</span>
+          </button>
+        </li>
+        <li>
+          <button class="chapter-card" type="button" data-jump="2" aria-disabled="true">
+            <span class="tape" aria-hidden="true"></span>
+            <span class="chapter-thumb">
+              <span class="chapter-num">03</span>
+              <img class="st" src="/assets/img/stickers/folder.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            </span>
+            <strong class="chapter-name">the folder forest</strong>
+            <span class="chapter-line">three lost pieces hide in folders.</span>
+          </button>
+        </li>
+        <li>
+          <button class="chapter-card" type="button" data-jump="3" aria-disabled="true">
+            <span class="tape" aria-hidden="true"></span>
+            <span class="chapter-thumb">
+              <span class="chapter-num">04</span>
+              <img class="st" src="/assets/img/stickers/floppy-pink.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            </span>
+            <strong class="chapter-name">the 404 gap</strong>
+            <span class="chapter-line">snap floppy planks over the void.</span>
+          </button>
+        </li>
+        <li>
+          <button class="chapter-card" type="button" data-jump="4" aria-disabled="true">
+            <span class="tape" aria-hidden="true"></span>
+            <span class="chapter-thumb">
+              <span class="chapter-num">05</span>
+              <img class="st" src="/assets/img/stickers/toy-mouse.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            </span>
+            <strong class="chapter-name">play with me!</strong>
+            <span class="chapter-line">catch toys in a box, dodge bugs.</span>
+          </button>
+        </li>
+        <li>
+          <button class="chapter-card" type="button" data-jump="5" aria-disabled="true">
+            <span class="tape" aria-hidden="true"></span>
+            <span class="chapter-thumb">
+              <span class="chapter-num">06</span>
+              <img class="st" src="/assets/img/stickers/house.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+            </span>
+            <strong class="chapter-name">the way home</strong>
+            <span class="chapter-line">hood down, doors open to the site.</span>
+          </button>
+        </li>
+      </ol>
+    </section>
+
+    <p class="sr-only" id="live" aria-live="polite"></p>
+  </main>
+
+  <footer class="keybar">
+    <a href="/">Home</a>
+    <a href="/#play">How to play</a>
+    <a href="/#lost">Lost &amp; found</a>
+    <a href="#story-stage">Back to stage</a>
+  </footer>
+</body>
+</html>

@@ -2,6 +2,7 @@ import { $, el, announce } from '../lib/dom.js';
 import { Cat } from '../glitch/cat.js';
 import { lostList, forgetAll } from '../lib/store.js';
 import { chkName } from '../recovery/chkdsk.js';
+import { sound, mountSoundToggle } from '../lib/sound.js';
 
 const figure = $('#cat');
 const says = $('#says');
@@ -14,6 +15,7 @@ pet.hidden = false;
 
 let timer;
 pet.addEventListener('click', () => {
+  sound.play('purr');
   clearTimeout(timer);
   cat.setMood('whitedown');
   says.textContent = 'prrrt.';
@@ -21,6 +23,12 @@ pet.addEventListener('click', () => {
     cat.setMood('whitesleep');
     says.textContent = 'zzz';
   }, 2600);
+});
+
+mountSoundToggle($('#sound-slot'));
+document.addEventListener('click', (event) => {
+  const target = event.target instanceof Element ? event.target.closest('button, a') : null;
+  if (target && target !== pet && !target.classList.contains('sound-toggle')) sound.play('click');
 });
 
 const list = $('#hoard');

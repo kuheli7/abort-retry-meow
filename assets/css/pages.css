@@ -701,3 +701,93 @@ details li + li {
     translate: none;
   }
 }
+
+/* Home: the way into the story page. */
+.directory a:nth-child(5) {
+  border-top-color: #ffc285;
+}
+
+.desk .story-promo {
+  margin-top: 1.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.promo-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.8rem;
+  border: 2px solid var(--hot);
+  background: var(--panel);
+  color: var(--fg);
+  text-decoration: none;
+  box-shadow: 6px 6px 0 var(--ink), var(--glow-pink);
+}
+
+.promo-pic {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 2px solid var(--ink);
+  image-rendering: pixelated;
+}
+
+.promo-text {
+  display: grid;
+  gap: 0.7rem;
+  font-size: 18px;
+}
+
+.promo-text strong {
+  font-family: var(--chunky);
+  font-size: clamp(14px, 1.6vw, 18px);
+  color: var(--hot);
+}
+
+.promo-play {
+  color: var(--fg-dim);
+  font-size: 15px;
+}
+
+.promo-btn {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.55rem 0.9rem;
+  border: 2px solid var(--cyan);
+  background: var(--ink);
+  color: var(--cyan);
+  font-family: var(--chunky);
+  font-size: 13px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.promo-card:hover .promo-btn,
+.promo-card:focus-visible .promo-btn {
+  background: var(--cyan);
+  color: var(--ink);
+}
+
+.promo-card:hover .promo-pic,
+.promo-card:focus-visible .promo-pic {
+  border-color: var(--cyan);
+}
+
+@media (max-width: 40rem) {
+  .promo-card {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    padding-bottom: 4rem;
+  }
+
+  .promo-text {
+    font-size: 16px;
+  }
+}
