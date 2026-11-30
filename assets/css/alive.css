@@ -200,6 +200,62 @@
   to { translate: 0 -3px; }
 }
 
+/* Window sky: a shooting star now and then, and a tiny floppy satellite drifting past. */
+.alive-sky { overflow: hidden; }
+
+.alive-sky .alive-shoot {
+  width: 3px;
+  height: 3px;
+  background: #ffe8ef;
+  box-shadow: 3px -1px 0 #6fe8ff, 6px -3px 0 rgba(111, 232, 255, 0.8), 9px -4px 0 rgba(255, 126, 158, 0.8), 12px -6px 0 rgba(255, 126, 158, 0.55), 15px -7px 0 rgba(255, 126, 158, 0.3);
+  opacity: 0;
+  animation: alive-shoot 6.5s linear infinite 1.5s;
+}
+
+.alive-sky .alive-shoot.is-late { animation-duration: 9.5s; animation-delay: 5.2s; }
+
+@keyframes alive-shoot {
+  0% { left: 96%; top: 4%; opacity: 0; }
+  1% { opacity: 1; }
+  11% { left: 24%; top: 44%; opacity: 0.9; }
+  13%, 100% { left: 14%; top: 50%; opacity: 0; }
+}
+
+.alive-sky .alive-shoot.is-late { animation-name: alive-shoot-2; }
+
+@keyframes alive-shoot-2 {
+  0% { left: 70%; top: -2%; opacity: 0; }
+  1% { opacity: 1; }
+  8% { left: 8%; top: 30%; opacity: 0.9; }
+  10%, 100% { left: 0%; top: 34%; opacity: 0; }
+}
+
+.alive-sky .alive-sat {
+  width: clamp(20px, 13%, 30px);
+  aspect-ratio: 13 / 7;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 7' shape-rendering='crispEdges'%3E%3Cpath fill='%236fe8ff' d='M1 2h3v3H1zM10 2h3v3h-3z'/%3E%3Cpath fill='%231f5c6b' d='M2 2h1v3H2zM11 2h1v3h-1z'/%3E%3Cpath fill='%23bd8fb9' d='M4 3h1v1H4zM9 3h1v1H9zM7 0h1v1H7z'/%3E%3Cpath fill='%23ff7e9e' d='M5 1h4v5H5z'/%3E%3Cpath fill='%23ffe8ef' d='M6 1h2v2H6z'/%3E%3Cpath fill='%230e0308' d='M6 4h2v1H6z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  image-rendering: pixelated;
+  animation: alive-sat 26s steps(130, end) infinite -6s;
+}
+
+.alive-sky .alive-sat::after {
+  content: "";
+  position: absolute;
+  left: 52%;
+  top: -3px;
+  width: 2px;
+  height: 2px;
+  background: #ff7e9e;
+  box-shadow: 0 0 4px #ff7e9e;
+  animation: alive-blink 1.4s steps(1, end) infinite;
+}
+
+@keyframes alive-sat {
+  0% { left: -20%; top: 30%; rotate: -8deg; }
+  50% { top: 22%; rotate: 6deg; }
+  100% { left: 110%; top: 12%; rotate: -4deg; }
+}
+
 .alive-off,
 .alive-off i,
 .alive-off i i { animation-play-state: paused !important; }

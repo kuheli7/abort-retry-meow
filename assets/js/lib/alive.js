@@ -19,7 +19,7 @@ const SPOTS = {
 };
 /*END*/
 
-const COLOURS = { w: '255,190,120', m: '255,236,205', p: '255,126,182', c: '111,232,255', l: '201,168,255' };
+const COLOURS = { w: '255,190,120', m: '255,236,205', p: '255,126,158', c: '111,232,255', l: '189,143,185' };
 const rnd = (a, b) => a + Math.random() * (b - a);
 
 function spot([kind, x, y, a, b, c]) {
@@ -53,11 +53,26 @@ function spot([kind, x, y, a, b, c]) {
   return el;
 }
 
+// The night sky in the room's window: a shooting star now and then, and a floppy satellite.
+const SKIES = { 'room-wide': [7.6, 3.5, 20.5, 38], 'room-tall': [37, 2, 42, 27] };
+function sky([x, y, w, h]) {
+  const box = document.createElement('i');
+  box.className = 'alive-sky';
+  Object.assign(box.style, { left: `${x}%`, top: `${y}%`, width: `${w}%`, height: `${h}%` });
+  for (const kind of ['alive-shoot', 'alive-shoot is-late', 'alive-sat']) {
+    const i = document.createElement('i');
+    i.className = kind;
+    box.append(i);
+  }
+  return box;
+}
+
 function layer(name, motes) {
   const box = document.createElement('div');
   box.className = 'alive-layer';
   box.setAttribute('aria-hidden', 'true');
   (SPOTS[name] || []).forEach((s) => box.append(spot(s)));
+  if (SKIES[name]) box.append(sky(SKIES[name]));
   for (let i = 0; i < motes; i += 1) {
     const m = document.createElement('i');
     m.className = 'alive-mote';

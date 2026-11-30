@@ -192,10 +192,10 @@ function initSurprises() {
       { kind: 'star', color: '#6fe8ff' },
       { kind: 'img', src: 'floppy-pink' },
       { kind: 'img', src: 'heart-full' },
-      { kind: 'star', color: '#ff7eb6' },
+      { kind: 'star', color: '#ff7e9e' },
       { kind: 'img', src: 'floppy-purple' },
       { kind: 'img', src: 'sparkles' },
-      { kind: 'star', color: '#c9a8ff' },
+      { kind: 'star', color: '#bd8fb9' },
       { kind: 'img', src: 'heart-full' },
     ];
     const vw = window.innerWidth || 800;
@@ -502,89 +502,80 @@ function initSurprises() {
     rainbowTimer = setTimeout(clearRainbow, 1800);
   }
 
-  /* ---------- 8. Windows-style Pointer Trails ---------- */
-  const TRAIL_SPECS = [
-    { cls: 'is-magenta' },
-    { cls: 'is-lilac' },
-    { cls: 'is-cyan' },
-    { cls: 'is-star' },
-    { cls: 'is-magenta' },
-    { cls: 'is-cyan' },
-  ];
+  /* ---------- 8. Pointer trail: the cursor sheds pixel bits ---------- */
+  // Sparks and torn scanlines drop off the arrow and fall away in steps; now and then a heart
+  // floats up. A small pool of nodes is reused, and nothing runs while the mouse is still.
+  const TRAIL_KINDS = ['is-spark', 'is-glitch', 'is-spark is-cyan', 'is-spark is-soft', 'is-glitch', 'is-spark', 'is-spark is-cyan', 'is-heart'];
+  const TRAIL_POOL = 18;
+  const TRAIL_GAP = 18;
   let trailLayer = null;
   let trailNodes = [];
-  let trailPts = [];
-  let trailTarget = { x: 0, y: 0 };
-  let trailLastMove = 0;
-  let trailRaf = 0;
+  let trailAnims = [];
+  let trailNext = 0;
+  let trailKind = 0;
+  let trailLast = null;
+  let trailAcc = 0;
 
   function ensureTrailLayer() {
     if (trailLayer) return;
-    trailNodes = TRAIL_SPECS.map((spec) => {
-      const node = el('span', { class: `surprise-spark ${spec.cls}` }, spec.cls === 'is-star' ? [makePixelStarSvg('#ffb8d9')] : []);
-      return node;
-    });
-    trailPts = TRAIL_SPECS.map(() => ({ x: 0, y: 0 }));
+    trailNodes = Array.from({ length: TRAIL_POOL }, () => el('i', { class: 'surprise-bit' }));
     trailLayer = el('div', { class: 'surprise-trail-layer', 'aria-hidden': 'true' }, trailNodes);
     document.body.append(trailLayer);
   }
 
   function stopTrails() {
-    cancelAnimationFrame(trailRaf);
-    trailRaf = 0;
-    for (const node of trailNodes) node.style.opacity = '0';
+    for (const anim of trailAnims) anim?.cancel();
+    trailAnims = [];
+    trailLast = null;
+    trailAcc = 0;
   }
 
-  function stepTrails(now) {
-    if (document.hidden || reducedMotion() || !hasFinePointer()) {
-      stopTrails();
-      return;
-    }
-
-    const idleMs = now - trailLastMove;
-    const fade = Math.max(0, Math.min(1, 1 - Math.max(0, idleMs - 90) / 240));
-    let settled = true;
-
-    for (let i = 0; i < trailPts.length; i += 1) {
-      const target = i === 0 ? trailTarget : trailPts[i - 1];
-      const pt = trailPts[i];
-      const ease = i === 0 ? 0.45 : 0.36;
-      const dx = target.x - pt.x;
-      const dy = target.y - pt.y;
-      pt.x += dx * ease;
-      pt.y += dy * ease;
-
-      if (Math.hypot(dx, dy) > 0.4) settled = false;
-
-      const stepAlpha = ((1 - i * 0.13) * fade).toFixed(2);
-      const scale = (1 - i * 0.08).toFixed(2);
-      trailNodes[i].style.transform = `translate3d(${Math.round(pt.x + 10)}px, ${Math.round(pt.y + 12)}px, 0) scale(${scale})`;
-      trailNodes[i].style.opacity = stepAlpha;
-    }
-
-    if (idleMs > 340 && settled) {
-      stopTrails();
-      return;
-    }
-    trailRaf = requestAnimationFrame(stepTrails);
+  function dropBit(x, y, speed) {
+    const i = trailNext;
+    trailNext = (trailNext + 1) % TRAIL_POOL;
+    const kind = TRAIL_KINDS[trailKind];
+    trailKind = (trailKind + 1) % TRAIL_KINDS.length;
+    const node = trailNodes[i];
+    trailAnims[i]?.cancel();
+    node.className = `surprise-bit ${kind}`;
+    const rnd = (lo, hi) => lo + Math.random() * (hi - lo);
+    const sx = Math.round(x + rnd(2, 10));
+    const sy = Math.round(y + rnd(8, 16));
+    let dx = Math.round(rnd(-7, 7));
+    let dy = Math.round(rnd(12, 24) + Math.min(10, speed * 0.15));
+    if (kind === 'is-glitch') { dx = Math.round(rnd(8, 16)) * (Math.random() < 0.5 ? -1 : 1); dy = Math.round(rnd(2, 6)); }
+    if (kind === 'is-heart') { dx = Math.round(rnd(-4, 4)); dy = -Math.round(rnd(18, 28)); }
+    const at = (f) => `translate(${Math.round(sx + dx * f)}px, ${Math.round(sy + dy * f)}px)`;
+    if (!node.animate) return;
+    trailAnims[i] = node.animate([
+      { opacity: 1, transform: `${at(0)} scale(1)` },
+      { opacity: 0.9, transform: `${at(0.35)} scale(1)`, offset: 0.4 },
+      { opacity: 0, transform: `${at(1)} scale(0.5)` },
+    ], { duration: kind === 'is-heart' ? 900 : rnd(480, 700), easing: 'steps(6, end)', fill: 'forwards' });
   }
 
   function handleTrailMove(event) {
     if (event.pointerType === 'touch' || reducedMotion() || !hasFinePointer() || document.hidden) return;
     ensureTrailLayer();
-    const first = trailRaf === 0;
-    trailTarget.x = event.clientX;
-    trailTarget.y = event.clientY;
-    if (first && trailLastMove === 0) {
-      for (const pt of trailPts) {
-        pt.x = event.clientX;
-        pt.y = event.clientY;
-      }
+    const x = event.clientX;
+    const y = event.clientY;
+    const seg = trailLast ? Math.hypot(x - trailLast.x, y - trailLast.y) : 0;
+    // First move, or the pointer came back from somewhere else: start fresh here.
+    if (!trailLast || seg > 400) {
+      trailLast = { x, y };
+      trailAcc = 0;
+      return;
     }
-    trailLastMove = performance.now();
-    if (!trailRaf) {
-      trailRaf = requestAnimationFrame(stepTrails);
+    trailAcc += seg;
+    let made = 0;
+    while (trailAcc >= TRAIL_GAP && made < 3) {
+      trailAcc -= TRAIL_GAP;
+      const t = Math.min(1, Math.max(0, 1 - trailAcc / seg));
+      dropBit(trailLast.x + (x - trailLast.x) * t, trailLast.y + (y - trailLast.y) * t, seg);
+      made += 1;
     }
+    if (made === 3) trailAcc = 0;
+    trailLast = { x, y };
   }
 
   /* ---------- 10. Floating Background Pixel Starfield (<canvas>) ---------- */
@@ -593,11 +584,11 @@ function initSurprises() {
   const ctx = canvas.getContext('2d');
 
   const PALETTE = {
-    pink: '#ff7eb6',
-    soft: '#ffb8d9',
-    lilac: '#c9a8ff',
+    pink: '#ff7e9e',
+    soft: '#ffb8ca',
+    lilac: '#bd8fb9',
     cyan: '#6fe8ff',
-    plum: '#5b2c4f',
+    plum: '#50263a',
   };
 
   let bgW = 0;
@@ -706,9 +697,9 @@ function initSurprises() {
     ctx.fillStyle = color;
     ctx.fillRect(x, y, px * 6, px * 7);
     ctx.fillRect(x + px * 6, y + px, px, px * 6);
-    ctx.fillStyle = '#08060e';
+    ctx.fillStyle = '#0e0308';
     ctx.fillRect(x + px, y + px * 4, px * 4, px * 2);
-    ctx.fillStyle = '#ffe8f4';
+    ctx.fillStyle = '#ffe8ef';
     ctx.fillRect(x + px * 2, y, px * 3, px * 2);
   }
 
@@ -720,6 +711,100 @@ function initSurprises() {
     ctx.fillRect(x + px * 3, y + px, px, px);
     ctx.fillRect(x + px, y + px * 3, px, px);
     ctx.fillRect(x + px * 3, y + px * 3, px, px);
+  }
+
+  // A slow pixel planet with a tilted ring and a moon, drawn once to a small canvas.
+  let planetSprite = null;
+  const PLANET_CELL = 3;
+  const PLANET_R = 9;
+  function makePlanetSprite() {
+    const R = PLANET_R;
+    const W = 2 * R + 15;
+    const H = 2 * R + 7;
+    const c = document.createElement('canvas');
+    c.width = W * PLANET_CELL;
+    c.height = H * PLANET_CELL;
+    const g = c.getContext('2d');
+    const cx = Math.floor(W / 2);
+    const cy = Math.floor(H / 2);
+    const dot = (x, y, color) => { g.fillStyle = color; g.fillRect(x * PLANET_CELL, y * PLANET_CELL, PLANET_CELL, PLANET_CELL); };
+    const ring = (front) => {
+      for (let a = 0; a < 360; a += 4) {
+        const rad = (a * Math.PI) / 180;
+        const rx = Math.cos(rad) * (R + 6);
+        const ry = Math.sin(rad) * 2.6;
+        if ((ry > 0) !== front) continue;
+        dot(Math.round(cx + rx), Math.round(cy + ry - rx * 0.28), front ? PALETTE.pink : PALETTE.plum);
+      }
+    };
+    ring(false);
+    for (let y = -R; y <= R; y += 1) {
+      for (let x = -R; x <= R; x += 1) {
+        const d = Math.hypot(x, y);
+        if (d > R + 0.3) continue;
+        const light = 0.5 + (-x - y) / (2.6 * R);
+        const band = (y + R) % 5 === 0 ? -0.12 : 0;
+        const v = light + band + ((x + y) % 2 ? 0.04 : -0.04);
+        const color = v > 0.86 ? '#ffb8ca' : v > 0.62 ? '#c4466e' : v > 0.36 ? '#7a2a4a' : '#3a1226';
+        dot(cx + x, cy + y, color);
+      }
+    }
+    dot(cx - 4, cy - 5, '#ffe8ef');
+    ring(true);
+    return c;
+  }
+
+  function drawPlanet(timeSec, staticOnly) {
+    if (!planetSprite) planetSprite = makePlanetSprite();
+    const w = planetSprite.width;
+    const h = planetSprite.height;
+    const span = bgW + w * 2;
+    const t = staticOnly ? 0 : timeSec;
+    const x = Math.round(((bgW * 0.72 + t * 5) % span) - w - bgPointer.nx * 8);
+    const y = Math.round(bgH * 0.16 + Math.sin(t * 0.4) * 6 - bgPointer.ny * 6);
+    const ang = t * 0.55;
+    const mx = Math.round(x + w / 2 + Math.cos(ang) * (w * 0.62));
+    const my = Math.round(y + h / 2 + Math.sin(ang) * (h * 0.32));
+    const moon = () => {
+      ctx.fillStyle = PALETTE.cyan;
+      ctx.fillRect(mx, my, 6, 6);
+      ctx.fillStyle = '#ffe8ef';
+      ctx.fillRect(mx, my, 3, 3);
+    };
+    ctx.globalAlpha = 0.5;
+    if (Math.sin(ang) < 0) moon();
+    ctx.drawImage(planetSprite, x, y);
+    if (Math.sin(ang) >= 0) moon();
+    ctx.globalAlpha = 1;
+  }
+
+  // Now and then a pixel shooting star streaks across the top of the screen.
+  let shoot = null;
+  let shootNext = 0;
+  function drawShootingStar(now) {
+    if (!shootNext) shootNext = now + 2500 + Math.random() * 3000;
+    if (!shoot && now >= shootNext) {
+      const dir = Math.random() < 0.5 ? 1 : -1;
+      shoot = { x0: dir > 0 ? Math.random() * bgW * 0.5 : bgW * (0.5 + Math.random() * 0.5), y0: Math.random() * bgH * 0.3, dir, start: now };
+    }
+    if (!shoot) return;
+    const p = (now - shoot.start) / 900;
+    if (p >= 1) {
+      shoot = null;
+      shootNext = now + 4500 + Math.random() * 5000;
+      return;
+    }
+    const dist = p * 360;
+    const fade = p < 0.75 ? 1 : (1 - p) / 0.25;
+    for (let i = 0; i < 9; i += 1) {
+      const back = i * 8;
+      const x = Math.round((shoot.x0 + shoot.dir * (dist - back)) / 3) * 3;
+      const y = Math.round((shoot.y0 + (dist - back) * 0.42) / 3) * 3;
+      ctx.globalAlpha = (1 - i / 9) * fade * 0.85;
+      ctx.fillStyle = i === 0 ? '#ffe8ef' : i < 3 ? PALETTE.cyan : PALETTE.pink;
+      ctx.fillRect(x, y, i < 2 ? 3 : 2, i < 2 ? 3 : 2);
+    }
+    ctx.globalAlpha = 1;
   }
 
   function drawBgFrame(now, staticOnly = false) {
@@ -734,6 +819,8 @@ function initSurprises() {
       bgPointer.nx += (bgPointer.targetNx - bgPointer.nx) * 0.12;
       bgPointer.ny += (bgPointer.targetNy - bgPointer.ny) * 0.12;
     }
+
+    drawPlanet(timeSec, staticOnly);
 
     const twinkleSteps = [0.55, 0.82, 1.0, 0.72];
 
@@ -795,6 +882,7 @@ function initSurprises() {
       }
     }
     ctx.globalAlpha = 1;
+    if (!staticOnly) drawShootingStar(now);
   }
 
   function stepBg(now) {

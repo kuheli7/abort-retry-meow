@@ -230,7 +230,7 @@ function makeSpeakerSvg(muted) {
   svg.append(speaker);
 
   const extra = document.createElementNS(ns, 'path');
-  extra.setAttribute('fill', muted ? 'var(--hot, #ff7eb6)' : 'var(--cyan, #6fe8ff)');
+  extra.setAttribute('fill', muted ? 'var(--hot, #ff7e9e)' : 'var(--cyan, #6fe8ff)');
   extra.setAttribute(
     'd',
     muted

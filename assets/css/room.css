@@ -820,3 +820,24 @@
   .crt-taunt .typed::after,
   .crt-prompt.is-called { animation: none; }
 }
+
+/* Home only: halfway between the first colours and the full Glitch grade. */
+:root.home-tint {
+  --bg: #120913;
+  --fg: #ffb8d2;
+  --hot: #ff7eaa;
+  --fg-dim: #ce9edf;
+  --fg-deep: #552944;
+  --bezel: #3c273f;
+  --ink: #0b050b;
+  --well: #1b0f1c;
+  --panel: #170b19;
+  --chrome: #241328;
+  --glow-pink: 0 0 0 1px rgba(255, 126, 170, 0.35), 0 0 14px rgba(255, 126, 170, 0.22);
+}
+
+.home-tint .room-center { background-image: url("/assets/img/room/home-wide.webp"); }
+
+@media (max-width: 40rem) {
+  .home-tint .room-center { background-image: url("/assets/img/room/home-tall.webp"); }
+}
