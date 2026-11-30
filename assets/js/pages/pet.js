@@ -7,6 +7,7 @@ export const TRICK_IDS = ['jump', 'spin', 'nap', 'zoomies', 'fetch', 'boo', 'fli
 export const BASKET_X = 82;
 export const TOY_MOUSE_X = 24;
 export const WALK_FAR_THRESHOLD = 22;
+export const HIGH_CLICK_Y_PCT = 50;
 export const IDLE_DELAY_MS = 8000;
 export const IDLE_REPEAT_MS = 12000;
 export const SLEEP_DELAY_MS = 40000;
@@ -83,6 +84,23 @@ const LINES = {
     'tangled on purpose',
     'got the yarn!',
   ],
+  ballCatch: [
+    'got it!',
+    'mine.',
+    'pounced it!',
+    'too slow, yarn',
+  ],
+  ballRebat: [
+    'boop! again!',
+    'one more!',
+    'nope, still going!',
+  ],
+  ballTurn: 'whoa!',
+  reachFail: [
+    'too high.',
+    "i wasn't even trying.",
+    'the ceiling moved.',
+  ],
   idle: [
     'just checking pixels',
     'sniffing the floor',
@@ -105,6 +123,10 @@ export function createPetState() {
 
 export function getWalkMode(distance) {
   return Math.abs(distance) >= WALK_FAR_THRESHOLD ? 'run' : 'walk';
+}
+
+export function isHighPlayroomClick(yPct) {
+  return yPct < HIGH_CLICK_Y_PCT;
 }
 
 export function markTrickSeen(state, trickId) {
@@ -154,8 +176,8 @@ function preloadPlaySprites() {
 
 function initPetPage() {
   const stage = $('#play-stage');
-  const floorArea = $('#floor-area');
   const floorPin = $('#floor-pin');
+  const reachMarker = $('#reach-marker');
   const rig = $('#glitch-rig');
   const actor = $('#glitch-actor');
   const sprite = $('#glitch-sprite', actor || document);
@@ -223,12 +245,103 @@ function initPetPage() {
   let sleepTimer = 0;
   let idleStep = 0;
 
+  const ball = {
+    x: BASKET_X,
+    y: 0,
+    vx: 0,
+    vy: 0,
+    angle: 0,
+    loose: false,
+  };
+  let ballChaseActive = false;
+  let ballChaseToken = 0;
+  let skidUntil = 0;
+  let skidDir = 1;
+  let skidSpeed = 0;
+  let catchableAt = 0;
+  let pointerStartedOnYarn = false;
+  let lastYarnPointerKickAt = 0;
+  let lastYarnKeyDownAt = 0;
+  let reachMarkerTimer = 0;
+  let reachFadeTimer = 0;
+
   function getStageBounds() {
     const stageW = stage.clientWidth || 800;
     const catW = actor.offsetWidth || 160;
     const halfPct = (catW / stageW) * 50;
     const pad = Math.min(26, Math.max(10, Math.ceil(halfPct + 1.5)));
     return { min: pad, max: 100 - pad };
+  }
+
+  function getBallBounds() {
+    const stageW = stage.clientWidth || 800;
+    const ballW = toyYarnBtn?.offsetWidth || 46;
+    const halfPct = (ballW / stageW) * 50;
+    const pad = Math.min(18, Math.max(4.5, halfPct + 0.8));
+    return { min: pad, max: 100 - pad };
+  }
+
+  function renderBall() {
+    if (!toyYarnBtn) return;
+    const bounds = getBallBounds();
+    ball.x = clampX(ball.x, bounds.min, bounds.max);
+    toyYarnBtn.style.left = `${ball.x.toFixed(2)}%`;
+    toyYarnBtn.style.setProperty('--ball-y', `${Math.max(0, ball.y).toFixed(1)}px`);
+    toyYarnBtn.style.setProperty('--ball-rot', `${ball.angle.toFixed(1)}deg`);
+    toyYarnBtn.classList.toggle('is-loose', ball.loose);
+  }
+
+  function resetBallToBasket() {
+    ball.x = BASKET_X;
+    ball.y = 0;
+    ball.vx = 0;
+    ball.vy = 0;
+    ball.angle = 0;
+    ball.loose = false;
+    renderBall();
+  }
+
+  function clearReachMarker() {
+    clearTimeout(reachMarkerTimer);
+    clearTimeout(reachFadeTimer);
+    reachMarkerTimer = 0;
+    reachFadeTimer = 0;
+    if (reachMarker) {
+      reachMarker.classList.remove('is-fading');
+      reachMarker.hidden = true;
+    }
+  }
+
+  function showReachMarker(xPct, yPct) {
+    if (!reachMarker) return;
+    clearReachMarker();
+    reachMarker.style.left = `${xPct.toFixed(2)}%`;
+    reachMarker.style.top = `${yPct.toFixed(2)}%`;
+    reachMarker.hidden = false;
+    if (!reducedMotion()) {
+      reachMarker.style.animation = 'none';
+      void reachMarker.offsetWidth;
+      reachMarker.style.animation = '';
+    }
+  }
+
+  function fadeReachMarker(delayMs = 0) {
+    if (!reachMarker || reachMarker.hidden) return;
+    clearTimeout(reachMarkerTimer);
+    clearTimeout(reachFadeTimer);
+    if (reducedMotion()) {
+      reachMarkerTimer = setTimeout(() => {
+        reachMarker.hidden = true;
+      }, Math.max(1200, delayMs));
+      return;
+    }
+    reachFadeTimer = setTimeout(() => {
+      reachMarker.classList.add('is-fading');
+      reachMarkerTimer = setTimeout(() => {
+        reachMarker.classList.remove('is-fading');
+        reachMarker.hidden = true;
+      }, 560);
+    }, delayMs);
   }
 
   function renderPosition() {
@@ -291,9 +404,20 @@ function initPetPage() {
       heldWalkRaf = 0;
     }
     heldDir = 0;
+    ballChaseActive = false;
+    ballChaseToken = 0;
+    skidUntil = 0;
+    skidSpeed = 0;
+    if (ball.y > 0 || ball.vx !== 0 || ball.vy !== 0) {
+      ball.y = 0;
+      ball.vx = 0;
+      ball.vy = 0;
+      renderBall();
+    }
     actor.style.setProperty('--jump-y', '0px');
-    flipWrap?.classList.remove('is-backflip');
+    flipWrap?.classList.remove('is-backflip', 'is-paw-wiggle');
     zzzEl.hidden = true;
+    clearReachMarker();
     clearYarnVisual();
     setActiveTrickButton(null);
     if (resetPetStreak) state.petStreak = 0;
@@ -417,18 +541,52 @@ function initPetPage() {
     return token === state.actionId;
   }
 
-  async function playHopJump(token, { heightRatio = 0.11, durationMs = 460 } = {}) {
+  async function playHopJump(
+    token,
+    { heightRatio = 0.11, durationMs = 460, peakPx = null, apexHoldMs = 0, onApex = null } = {},
+  ) {
     setPose('jump', { restart: true });
     if (reducedMotion()) {
       return wait(320, token);
     }
-    const peakPx = Math.max(22, Math.round((stage.clientHeight || 360) * heightRatio));
-    const ok = await animateFrames(durationMs, token, (t) => {
-      const y = Math.sin(t * Math.PI) * peakPx;
+    const jumpPeak = peakPx ?? Math.max(22, Math.round((stage.clientHeight || 360) * heightRatio));
+    if (apexHoldMs <= 0) {
+      const ok = await animateFrames(durationMs, token, (t) => {
+        const y = Math.sin(t * Math.PI) * jumpPeak;
+        actor.style.setProperty('--jump-y', `${y.toFixed(1)}px`);
+      });
+      actor.style.setProperty('--jump-y', '0px');
+      return ok;
+    }
+
+    const upMs = Math.max(120, Math.round(durationMs * 0.52));
+    const downMs = Math.max(120, Math.round(durationMs * 0.48));
+    const upOk = await animateFrames(upMs, token, (t) => {
+      const y = Math.sin(t * Math.PI * 0.5) * jumpPeak;
+      actor.style.setProperty('--jump-y', `${y.toFixed(1)}px`);
+    });
+    if (!upOk) {
+      actor.style.setProperty('--jump-y', '0px');
+      return false;
+    }
+
+    onApex?.(true);
+    const apexOk = await animateFrames(apexHoldMs, token, (t) => {
+      const y = jumpPeak + Math.sin(t * Math.PI) * 3;
+      actor.style.setProperty('--jump-y', `${y.toFixed(1)}px`);
+    });
+    onApex?.(false);
+    if (!apexOk) {
+      actor.style.setProperty('--jump-y', '0px');
+      return false;
+    }
+
+    const downOk = await animateFrames(downMs, token, (t) => {
+      const y = (1 - t * t) * jumpPeak;
       actor.style.setProperty('--jump-y', `${y.toFixed(1)}px`);
     });
     actor.style.setProperty('--jump-y', '0px');
-    return ok;
+    return downOk;
   }
 
   async function playBackflip(token) {
@@ -685,6 +843,7 @@ function initPetPage() {
     }
 
     if (trickId === 'fetch') {
+      resetBallToBasket();
       const bounds = getStageBounds();
       const landX = pickFetchSpot(state.x, Math.max(14, bounds.min + 2), Math.min(68, bounds.max - 12));
       const line = pickLine(LINES.fetch, lastLine);
@@ -766,14 +925,360 @@ function initPetPage() {
     }
   }
 
-  /* ---------- Floor, toy & pet actions ---------- */
+  /* ---------- Floor, upper-room reach, ball chase, toy & pet actions ---------- */
 
-  async function handleFloorClick(event) {
-    const rect = stage.getBoundingClientRect();
-    if (!rect.width) return;
-    const rawPct = ((event.clientX - rect.left) / rect.width) * 100;
+  async function pounceAndMaybeRebat(token, autoBatCount = 0) {
+    const ballBounds = getBallBounds();
+    ball.vx = 0;
+    ball.vy = 0;
+    ball.y = 0;
+    ball.loose = true;
+    if (Math.abs(ball.x - state.x) > 0.5) {
+      state.facing = ball.x >= state.x ? 1 : -1;
+    }
+    renderPosition();
+    renderBall();
+
+    sound.play('catch');
+    spawnPetHearts();
+    const line = pickLine(LINES.ballCatch, lastLine);
+    say(line);
+    announce(`Glitch pounces on the yarn ball! ${line}`);
+
+    if (!(await playHopJump(token, { heightRatio: 0.095, durationMs: 400 }))) return;
+
+    const stageW = stage.clientWidth || 800;
+    const catW = actor.offsetWidth || 160;
+    const pawOffsetPct = (catW / stageW) * 18;
+    ball.x = clampX(state.x + state.facing * pawOffsetPct, ballBounds.min, ballBounds.max);
+    renderBall();
+    pulseToy(toyYarnBtn);
+
+    setPose('land', { restart: true });
+    if (!(await wait(240, token))) return;
+    setPose('sit');
+    bumpUserActivity();
+
+    if (autoBatCount < 1 && Math.random() < 1 / 3) {
+      if (!(await wait(380, token))) return;
+      const stageH = stage.clientHeight || 360;
+      let batDir = ball.x < 50 ? 1 : -1;
+      if (ball.x <= ballBounds.min + 8) batDir = 1;
+      if (ball.x >= ballBounds.max - 8) batDir = -1;
+      ball.vx = batDir * (64 + Math.random() * 14);
+      ball.vy = Math.max(150, stageH * 0.58);
+      ball.y = 2;
+      ball.loose = true;
+      renderBall();
+      sound.play('catch');
+      const rebatLine = pickLine(LINES.ballRebat, lastLine);
+      say(rebatLine, 1800);
+      announce(`Glitch bats the ball away again and chases it! ${rebatLine}`);
+      catchableAt = performance.now() + 340;
+      runBallChase(token, autoBatCount + 1);
+    }
+  }
+
+  function runBallChase(token, autoBatCount = 0) {
+    ballChaseActive = true;
+    ballChaseToken = token;
+
+    if (Math.abs(ball.x - state.x) > 0.5) {
+      state.facing = ball.x >= state.x ? 1 : -1;
+      renderPosition();
+    }
+    setPose(getWalkMode(Math.abs(ball.x - state.x)));
+
+    let lastNow = performance.now();
+    let nextStepAt = lastNow + 60;
+
+    const step = (now) => {
+      if (token !== state.actionId) {
+        ballChaseActive = false;
+        activeRaf = 0;
+        return;
+      }
+
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
+      lastNow = now;
+
+      const stageW = stage.clientWidth || 800;
+      const stageH = stage.clientHeight || 360;
+      const ballBounds = getBallBounds();
+      const catBounds = getStageBounds();
+      const gravity = Math.max(680, stageH * 2.5);
+
+      const drag = ball.y > 0.5 ? 0.28 : 0.9;
+      ball.vx *= Math.exp(-drag * dt);
+      ball.x += ball.vx * dt;
+
+      if (ball.x <= ballBounds.min) {
+        ball.x = ballBounds.min;
+        ball.vx = Math.abs(ball.vx) * 0.78;
+      } else if (ball.x >= ballBounds.max) {
+        ball.x = ballBounds.max;
+        ball.vx = -Math.abs(ball.vx) * 0.78;
+      }
+
+      if (ball.y > 0 || ball.vy > 0) {
+        ball.vy -= gravity * dt;
+        ball.y += ball.vy * dt;
+        if (ball.y <= 0) {
+          ball.y = 0;
+          if (Math.abs(ball.vy) > 48) {
+            ball.vy = -ball.vy * 0.54;
+          } else {
+            ball.vy = 0;
+          }
+        }
+      }
+
+      const ballRadiusPx = Math.max(16, (toyYarnBtn?.offsetWidth || 46) * 0.45);
+      const dxPx = (ball.vx * dt / 100) * stageW;
+      ball.angle = (ball.angle + (dxPx / ballRadiusPx) * (180 / Math.PI)) % 360;
+      if (Math.abs(ball.vx) < 2 && ball.y === 0) ball.vx = 0;
+      renderBall();
+
+      if (now < skidUntil) {
+        skidSpeed *= Math.exp(-6.5 * dt);
+        state.x = clampX(state.x + skidDir * skidSpeed * dt, catBounds.min, catBounds.max);
+        renderPosition();
+      } else {
+        const targetX = clampX(ball.x, catBounds.min, catBounds.max);
+        const diffToBall = ball.x - state.x;
+        const diffToTarget = targetX - state.x;
+        const absDist = Math.abs(diffToBall);
+
+        if (Math.abs(diffToBall) > 0.3) {
+          state.facing = diffToBall >= 0 ? 1 : -1;
+        }
+
+        const desiredPose = getWalkMode(absDist);
+        if (state.mode !== desiredPose) {
+          setPose(desiredPose);
+        }
+
+        const catSpeed = desiredPose === 'run' ? 48 : 25;
+        if (Math.abs(diffToTarget) > 0.3) {
+          const moveStep = Math.min(Math.abs(diffToTarget), catSpeed * dt);
+          state.x = clampX(state.x + Math.sign(diffToTarget) * moveStep, catBounds.min, catBounds.max);
+        }
+        renderPosition();
+
+        if (desiredPose === 'run' && now >= nextStepAt) {
+          sound.play('step');
+          nextStepAt = now + 165;
+        } else if (desiredPose === 'walk' && now >= nextStepAt) {
+          nextStepAt = now + 60;
+        }
+
+        const maxWallReach = Math.max(6.5, (catBounds.min - ballBounds.min) + 4.5);
+        const canCatchNow =
+          now >= catchableAt &&
+          ball.y <= 24 &&
+          Math.abs(diffToTarget) <= 4.5 &&
+          absDist <= maxWallReach;
+
+        if (canCatchNow) {
+          ballChaseActive = false;
+          ballChaseToken = 0;
+          activeRaf = 0;
+          pounceAndMaybeRebat(token, autoBatCount);
+          return;
+        }
+      }
+
+      activeRaf = requestAnimationFrame(step);
+    };
+
+    activeRaf = requestAnimationFrame(step);
+  }
+
+  async function kickBall() {
+    bumpUserActivity();
+
+    if (!reducedMotion() && ballChaseActive && ballChaseToken === state.actionId) {
+      const dir = Math.abs(ball.vx) > 2 ? -Math.sign(ball.vx) : (ball.x >= 50 ? -1 : 1);
+      const stageH = stage.clientHeight || 360;
+      ball.vx = dir * (70 + Math.random() * 16);
+      ball.vy = Math.max(160, stageH * 0.65);
+      ball.y = Math.max(ball.y, 2);
+      ball.loose = true;
+      renderBall();
+
+      sound.play('whoosh');
+      skidDir = state.facing;
+      skidSpeed = state.mode === 'run' ? 28 : 14;
+      skidUntil = performance.now() + 440;
+      catchableAt = performance.now() + 480;
+      setPose('spin', { restart: true });
+      say(LINES.ballTurn, 1100);
+      announce('Ball kicked the other way! Glitch skids and spins to chase it.');
+      return;
+    }
+
+    const token = cancelAction({ resetPetStreak: true });
+    const ballBounds = getBallBounds();
+    const catBounds = getStageBounds();
+
+    if (reducedMotion()) {
+      const nextBallX = pickFetchSpot(
+        ball.x,
+        Math.max(ballBounds.min + 2, catBounds.min),
+        Math.min(ballBounds.max - 2, catBounds.max),
+      );
+      ball.x = nextBallX;
+      ball.y = 0;
+      ball.vx = 0;
+      ball.vy = 0;
+      ball.loose = true;
+      renderBall();
+
+      const side = state.x <= ball.x ? -5 : 5;
+      state.x = clampX(ball.x + side, catBounds.min, catBounds.max);
+      state.facing = ball.x >= state.x ? 1 : -1;
+      renderPosition();
+
+      sound.play('catch');
+      spawnPetHearts();
+      setPose('jump', { restart: true });
+      const line = pickLine(LINES.ballCatch, lastLine);
+      say(line);
+      announce(`Yarn ball moved. Glitch is right beside it. ${line}`);
+      if (!(await wait(320, token))) return;
+      setPose('sit');
+      return;
+    }
+
+    let dir;
+    if (ball.x >= 72) dir = -1;
+    else if (ball.x <= 28) dir = 1;
+    else dir = ball.x >= state.x ? 1 : -1;
+
+    const stageH = stage.clientHeight || 360;
+    ball.vx = dir * (68 + Math.random() * 18);
+    ball.vy = Math.max(175, stageH * 0.72);
+    ball.y = Math.max(ball.y, 2);
+    ball.loose = true;
+    renderBall();
+
+    sound.play('whoosh');
+    say('!', 800);
+    announce('Yarn ball kicked! Glitch chases it across the floor.');
+    catchableAt = performance.now() + 360;
+    runBallChase(token, 0);
+  }
+
+  async function reachUpAt(rawX, rawY, { focusStage = true } = {}) {
+    if (focusStage) stage.focus({ preventScroll: true });
+    bumpUserActivity();
+    const token = cancelAction({ resetPetStreak: true });
+
+    const markerX = clampX(rawX, 6, 94);
+    const markerY = clampX(rawY, 8, 47);
     const bounds = getStageBounds();
-    const targetX = clampX(rawPct, bounds.min, bounds.max);
+    const destX = clampX(rawX, bounds.min, bounds.max);
+
+    showReachMarker(markerX, markerY);
+
+    if (reducedMotion()) {
+      if (Math.abs(markerX - state.x) > 1) {
+        state.facing = markerX >= state.x ? 1 : -1;
+        renderPosition();
+      }
+      sound.play('click');
+      setPose('surprise', { restart: true });
+      const line = pickLine(LINES.reachFail, lastLine);
+      say(line);
+      announce(`High spot marked. Glitch looks up in place. ${line}`);
+      fadeReachMarker(1600);
+      if (!(await wait(650, token))) return;
+      setPose('sit');
+      return;
+    }
+
+    announce('High spot marked. Glitch goes under it and looks up.');
+    if (Math.abs(destX - state.x) >= 1.5) {
+      if (!(await goToSpot(destX, token, { alwaysRun: false, stopAnim: true, stepSound: true }))) return;
+    }
+
+    if (Math.abs(markerX - state.x) > 0.8) {
+      state.facing = markerX >= state.x ? 1 : -1;
+      renderPosition();
+    }
+
+    sound.play('key');
+    setPose('surprise', { restart: true });
+    say('?', 900);
+    if (!(await wait(480, token))) return;
+
+    const stageH = stage.clientHeight || 360;
+    const catH = actor.offsetHeight || Math.round((actor.offsetWidth || 160) * (200 / 230));
+    const catHeadY = stageH * 0.805 - catH * 0.82;
+    const markerTopY = stageH * (markerY / 100);
+    const gapPx = Math.max(24, catHeadY - markerTopY);
+    const maxHop = Math.max(16, Math.min(Math.round(stageH * 0.24), Math.round(gapPx * 0.5)));
+
+    const hops = [
+      { height: Math.max(10, Math.round(maxHop * 0.52)), dur: 320, sound: 'step' },
+      { height: Math.max(13, Math.round(maxHop * 0.76)), dur: 370, sound: 'step' },
+      { height: maxHop, dur: 440, apexHoldMs: 360, sound: 'catch' },
+    ];
+
+    for (const hop of hops) {
+      sound.play(hop.sound);
+      const ok = await playHopJump(token, {
+        peakPx: hop.height,
+        durationMs: hop.dur,
+        apexHoldMs: hop.apexHoldMs || 0,
+        onApex: hop.apexHoldMs
+          ? (active) => flipWrap?.classList.toggle('is-paw-wiggle', active)
+          : null,
+      });
+      if (!ok) return;
+      if (!hop.apexHoldMs) {
+        setPose('land', { restart: true });
+        if (!(await wait(95, token))) return;
+      }
+    }
+
+    sound.play('error');
+    setPose('land', { restart: true });
+    if (!(await wait(240, token))) return;
+    setPose('sit');
+    const line = pickLine(LINES.reachFail, lastLine);
+    say(line);
+    announce(`Glitch hopped 3 times, couldn't reach, and sat down. ${line}`);
+    fadeReachMarker(750);
+    bumpUserActivity();
+  }
+
+  function triggerReachUpKey() {
+    const bounds = getStageBounds();
+    const targetX = clampX(state.x, bounds.min, bounds.max);
+    const targetY = reducedMotion() ? 20 : 14 + Math.random() * 14;
+    reachUpAt(targetX, targetY, { focusStage: false });
+  }
+
+  async function handleStageClick(event) {
+    if (pointerStartedOnYarn) {
+      pointerStartedOnYarn = false;
+      return;
+    }
+    if (event.target instanceof Element && event.target.closest('button')) return;
+
+    const rect = stage.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const rawX = ((event.clientX - rect.left) / rect.width) * 100;
+    const rawY = ((event.clientY - rect.top) / rect.height) * 100;
+
+    if (isHighPlayroomClick(rawY)) {
+      await reachUpAt(rawX, rawY, { focusStage: true });
+      return;
+    }
+
+    const bounds = getStageBounds();
+    const targetX = clampX(rawX, bounds.min, bounds.max);
 
     stage.focus({ preventScroll: true });
     bumpUserActivity();
@@ -937,10 +1442,46 @@ function initPetPage() {
 
   /* ---------- Event wiring ---------- */
 
-  floorArea.addEventListener('click', handleFloorClick);
-  actor.addEventListener('click', handlePet);
-  toyMouseBtn.addEventListener('click', () => handleToyClick('mouse', toyMouseBtn));
-  toyYarnBtn.addEventListener('click', () => handleToyClick('yarn', toyYarnBtn));
+  window.addEventListener(
+    'pointerdown',
+    (event) => {
+      if (!(event.target instanceof Element) || !event.target.closest('#toy-yarn')) {
+        pointerStartedOnYarn = false;
+      }
+    },
+    { capture: true },
+  );
+
+  stage.addEventListener('click', handleStageClick);
+  actor.addEventListener('click', (event) => {
+    event.stopPropagation();
+    handlePet();
+  });
+  toyMouseBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    handleToyClick('mouse', toyMouseBtn);
+  });
+  toyYarnBtn.addEventListener('pointerdown', (event) => {
+    if (event.button !== undefined && event.button !== 0) return;
+    event.stopPropagation();
+    pointerStartedOnYarn = true;
+    lastYarnPointerKickAt = performance.now();
+    kickBall();
+  });
+  const markYarnKey = (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      lastYarnKeyDownAt = performance.now();
+    }
+  };
+  toyYarnBtn.addEventListener('keydown', markYarnKey);
+  toyYarnBtn.addEventListener('keyup', markYarnKey);
+  toyYarnBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    pointerStartedOnYarn = false;
+    const now = performance.now();
+    if (now - lastYarnPointerKickAt < 500 && now - lastYarnKeyDownAt > 500) return;
+    kickBall();
+  });
 
   for (const btn of trickButtons) {
     btn.addEventListener('click', () => runTrick(btn.dataset.trick));
@@ -962,12 +1503,18 @@ function initPetPage() {
       n: 'nap',
       z: 'zoomies',
       f: 'fetch',
-      b: 'boo',
+      k: 'boo',
       l: 'flip',
     };
     if (map[key]) {
       event.preventDefault();
       runTrick(map[key]);
+    } else if (key === 'b') {
+      event.preventDefault();
+      kickBall();
+    } else if (key === 'u') {
+      event.preventDefault();
+      triggerReachUpKey();
     } else if (key === 'p') {
       event.preventDefault();
       handlePet();
@@ -981,10 +1528,14 @@ function initPetPage() {
   });
 
   window.addEventListener('blur', stopArrowWalk);
-  window.addEventListener('resize', renderPosition);
+  window.addEventListener('resize', () => {
+    renderPosition();
+    renderBall();
+  });
 
   // Initial state (no sound on page load)
   renderPosition();
+  renderBall();
   setPose('sit');
   say(LINES.greet, 4000);
   bumpUserActivity();

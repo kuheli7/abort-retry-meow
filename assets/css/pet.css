@@ -79,6 +79,7 @@
   background-repeat: no-repeat;
   border-bottom: 2px solid var(--hot);
   box-shadow: inset 0 0 0 1px rgba(255, 126, 182, 0.25);
+  cursor: pointer;
   user-select: none;
 }
 
@@ -115,6 +116,45 @@
   0% { opacity: 1; transform: translateX(-50%) scale(0.8); }
   70% { opacity: 1; transform: translateX(-50%) scale(1.1); }
   100% { opacity: 0; transform: translateX(-50%) scale(1.2); }
+}
+
+.reach-marker {
+  position: absolute;
+  left: 50%;
+  top: 25%;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 2px dashed var(--cyan);
+  background: rgba(15, 11, 26, 0.72);
+  box-shadow: 2px 2px 0 var(--ink), 0 0 8px rgba(111, 232, 255, 0.35);
+  pointer-events: none;
+  z-index: 11;
+  animation: marker-pop 0.22s steps(2, end) 1;
+}
+
+.reach-q {
+  font-family: var(--chunky);
+  font-size: 12px;
+  line-height: 1;
+  color: var(--cyan);
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+.reach-marker.is-fading {
+  animation: marker-fade 0.55s steps(4, end) forwards;
+}
+
+@keyframes marker-pop {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.75); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes marker-fade {
+  from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  to { opacity: 0; transform: translate(-50%, -50%) scale(1.1); }
 }
 
 /* ---------- Floor toys & basket ---------- */
@@ -169,15 +209,32 @@
 }
 
 .toy-yarn {
+  --ball-y: 0px;
+  --ball-rot: 0deg;
   left: 82%;
   bottom: calc(var(--floor) + 0.6%);
   z-index: 13;
+}
+
+.toy-yarn.is-loose {
+  bottom: calc(var(--floor) - 0.5%);
+  z-index: 15;
+}
+
+.toy-yarn img {
+  transform: translateY(calc(-1 * var(--ball-y, 0px))) rotate(var(--ball-rot, 0deg));
+  transition: filter 0.16s steps(2);
 }
 
 .floor-toy:hover img,
 .floor-toy:focus-visible img {
   transform: translateY(-3px);
   filter: drop-shadow(0 0 8px var(--cyan)) drop-shadow(3px 3px 0 var(--ink));
+}
+
+.toy-yarn:hover img,
+.toy-yarn:focus-visible img {
+  transform: translateY(calc(-1 * var(--ball-y, 0px) - 3px)) rotate(var(--ball-rot, 0deg));
 }
 
 .floor-toy:focus-visible {
@@ -195,9 +252,9 @@
 }
 
 @keyframes toy-bounce {
-  0%, 100% { transform: translateY(0); }
-  35% { transform: translateY(-10px) scale(1.08); }
-  70% { transform: translateY(2px); }
+  0%, 100% { transform: translateY(0) rotate(var(--ball-rot, 0deg)); }
+  35% { transform: translateY(-10px) scale(1.08) rotate(var(--ball-rot, 0deg)); }
+  70% { transform: translateY(2px) rotate(var(--ball-rot, 0deg)); }
 }
 
 .yarn-toss {
@@ -654,6 +711,15 @@
     width: 34px;
   }
 
+  .reach-marker {
+    width: 24px;
+    height: 24px;
+  }
+
+  .reach-q {
+    font-size: 10px;
+  }
+
   .trick-bar {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.5rem;
@@ -768,8 +834,21 @@
   }
 }
 
+/* ---------- Paw-wiggle at top of reach-up jump ---------- */
+.glitch-flip-wrap.is-paw-wiggle {
+  animation: pet-paw-wiggle 0.16s steps(2, end) infinite;
+}
+
+@keyframes pet-paw-wiggle {
+  0%, 100% { transform: translateY(-2px) rotate(calc(-5deg * var(--facing, 1))) scale(0.98, 1.05); }
+  50% { transform: translateY(-4px) rotate(calc(5deg * var(--facing, 1))) scale(1.02, 1.08); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .glitch-flip-wrap.is-backflip {
+  .glitch-flip-wrap.is-backflip,
+  .glitch-flip-wrap.is-paw-wiggle,
+  .reach-marker,
+  .reach-marker.is-fading {
     animation: none !important;
     transform: none !important;
   }

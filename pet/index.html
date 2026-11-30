@@ -49,10 +49,13 @@
         id="play-stage"
         tabindex="0"
         role="region"
-        aria-label="Glitch's playroom. Click the floor to walk there, click a toy to pounce, or use Left and Right arrow keys while focused."
+        aria-label="Glitch's playroom. Click low to walk there, click high up to see Glitch jump for it, kick the yarn ball with B, reach up with U, or use Left and Right arrow keys while focused."
       >
         <div class="floor-area" id="floor-area" aria-hidden="true"></div>
         <div class="floor-pin" id="floor-pin" aria-hidden="true" hidden></div>
+        <div class="reach-marker" id="reach-marker" aria-hidden="true" hidden>
+          <span class="reach-q">?</span>
+        </div>
 
         <div class="toy-basket" id="toy-basket" aria-hidden="true"></div>
 
@@ -60,7 +63,7 @@
           <img src="/assets/img/stickers/toy-mouse.webp" alt="" aria-hidden="true" decoding="async">
         </button>
 
-        <button class="floor-toy toy-yarn" id="toy-yarn" type="button" aria-label="Play with the yarn ball">
+        <button class="floor-toy toy-yarn" id="toy-yarn" type="button" aria-label="Kick the yarn ball">
           <img src="/assets/img/stickers/yarn.webp" alt="" aria-hidden="true" decoding="async">
         </button>
 
@@ -116,7 +119,9 @@
         <span><kbd>N</kbd> nap</span>
         <span><kbd>Z</kbd> zoomies</span>
         <span><kbd>F</kbd> fetch</span>
-        <span><kbd>B</kbd> boo</span>
+        <span><kbd>K</kbd> boo</span>
+        <span><kbd>B</kbd> ball</span>
+        <span><kbd>U</kbd> reach up</span>
         <span><kbd>P</kbd> pet</span>
         <span><kbd>&lt;-</kbd> <kbd>-&gt;</kbd> walk</span>
       </p>
@@ -127,7 +132,7 @@
     </section>
 
     <div class="play-after">
-      <p class="play-after-line">click the floor, poke a toy, or teach glitch every trick.</p>
+      <p class="play-after-line">click anywhere, kick the yarn, or teach glitch every trick.</p>
       <nav class="play-after-links" aria-label="Other places">
         <a class="after-link" href="/">
           <img class="after-pic" src="/assets/img/stickers/house.webp" alt="" aria-hidden="true" decoding="async">
