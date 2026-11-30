@@ -1,0 +1,210 @@
+/* Ambient life for the still pictures (made by alive.js). Decoration only. */
+
+.alive-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.alive-layer.is-cover { inset: auto; }
+
+.alive-layer i {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+.alive-layer.is-tall { display: none; }
+
+@media (max-width: 40rem) {
+  .alive-layer.is-wide { display: none; }
+  .alive-layer.is-tall { display: block; }
+}
+
+/* g: soft glow on a lamp, moon or jar */
+.alive-g {
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--rgb), 0.5) 0%, rgba(var(--rgb), 0.18) 38%, transparent 68%);
+  mix-blend-mode: screen;
+  animation: alive-glow 3s steps(4, end) infinite alternate;
+}
+
+@keyframes alive-glow {
+  0% { opacity: 0.45; scale: 0.92; }
+  60% { opacity: 1; scale: 1.04; }
+  100% { opacity: 0.7; scale: 1; }
+}
+
+/* t: a four-point pixel star */
+.alive-t {
+  width: 2px;
+  height: 2px;
+  translate: -1px -1px;
+  background: #fff;
+  box-shadow: 2px 0 #ffd6ec, -2px 0 #ffd6ec, 0 2px #ffd6ec, 0 -2px #ffd6ec, 4px 0 rgba(255, 126, 182, 0.6), -4px 0 rgba(255, 126, 182, 0.6), 0 4px rgba(255, 126, 182, 0.6), 0 -4px rgba(255, 126, 182, 0.6);
+  opacity: 0;
+  animation: alive-twinkle 4s steps(1, end) infinite;
+}
+
+@keyframes alive-twinkle {
+  0%, 62%, 100% { opacity: 0; scale: 0.5; }
+  66% { opacity: 0.7; scale: 0.75; }
+  72% { opacity: 1; scale: 1; }
+  80% { opacity: 0.6; scale: 0.75; }
+}
+
+/* b: a blinking LED or window light */
+.alive-b {
+  translate: -50% -50%;
+  background: rgb(var(--rgb));
+  box-shadow: 0 0 6px 1px rgba(var(--rgb), 0.8);
+  opacity: 0;
+  animation: alive-blink 3s steps(1, end) infinite;
+}
+
+@keyframes alive-blink {
+  0%, 100% { opacity: 0; }
+  35% { opacity: 0.9; }
+  55% { opacity: 0.25; }
+  70% { opacity: 0.85; }
+}
+
+/* s: three steam pixels rising from a mug */
+.alive-s { width: 0; height: 0; }
+
+.alive-s i {
+  left: -2px;
+  top: 0;
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 236, 246, 0.75);
+  opacity: 0;
+  animation: alive-steam 2.7s steps(6, end) infinite;
+}
+
+.alive-s i:nth-child(2) { left: 3px; }
+.alive-s i:nth-child(3) { left: -5px; }
+
+@keyframes alive-steam {
+  0% { opacity: 0; translate: 0 0; }
+  20% { opacity: 0.8; }
+  60% { translate: 3px -16px; opacity: 0.5; }
+  100% { opacity: 0; translate: -2px -30px; }
+}
+
+/* p: a loose page fluttering down through the folder forest */
+.alive-p {
+  width: 1.1%;
+  aspect-ratio: 5 / 4;
+  background: linear-gradient(#fff2fa 0 30%, #ffb8d9 30% 40%, #fff2fa 40% 62%, #ffb8d9 62% 72%, #fff2fa 72%);
+  box-shadow: 1px 1px 0 rgba(45, 10, 50, 0.5);
+  opacity: 0;
+  animation: alive-paper 11s steps(40, end) infinite;
+}
+
+@keyframes alive-paper {
+  0% { opacity: 0; translate: 0 0; rotate: -10deg; }
+  10% { opacity: 0.95; }
+  35% { translate: calc(var(--dx) * 0.4) 40px; rotate: 14deg; }
+  65% { translate: calc(var(--dx) * 0.8) 90px; rotate: -8deg; }
+  85% { opacity: 0.9; }
+  100% { opacity: 0; translate: var(--dx) 140px; rotate: 18deg; }
+}
+
+/* motes: dust drifting up through the light */
+.alive-mote {
+  width: 2px;
+  height: 2px;
+  background: #ffd6ec;
+  opacity: 0;
+  animation: alive-mote 9s linear infinite;
+}
+
+@keyframes alive-mote {
+  0% { opacity: 0; translate: 0 0; }
+  20% { opacity: 0.55; }
+  80% { opacity: 0.35; }
+  100% { opacity: 0; translate: var(--dx) -60px; }
+}
+
+/* Sticker idles */
+.alive-st { animation-iteration-count: infinite; }
+.alive-flicker { animation: alive-st-flicker 2.8s steps(1, end) infinite; }
+.alive-shine { animation: alive-st-shine 3.6s steps(3, end) infinite alternate; }
+.alive-glint { animation: alive-st-glint 4.5s steps(1, end) infinite; }
+.alive-twinkle { animation: alive-st-twinkle 2.6s steps(3, end) infinite alternate; }
+.alive-beat { animation: alive-st-beat 1.8s steps(2, end) infinite; }
+.alive-sway { transform-origin: 50% 100%; animation: alive-st-sway 4.8s steps(4, end) infinite alternate; }
+.alive-wobble { animation: alive-st-wobble 3.4s steps(4, end) infinite alternate; }
+.alive-twitch { animation: alive-st-twitch 5s steps(1, end) infinite; }
+.alive-bob { animation: alive-st-bob 4.2s steps(3, end) infinite alternate; }
+.alive-swing { transform-origin: 50% 0; animation: alive-st-sway 3.6s steps(4, end) infinite alternate; }
+.alive-pulse { animation: alive-st-pulse 3.2s steps(3, end) infinite alternate; }
+
+@keyframes alive-st-pulse {
+  from { scale: 1; }
+  to { scale: 1.05; }
+}
+
+@keyframes alive-st-flicker {
+  0%, 100% { filter: brightness(1) drop-shadow(0 0 4px rgba(255, 190, 120, 0.55)); }
+  30% { filter: brightness(1.18) drop-shadow(0 0 9px rgba(255, 190, 120, 0.8)); }
+  34% { filter: brightness(0.92) drop-shadow(0 0 3px rgba(255, 190, 120, 0.4)); }
+  62% { filter: brightness(1.1) drop-shadow(0 0 7px rgba(255, 190, 120, 0.7)); }
+}
+
+@keyframes alive-st-shine {
+  from { filter: brightness(1) drop-shadow(0 0 2px rgba(111, 232, 255, 0.3)); }
+  to { filter: brightness(1.2) drop-shadow(0 0 8px rgba(255, 214, 236, 0.75)); }
+}
+
+@keyframes alive-st-glint {
+  0%, 86%, 100% { filter: none; }
+  90% { filter: brightness(1.45) drop-shadow(0 0 5px #fff); }
+}
+
+@keyframes alive-st-twinkle {
+  from { scale: 0.94; rotate: -3deg; }
+  to { scale: 1.06; rotate: 3deg; }
+}
+
+@keyframes alive-st-beat {
+  0%, 60%, 100% { scale: 1; }
+  15% { scale: 1.08; }
+  30% { scale: 1.02; }
+  42% { scale: 1.07; }
+}
+
+@keyframes alive-st-sway {
+  from { rotate: -2.5deg; }
+  to { rotate: 2.5deg; }
+}
+
+@keyframes alive-st-wobble {
+  from { rotate: -4deg; translate: -1px 0; }
+  to { rotate: 4deg; translate: 1px 0; }
+}
+
+@keyframes alive-st-twitch {
+  0%, 70%, 78%, 100% { rotate: 0deg; }
+  72% { rotate: -5deg; }
+  75% { rotate: 4deg; }
+}
+
+@keyframes alive-st-bob {
+  from { translate: 0 0; }
+  to { translate: 0 -3px; }
+}
+
+.alive-off,
+.alive-off i,
+.alive-off i i { animation-play-state: paused !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .alive-layer { display: none !important; }
+  .alive-st { animation: none !important; }
+}
