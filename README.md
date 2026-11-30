@@ -80,7 +80,8 @@ Expect `200`, `404`, `404`, then `200` for the three folder pages. A browser con
 
 ## Credits
 
-- Glitch's pictures (hood up, hood down, hood off), the room picture, the desk stickers and the story backgrounds: generated with ChatGPT (OpenAI image generation) from my own character design, then cut into WebP frames.
+- Glitch himself is older than this hackathon. His poses and his run, walk, jump and sleep frames are ChatGPT images I made of my own character on 11 Nov 2026 for an earlier class project; here they were only cut into WebP strips (`assets/img/glitch/`, `runner/`, `walker/`, `play/`).
+- Made with ChatGPT during the hackathon: the hood-down and hood-off pictures, the room picture, the desk stickers and the story backgrounds.
 - The moving room loop (`assets/video/room-live.*`): animated from the room picture with Gemini (Veo video generation), then trimmed into a silent 9-second loop with ffmpeg. It only plays on wide screens and never under reduced motion.
 - Sounds: chiptune blips made in code with the Web Audio API (`assets/js/lib/sound.js`); no audio files. The SFX button in the top bar turns them off.
 - The live text on the CRT, the cards and the UI icons: HTML, CSS and inline pixel SVG.
