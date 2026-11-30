@@ -1,0 +1,439 @@
+/* Disk 404 shared surprises: themed pixel cursors, pointer trails,
+   floating pixel background, toasts, screensaver, Konami flash, and cute alert. */
+
+/* Isolate body so the z-index: -1 background canvas sits above body's background
+   and strictly behind every header, main, footer, card, and word of text. */
+body {
+  isolation: isolate;
+}
+
+/* ---------- 7. Themed pixel cursors (32x32 inline SVG data URIs) ---------- */
+html,
+body {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%2308060e' d='M0 0h1v1H0zM0 1h3v1H0zM0 2h4v1H0zM0 3h5v1H0zM0 4h6v1H0zM0 5h7v1H0zM0 6h8v1H0zM0 7h9v1H0zM0 8h10v1H0zM0 9h11v2H0zM0 11h6v1H0zM6 11h2v1H6zM0 12h3v1H0zM5 12h4v2H5zM6 14h4v1H6zM6 15h3v1H6z'/%3E%3Cpath fill='%23ff7eb6' d='M1 2h1v1H1zM1 3h2v1H1zM1 4h3v1H1zM1 5h4v1H1zM1 6h5v1H1zM1 7h6v1H1zM1 8h7v1H1zM1 9h8v1H1zM1 10h4v1H1zM1 11h2v1H1zM6 11h1v1H6zM6 12h2v2H6zM7 14h2v1H7z'/%3E%3Cpath fill='%23ffb8d9' d='M1 3h1v7H1z'/%3E%3C/svg%3E") 2 2,
+    auto;
+}
+
+a,
+button,
+summary,
+select,
+[role="button"],
+.floor-area,
+.opt,
+.cluster,
+.poster-btn,
+.trick-btn,
+.cat-btn,
+.glitch-actor,
+.ctrl-btn,
+.scene-dot,
+.chapter-card,
+.crt-prop,
+.prop-lantern,
+.forest-folder,
+.bridge-gap,
+.sound-toggle,
+.drawer-handle-btn,
+.drawer-obj,
+.secret-box,
+.lostbox-item,
+.cubby-btn,
+.cute-ok-btn {
+  cursor:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%2308060e' d='M5 0h3v1H5zM4 1h5v1H4zM2 2h9v1H2zM1 3h11v1H1zM1 4h13v2H1zM2 6h12v2H2zM2 8h11v1H2zM2 9h10v1H2zM3 10h8v1H3zM3 11h7v1H3zM4 12h5v1H4zM5 13h3v1H5z'/%3E%3Cpath fill='%23ffe8f4' d='M5 1h3v2H5zM2 3h2v1H2zM5 3h3v1H5zM9 3h2v1H9zM2 4h9v1H2zM2 5h11v1H2zM3 6h10v2H3zM3 8h9v1H3zM3 9h8v1H3zM4 10h6v1H4zM4 11h5v1H4zM5 12h3v1H5z'/%3E%3Cpath fill='%23ff7eb6' d='M6 2h1v2H6zM3 4h1v2H3zM9 4h1v2H9zM11 6h1v2H11zM5 7h3v1H5zM4 8h5v2H4zM5 10h3v1H5z'/%3E%3C/svg%3E") 12 2,
+    pointer;
+}
+
+button:disabled,
+button[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]),
+textarea,
+[contenteditable="true"] {
+  cursor: text;
+}
+
+/* ---------- 10. Floating pixel starfield canvas ---------- */
+.surprise-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+/* ---------- 8. Windows-style pixel pointer trails ---------- */
+.surprise-trail-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.surprise-spark {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 6px;
+  height: 6px;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.surprise-spark.is-magenta {
+  background: var(--hot);
+}
+
+.surprise-spark.is-lilac {
+  background: var(--fg-dim);
+}
+
+.surprise-spark.is-cyan {
+  background: var(--cyan);
+}
+
+.surprise-spark.is-star {
+  width: 10px;
+  height: 10px;
+  background: transparent;
+  box-shadow: none;
+  filter: drop-shadow(1px 1px 0 var(--ink));
+}
+
+.surprise-spark.is-star svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- 2. Meow pixel hearts burst ---------- */
+.surprise-hearts-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.surprise-heart-burst {
+  position: absolute;
+  bottom: -32px;
+  width: 26px;
+  height: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 2px 0 var(--ink));
+  animation: surprise-heart-up 1.55s steps(10, end) forwards;
+}
+
+@keyframes surprise-heart-up {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.8);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-50%, -18vh) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--drift, 0px)), -72vh) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--drift, 0px)), -88vh) scale(0.95);
+  }
+}
+
+/* ---------- 6. Konami rainbow border flash ---------- */
+.surprise-rainbow {
+  position: fixed;
+  inset: 0;
+  z-index: 240;
+  pointer-events: none;
+  border: 6px solid var(--hot);
+  box-shadow:
+    inset 0 0 0 3px var(--ink),
+    inset 0 0 18px rgba(255, 126, 182, 0.45);
+  animation: surprise-rainbow-flash 0.6s steps(1, end) 3;
+}
+
+@keyframes surprise-rainbow-flash {
+  0% {
+    border-color: #ff7eb6;
+    box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 20px rgba(255, 126, 182, 0.5);
+  }
+  20% {
+    border-color: #ffd166;
+    box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 20px rgba(255, 209, 102, 0.5);
+  }
+  40% {
+    border-color: #7effb2;
+    box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 20px rgba(126, 255, 178, 0.5);
+  }
+  60% {
+    border-color: #6fe8ff;
+    box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 20px rgba(111, 232, 255, 0.5);
+  }
+  80% {
+    border-color: #c9a8ff;
+    box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 20px rgba(201, 168, 255, 0.5);
+  }
+}
+
+/* ---------- Shared pixel toast (bottom-left, single aria-live region) ---------- */
+.surprise-toast-region {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 230;
+  max-width: min(22rem, calc(100vw - 2rem));
+  pointer-events: none;
+}
+
+.surprise-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.8rem;
+  border: 2px solid var(--cyan);
+  background: var(--panel);
+  color: var(--fg);
+  font-family: var(--chunky);
+  font-size: 11px;
+  line-height: 1.45;
+  text-shadow: none;
+  box-shadow: 4px 4px 0 var(--ink), var(--glow-cyan);
+  animation: surprise-toast-in 0.18s steps(3, end) 1;
+}
+
+.surprise-toast-pic {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(1px 1px 0 var(--ink));
+}
+
+@keyframes surprise-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- 3. Old-computer screensaver ---------- */
+.surprise-screensaver {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(8, 6, 14, 0.25) 0 2px,
+      transparent 2px 4px
+    ),
+    radial-gradient(ellipse at 50% 45%, rgba(42, 20, 68, 0.94), rgba(10, 6, 18, 0.97));
+}
+
+.saver-floater {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.saver-floater img,
+.saver-floater svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(3px 3px 0 var(--ink));
+}
+
+.saver-banner {
+  position: fixed;
+  left: 0;
+  top: 0;
+  padding: 0.65rem 1rem;
+  border: 2px solid var(--hot);
+  background: var(--ink);
+  color: var(--fg);
+  font-family: var(--chunky);
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: nowrap;
+  box-shadow: 4px 4px 0 var(--ink), var(--glow-pink);
+  will-change: transform;
+}
+
+/* ---------- 5. Rare retro 0xCUTE alert dialog ---------- */
+.surprise-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(8, 6, 14, 0.72);
+}
+
+.surprise-dialog {
+  width: min(100%, 24.5rem);
+  max-width: 100%;
+  border: 3px solid var(--hot);
+  background: var(--panel);
+  color: var(--fg);
+  box-shadow: 6px 6px 0 var(--ink), var(--glow-pink);
+}
+
+.surprise-dialog .os-win-bar {
+  padding: 0.45rem 0.75rem;
+}
+
+.surprise-dialog-body {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem;
+}
+
+.surprise-dialog-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.surprise-dialog-pic {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 2px 0 var(--ink));
+}
+
+.surprise-dialog-msg {
+  margin: 0;
+  font-family: var(--chunky);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+
+.surprise-dialog-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.cute-ok-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 84px;
+  min-height: 44px;
+  padding: 0.45rem 1rem;
+  border: 2px solid var(--hot);
+  border-bottom: 4px solid var(--ink);
+  background: var(--chrome);
+  color: var(--fg);
+  font-family: var(--chunky);
+  font-size: 12px;
+  line-height: 1;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.cute-ok-btn:hover,
+.cute-ok-btn:focus-visible {
+  background: var(--hot);
+  border-color: var(--fg);
+  color: var(--ink);
+  text-shadow: none;
+}
+
+.cute-ok-btn:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.cute-ok-btn:active {
+  translate: 0 2px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+/* ---------- Mobile (360px) ---------- */
+@media (max-width: 40rem) {
+  .surprise-toast-region {
+    left: 0.65rem;
+    bottom: 0.65rem;
+    max-width: calc(100vw - 1.3rem);
+  }
+
+  .surprise-toast {
+    font-size: 10px;
+    padding: 0.5rem 0.65rem;
+  }
+
+  .saver-banner {
+    font-size: 11px;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .saver-floater {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .surprise-toast,
+  .surprise-heart-burst,
+  .surprise-rainbow {
+    animation: none !important;
+  }
+
+  .surprise-rainbow {
+    border-image: linear-gradient(
+      90deg,
+      #ff7eb6,
+      #ffd166,
+      #7effb2,
+      #6fe8ff,
+      #c9a8ff
+    ) 1;
+    box-shadow: inset 0 0 0 3px var(--ink);
+  }
+
+  .surprise-heart-burst {
+    bottom: 18px;
+    opacity: 0.92;
+    transform: translateX(-50%);
+  }
+
+  .cute-ok-btn:active {
+    translate: none;
+  }
+}

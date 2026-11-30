@@ -3,7 +3,7 @@
 import { $, $$, el, announce, reducedMotion, isTyping, hasModifier } from '../lib/dom.js';
 import { sound, mountSoundToggle } from '../lib/sound.js';
 
-export const TRICK_IDS = ['jump', 'spin', 'nap', 'zoomies', 'fetch', 'boo'];
+export const TRICK_IDS = ['jump', 'spin', 'nap', 'zoomies', 'fetch', 'boo', 'flip'];
 export const BASKET_X = 82;
 export const TOY_MOUSE_X = 24;
 export const WALK_FAR_THRESHOLD = 22;
@@ -69,6 +69,11 @@ const LINES = {
     'hehe. got me!',
     '404: bravery not found',
     'eep! ...hehehe',
+  ],
+  flip: [
+    'backflip!',
+    'ta-da! nailed it',
+    '8-bit gymnastics',
   ],
   mouse: [
     'squeak! caught it',
@@ -153,6 +158,7 @@ function initPetPage() {
   const floorPin = $('#floor-pin');
   const rig = $('#glitch-rig');
   const actor = $('#glitch-actor');
+  const sprite = $('#glitch-sprite', actor || document);
   const bubble = $('#glitch-bubble');
   const bubbleText = $('#bubble-text');
   const zzzEl = $('#glitch-zzz');
@@ -161,9 +167,44 @@ function initPetPage() {
   const toyYarnBtn = $('#toy-yarn');
   const yarnTossEl = $('#yarn-toss');
   const tricksCounter = $('#tricks-counter');
-  const trickButtons = $$('.trick-btn');
+  const trickBar = $('#trick-bar');
 
   if (!stage || !actor || !rig) return;
+
+  let flipWrap = null;
+  if (sprite) {
+    flipWrap = el('span', { class: 'glitch-flip-wrap', 'aria-hidden': 'true' });
+    sprite.replaceWith(flipWrap);
+    flipWrap.append(sprite);
+  }
+
+  if (trickBar && !$('[data-trick="flip"]', trickBar)) {
+    trickBar.append(
+      el('button', { class: 'trick-btn', type: 'button', 'data-trick': 'flip' }, [
+        el('img', {
+          class: 'trick-sticker',
+          src: '/assets/img/stickers/heart-full.webp',
+          alt: '',
+          'aria-hidden': 'true',
+          decoding: 'async',
+        }),
+        el('span', { text: 'flip' }),
+      ]),
+    );
+  }
+
+  const keyHintEl = $('.key-hint');
+  if (keyHintEl && !keyHintEl.textContent.includes('flip')) {
+    const flipHint = el('span', {}, [el('kbd', { text: 'L' }), ' flip']);
+    const petHint = $$('span', keyHintEl).find((node) => node.textContent.includes('pet'));
+    if (petHint) petHint.before(flipHint);
+    else keyHintEl.append(flipHint);
+  }
+
+  const trickButtons = $$('.trick-btn');
+  if (tricksCounter) {
+    tricksCounter.textContent = `tricks seen 0/${TRICK_IDS.length}`;
+  }
 
   mountSoundToggle($('#sound-slot'));
   preloadPlaySprites();
@@ -251,6 +292,7 @@ function initPetPage() {
     }
     heldDir = 0;
     actor.style.setProperty('--jump-y', '0px');
+    flipWrap?.classList.remove('is-backflip');
     zzzEl.hidden = true;
     clearYarnVisual();
     setActiveTrickButton(null);
@@ -387,6 +429,30 @@ function initPetPage() {
     });
     actor.style.setProperty('--jump-y', '0px');
     return ok;
+  }
+
+  async function playBackflip(token) {
+    sound.play('win');
+    spawnPetHearts();
+    if (reducedMotion()) {
+      setPose('jump', { restart: true });
+      say('*does a backflip in spirit*');
+      if (!(await wait(520, token))) return false;
+      setPose('sit');
+      return true;
+    }
+    setPose('jump', { restart: true });
+    if (flipWrap) {
+      flipWrap.classList.remove('is-backflip');
+      void flipWrap.offsetWidth;
+      flipWrap.classList.add('is-backflip');
+    }
+    if (!(await wait(690, token))) return false;
+    setPose('land', { restart: true });
+    if (!(await wait(240, token))) return false;
+    flipWrap?.classList.remove('is-backflip');
+    setPose('sit');
+    return true;
   }
 
   function spawnPetHearts() {
@@ -544,8 +610,8 @@ function initPetPage() {
     setActiveTrickButton(trickId);
 
     const progress = updateTricksCounter(trickId);
-    const masterSuffix = progress.added && progress.master ? ' Trick master! All 6 tricks seen.' : '';
-    if (progress.added && progress.master) {
+    const masterSuffix = progress.added && progress.master ? ` Trick master! All ${TRICK_IDS.length} tricks seen.` : '';
+    if (progress.added && progress.master && trickId !== 'flip') {
       const winTimer = setTimeout(() => {
         activeTimers.delete(winTimer);
         sound.play('win');
@@ -683,6 +749,20 @@ function initPetPage() {
       say(giggle);
       announce(`Boo! Glitch is startled, then giggles: ${giggle}${masterSuffix}`);
       setActiveTrickButton(null);
+      return;
+    }
+
+    if (trickId === 'flip') {
+      if (reducedMotion()) {
+        announce(`Glitch does a backflip in spirit.${masterSuffix}`);
+        if (!(await playBackflip(token))) return;
+      } else {
+        const line = pickLine(LINES.flip, lastLine);
+        say(line);
+        announce(`Glitch does a backflip! ${line}${masterSuffix}`);
+        if (!(await playBackflip(token))) return;
+      }
+      setActiveTrickButton(null);
     }
   }
 
@@ -761,11 +841,17 @@ function initPetPage() {
 
     bumpUserActivity();
     const token = cancelAction({ resetPetStreak: false });
-    sound.play('purr');
-    spawnPetHearts();
 
     if (streak >= PET_NAP_STREAK) {
       state.petStreak = 0;
+      if (reducedMotion()) {
+        announce('Glitch does a backflip in spirit, then settles for a nap.');
+      } else {
+        say('so happy! backflip!');
+        announce('Glitch does a happy backflip before curling up for a nap.');
+      }
+      if (!(await playBackflip(token))) return;
+      if (!(await wait(160, token))) return;
       setPose('sleep');
       zzzEl.hidden = false;
       say(LINES.petNap, 0);
@@ -778,6 +864,8 @@ function initPetPage() {
       return;
     }
 
+    sound.play('purr');
+    spawnPetHearts();
     state.petStreak = streak;
     setPose('sit');
     const line = pickLine(LINES.pet, lastLine);
@@ -875,6 +963,7 @@ function initPetPage() {
       z: 'zoomies',
       f: 'fetch',
       b: 'boo',
+      l: 'flip',
     };
     if (map[key]) {
       event.preventDefault();

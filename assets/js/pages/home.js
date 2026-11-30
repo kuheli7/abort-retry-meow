@@ -1,4 +1,4 @@
-import { $, el, announce } from '../lib/dom.js';
+import { $, el, announce, reducedMotion } from '../lib/dom.js';
 import { Cat } from '../glitch/cat.js';
 import { lostList, forgetAll } from '../lib/store.js';
 import { chkName } from '../recovery/chkdsk.js';
@@ -8,19 +8,84 @@ import { scrollBuddy } from '../lib/scroll-buddy.js';
 const figure = $('#cat');
 const says = $('#says');
 const pet = $('#pet');
-const cat = new Cat($('#sprite'));
+const sprite = $('#sprite');
+const flipWrap = el('span', { class: 'cat-flip-wrap', 'aria-hidden': 'true' });
+sprite.replaceWith(flipWrap);
+flipWrap.append(sprite);
+const heartsLayer = el('div', { class: 'cat-hearts', 'aria-hidden': 'true' });
+figure.append(heartsLayer);
+
+const cat = new Cat(sprite);
 cat.setMood('whitesleep');
 figure.hidden = false;
 says.hidden = false;
 pet.hidden = false;
 
+const PET_FLIP_COUNT = 4;
+const PET_FLIP_WINDOW_MS = 4000;
 let timer;
+let flipTimer;
+let heartCleanTimer;
+let petTimes = [];
+
+function spawnHomeHearts(still) {
+  clearTimeout(heartCleanTimer);
+  heartsLayer.replaceChildren();
+  const spots = [24, 50, 76];
+  spots.forEach((leftPct, idx) => {
+    const heart = el('img', {
+      class: 'cat-heart-pop',
+      src: '/assets/img/stickers/heart-full.webp',
+      alt: '',
+      'aria-hidden': 'true',
+      decoding: 'async',
+    });
+    heart.style.left = `${leftPct}%`;
+    if (still) {
+      heart.style.bottom = `${8 + (idx % 2) * 10}px`;
+    } else {
+      heart.style.animationDelay = `${idx * 90}ms`;
+    }
+    heartsLayer.append(heart);
+  });
+  heartCleanTimer = setTimeout(() => heartsLayer.replaceChildren(), still ? 1100 : 1200);
+}
+
 pet.addEventListener('click', () => {
-  sound.play('purr');
+  const now = performance.now();
+  petTimes = petTimes.filter((time) => now - time <= PET_FLIP_WINDOW_MS);
+  petTimes.push(now);
+
   clearTimeout(timer);
   cat.setMood('whitedown');
-  says.textContent = 'prrrt.';
+
+  if (petTimes.length >= PET_FLIP_COUNT) {
+    petTimes = [];
+    clearTimeout(flipTimer);
+    const still = reducedMotion();
+    sound.play('win');
+    spawnHomeHearts(still);
+    if (still) {
+      flipWrap.classList.remove('is-backflip');
+      says.textContent = '*does a backflip in spirit*';
+      announce('Glitch does a backflip in spirit.');
+    } else {
+      flipWrap.classList.remove('is-backflip');
+      void flipWrap.offsetWidth;
+      flipWrap.classList.add('is-backflip');
+      says.textContent = 'wheee! backflip!';
+      announce('Glitch does a happy backflip!');
+      flipTimer = setTimeout(() => {
+        flipWrap.classList.remove('is-backflip');
+      }, 920);
+    }
+  } else {
+    sound.play('purr');
+    says.textContent = 'prrrt.';
+  }
+
   timer = setTimeout(() => {
+    flipWrap.classList.remove('is-backflip');
     cat.setMood('whitesleep');
     says.textContent = 'zzz';
   }, 2600);
