@@ -175,6 +175,7 @@ renderFragments(fragmentsEl, cells, foundChains);
 const hearts = new Hearts($('#hearts'), {
   onFull() {
     $('#room').classList.add('is-recovered');
+    $('#tab-icon')?.setAttribute('href', '/assets/img/tab/happy.svg');
     $('#crt-recovered').hidden = false;
     renderChkdsk($('#chkdsk'), { path: shown, route: guess.route, fileNo: lostFile.no });
     if (!chasing) cat.takeHoodOff(reducedMotion());
