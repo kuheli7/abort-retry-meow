@@ -12,9 +12,11 @@
   <link rel="stylesheet" href="/assets/css/room.css">
   <link rel="stylesheet" href="/assets/css/pages.css">
   <link rel="stylesheet" href="/assets/css/stickers.css">
+  <link rel="stylesheet" href="/assets/css/drawer3d.css">
   <link rel="stylesheet" href="/assets/css/glitch.css">
   <script type="module" src="/assets/js/pages/home.js"></script>
   <script type="module" src="/assets/js/pages/drawer.js"></script>
+  <script type="module" src="/assets/js/pages/museum.js"></script>
   <script type="module" src="/assets/js/pages/lostbox.js"></script>
 </head>
 <body>
@@ -396,6 +398,12 @@
           <li>Code and UI written with help from Claude Code, OpenAI Codex (GPT-6), and Antigravity (Gemini).</li>
         </ul>
       </details>
+      <button class="about-404-peek" id="about-404-peek" type="button" aria-label="a lost exhibit" data-own-sound hidden>
+        <span class="peek-corner" aria-hidden="true">
+          <span class="peek-code">404</span>
+          <img class="peek-pic" src="/assets/img/stickers/map-disk.webp" alt="" width="36" height="36" loading="lazy" decoding="async">
+        </span>
+      </button>
     </section>
 
     <section id="drawer" class="has-deco" aria-labelledby="drawer-title">
@@ -404,38 +412,220 @@
         <h2 id="drawer-title">Glitch's desk drawer</h2>
         <img class="sec-sticker" src="/assets/img/stickers/folder.webp" alt="" aria-hidden="true" width="64" height="64" loading="lazy" decoding="async">
       </div>
-      <p class="sec-sub">glitch keeps everything in here. poke things.</p>
-      <div class="drawer-grid" role="group" aria-label="Desk drawer items">
-        <button class="drawer-item" type="button" data-item="mug" data-sound="click" data-own-sound aria-label="Poke the mug">
-          <img class="drawer-pic" src="/assets/img/stickers/mug.webp" alt="" aria-hidden="true" width="72" height="72" loading="lazy" decoding="async">
-        </button>
-        <button class="drawer-item" type="button" data-item="lantern" data-sound="boot" data-own-sound aria-label="Poke the lantern">
-          <img class="drawer-pic" src="/assets/img/stickers/lantern.webp" alt="" aria-hidden="true" width="72" height="72" loading="lazy" decoding="async">
-        </button>
-        <button class="drawer-item" type="button" data-item="yarn" data-sound="purr" data-own-sound aria-label="Poke the yarn">
-          <img class="drawer-pic" src="/assets/img/stickers/yarn.webp" alt="" aria-hidden="true" width="72" height="72" loading="lazy" decoding="async">
-        </button>
-        <button class="drawer-item" type="button" data-item="toy-mouse" data-sound="catch" data-own-sound aria-label="Poke the toy mouse">
-          <img class="drawer-pic" src="/assets/img/stickers/toy-mouse.webp" alt="" aria-hidden="true" width="72" height="72" loading="lazy" decoding="async">
-        </button>
-        <button class="drawer-item" type="button" data-item="floppy-pink" data-sound="piece" data-own-sound aria-label="Poke the pink floppy">
-          <img class="drawer-pic" src="/assets/img/stickers/floppy-pink.webp" alt="" aria-hidden="true" width="72" height="72" loading="lazy" decoding="async">
-        </button>
-        <button class="drawer-item" type="button" data-item="star-jar" data-sound="win" data-own-sound aria-label="Poke the star jar">
-          <img class="drawer-pic" src="/assets/img/stickers/star-jar.webp" alt="" aria-hidden="true" width="72" height="72" loading="lazy" decoding="async">
-        </button>
-        <button class="drawer-item" type="button" data-item="key" data-sound="heart" data-own-sound aria-label="Poke the key">
-          <img class="drawer-pic" src="/assets/img/stickers/key.webp" alt="" aria-hidden="true" width="72" height="72" loading="lazy" decoding="async">
-        </button>
-        <button class="drawer-item" type="button" data-item="plant" data-sound="step" data-own-sound aria-label="Poke the plant">
-          <img class="drawer-pic" src="/assets/img/stickers/plant.webp" alt="" aria-hidden="true" width="72" height="72" loading="lazy" decoding="async">
-        </button>
+      <p class="sec-sub">souvenirs glitch brought back from the trip home.</p>
+
+      <div class="drawer-nojs" id="drawer-nojs">
+        <ul class="drawer-flat-row" aria-label="Desk drawer souvenirs">
+          <li class="drawer-flat-item">
+            <img src="/assets/img/stickers/lantern.webp" alt="Cable lantern from chapter 2" width="56" height="56" loading="lazy" decoding="async">
+            <span>lantern · ch 2</span>
+          </li>
+          <li class="drawer-flat-item">
+            <img src="/assets/img/stickers/mug.webp" alt="3am mug from chapter 1" width="56" height="56" loading="lazy" decoding="async">
+            <span>mug · ch 1</span>
+          </li>
+          <li class="drawer-flat-item">
+            <span class="flat-pieces" aria-hidden="true">
+              <img src="/assets/img/stickers/piece-pink.webp" alt="" width="28" height="28" loading="lazy" decoding="async">
+              <img src="/assets/img/stickers/piece-lilac.webp" alt="" width="28" height="28" loading="lazy" decoding="async">
+              <img src="/assets/img/stickers/piece-cyan.webp" alt="" width="28" height="28" loading="lazy" decoding="async">
+            </span>
+            <span>3 pieces · ch 3</span>
+          </li>
+          <li class="drawer-flat-item">
+            <img src="/assets/img/stickers/floppy-pink.webp" alt="Bridge floppy from chapter 4" width="56" height="56" loading="lazy" decoding="async">
+            <span>floppy · ch 4</span>
+          </li>
+          <li class="drawer-flat-item">
+            <img src="/assets/img/stickers/yarn.webp" alt="Tangled yarn from chapter 5" width="56" height="56" loading="lazy" decoding="async">
+            <span>yarn · ch 5</span>
+          </li>
+          <li class="drawer-flat-item">
+            <img src="/assets/img/stickers/toy-mouse.webp" alt="Toy mouse from chapter 5" width="56" height="56" loading="lazy" decoding="async">
+            <span>mouse · ch 5</span>
+          </li>
+          <li class="drawer-flat-item">
+            <img src="/assets/img/stickers/key.webp" alt="Tiny brass key from chapter 6" width="56" height="56" loading="lazy" decoding="async">
+            <span>key · ch 6</span>
+          </li>
+        </ul>
       </div>
-      <div class="drawer-footer" id="drawer-footer" hidden>
-        <div class="drawer-bubble" id="drawer-bubble">
-          <p class="drawer-line is-idle" id="drawer-line" aria-live="polite">pick something from the drawer.</p>
+
+      <noscript>
+        <p class="drawer-noscript">javascript is off, so glitch's drawer is laid out flat. turn on javascript to look inside, or head <a href="/">home</a>.</p>
+      </noscript>
+
+      <div class="drawer-app" id="drawer-app" hidden>
+        <div class="drawer-hud">
+          <p class="drawer-tracker" id="drawer-tracker">souvenirs used 0/7</p>
+          <div class="drawer-hud-actions" id="drawer-controls" hidden>
+            <div class="drawer-look-pad" role="group" aria-label="Look around inside the drawer">
+              <button class="look-btn" id="drawer-look-left" type="button" data-own-sound aria-label="Look left">&lt;</button>
+              <button class="look-btn" id="drawer-lean-in" type="button" data-own-sound aria-label="Lean in">^</button>
+              <button class="look-btn" id="drawer-lean-out" type="button" data-own-sound aria-label="Lean out">v</button>
+              <button class="look-btn" id="drawer-look-right" type="button" data-own-sound aria-label="Look right">&gt;</button>
+            </div>
+            <button class="drawer-close-btn" id="drawer-close" type="button" data-own-sound>close drawer</button>
+          </div>
         </div>
-        <p class="drawer-count" id="drawer-count">poked 0/8</p>
+
+        <div class="drawer-workspace" id="drawer-workspace">
+          <div
+            class="drawer-viewport is-closed is-dark"
+            id="drawer-viewport"
+            tabindex="0"
+            role="region"
+            aria-label="Glitch's 3D desk drawer. Open the handle to look inside; use arrow keys or drag to look around."
+          >
+            <div class="desk-shell-front" id="drawer-closed-view">
+              <div class="desk-apron" aria-hidden="true"></div>
+              <div class="drawer-front-panel">
+                <span class="drawer-screw screw-tl" aria-hidden="true"></span>
+                <span class="drawer-screw screw-tr" aria-hidden="true"></span>
+                <span class="drawer-screw screw-bl" aria-hidden="true"></span>
+                <span class="drawer-screw screw-br" aria-hidden="true"></span>
+                <span class="drawer-tape-label" aria-hidden="true">SOUVENIRS · CH 1-6</span>
+                <button
+                  class="drawer-handle-btn"
+                  id="drawer-handle"
+                  type="button"
+                  data-own-sound
+                  aria-expanded="false"
+                  aria-controls="drawer-3d-stage"
+                >
+                  <span class="handle-grip" aria-hidden="true"></span>
+                  <span class="handle-text">open drawer</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="drawer-3d-stage" id="drawer-3d-stage" hidden>
+              <div class="drawer-camera-rig" id="drawer-camera" style="--yaw: 0deg; --lean: 0px;">
+                <div class="drawer-box-3d" id="drawer-box-3d">
+                  <div class="drawer-floor">
+                    <div class="drawer-felt-inlay" aria-hidden="true"></div>
+
+                    <div class="mini-crt" id="drawer-crt" aria-hidden="true">
+                      <div class="mini-crt-case">
+                        <div class="mini-crt-screen" id="drawer-crt-screen">
+                          <span class="mini-crt-scan" aria-hidden="true"></span>
+                          <span class="mini-crt-text" id="drawer-crt-text">SLEEP</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <button
+                      class="secret-box is-locked"
+                      id="drawer-secret-box"
+                      type="button"
+                      data-own-sound
+                      aria-label="Locked secret compartment at back of drawer"
+                    >
+                      <span class="secret-lid" aria-hidden="true"></span>
+                      <span class="secret-lock" aria-hidden="true"></span>
+                      <span class="secret-note-mini" aria-hidden="true">NOTE!</span>
+                    </button>
+
+                    <div class="mouse-trail" id="drawer-mouse-trail" hidden>
+                      <a class="mouse-escape-link" id="drawer-mouse-link" href="/mouse/">it ran to MOUSE.COM -&gt;</a>
+                    </div>
+
+                    <div class="address-card-3d" id="drawer-address-card" hidden>
+                      <span class="addr-tag">ADDRESS</span>
+                      <strong>/the-way-home</strong>
+                    </div>
+
+                    <button class="drawer-obj obj-lantern" type="button" data-souvenir="lantern" data-own-sound aria-label="Cable lantern, from chapter 2">
+                      <span class="obj-shadow" aria-hidden="true"></span>
+                      <span class="obj-halo" aria-hidden="true"></span>
+                      <span class="obj-sprite">
+                        <img src="/assets/img/stickers/lantern.webp" alt="" width="64" height="64" decoding="async">
+                      </span>
+                    </button>
+
+                    <button class="drawer-obj obj-mug" type="button" data-souvenir="mug" data-own-sound aria-label="3am mug, from chapter 1">
+                      <span class="obj-shadow" aria-hidden="true"></span>
+                      <span class="mug-steam" id="mug-steam" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <span class="obj-sprite">
+                        <img src="/assets/img/stickers/mug.webp" alt="" width="60" height="60" decoding="async">
+                      </span>
+                    </button>
+
+                    <button class="drawer-obj obj-pieces" type="button" data-souvenir="pieces" data-own-sound aria-label="Three address pieces, from chapter 3">
+                      <span class="obj-shadow" aria-hidden="true"></span>
+                      <span class="obj-sprite pieces-trio">
+                        <img class="p-a" src="/assets/img/stickers/piece-pink.webp" alt="" width="34" height="34" decoding="async">
+                        <img class="p-b" src="/assets/img/stickers/piece-lilac.webp" alt="" width="34" height="34" decoding="async">
+                        <img class="p-c" src="/assets/img/stickers/piece-cyan.webp" alt="" width="34" height="34" decoding="async">
+                      </span>
+                    </button>
+
+                    <button class="drawer-obj obj-floppy" type="button" data-souvenir="floppy" data-own-sound aria-label="Bridge floppy, from chapter 4">
+                      <span class="obj-shadow" aria-hidden="true"></span>
+                      <span class="obj-sprite">
+                        <img src="/assets/img/stickers/floppy-pink.webp" alt="" width="58" height="58" decoding="async">
+                      </span>
+                    </button>
+
+                    <button class="drawer-obj obj-yarn" type="button" data-souvenir="yarn" data-own-sound aria-label="Tangled yarn, from chapter 5">
+                      <span class="obj-shadow" aria-hidden="true"></span>
+                      <span class="obj-sprite">
+                        <img src="/assets/img/stickers/yarn.webp" alt="" width="56" height="56" decoding="async">
+                      </span>
+                    </button>
+
+                    <button class="drawer-obj obj-mouse" type="button" data-souvenir="mouse" data-own-sound aria-label="Toy mouse, from chapter 5">
+                      <span class="obj-shadow" aria-hidden="true"></span>
+                      <span class="obj-sprite">
+                        <img src="/assets/img/stickers/toy-mouse.webp" alt="" width="56" height="56" decoding="async">
+                      </span>
+                    </button>
+
+                    <button class="drawer-obj obj-key" type="button" data-souvenir="key" data-own-sound aria-label="Tiny brass key, from chapter 6">
+                      <span class="obj-shadow" aria-hidden="true"></span>
+                      <span class="obj-sprite">
+                        <img src="/assets/img/stickers/key.webp" alt="" width="52" height="52" decoding="async">
+                      </span>
+                    </button>
+
+                    <div class="drawer-sparkles" id="drawer-sparkles" hidden aria-hidden="true">
+                      <img class="sp-1" src="/assets/img/stickers/sparkles.webp" alt="" width="34" height="34" decoding="async">
+                      <img class="sp-2" src="/assets/img/stickers/sparkles.webp" alt="" width="28" height="28" decoding="async">
+                      <img class="sp-3" src="/assets/img/stickers/sparkles.webp" alt="" width="30" height="30" decoding="async">
+                    </div>
+                  </div>
+
+                  <div class="drawer-wall drawer-wall-back" aria-hidden="true"></div>
+                  <div class="drawer-wall drawer-wall-left" aria-hidden="true"></div>
+                  <div class="drawer-wall drawer-wall-right" aria-hidden="true"></div>
+                  <div class="drawer-wall drawer-wall-front" aria-hidden="true">
+                    <span class="front-lip-handle"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="drawer-darkness" id="drawer-darkness" aria-hidden="true"></div>
+              <p class="drawer-drag-hint" aria-hidden="true">drag or arrows to look · click a souvenir</p>
+            </div>
+          </div>
+
+          <aside class="drawer-card" id="drawer-card" hidden aria-label="Selected souvenir details">
+            <div class="drawer-card-head">
+              <strong class="drawer-card-name" id="drawer-card-name">pick a souvenir</strong>
+              <span class="drawer-card-chap" id="drawer-card-chap">chapter 1-6</span>
+            </div>
+            <p class="drawer-card-line" id="drawer-card-line">click any object inside the drawer to inspect it.</p>
+            <div class="drawer-outcome" id="drawer-outcome" hidden></div>
+            <div class="drawer-card-actions">
+              <button class="drawer-use-btn" id="drawer-use-btn" type="button" data-own-sound hidden>use</button>
+              <a class="drawer-story-link" id="drawer-story-link" href="/story/">see it in the story</a>
+            </div>
+          </aside>
+        </div>
+
+        <div class="drawer-live-bar">
+          <p class="drawer-live-text" id="drawer-live" aria-live="polite">the drawer is closed. pull the handle to peek inside.</p>
+        </div>
       </div>
     </section>
 
@@ -446,68 +636,189 @@
         <img class="sec-sticker" src="/assets/img/stickers/scroll.webp" alt="" aria-hidden="true" width="64" height="64" loading="lazy" decoding="async">
       </div>
       <p class="sec-sub">only one of these is your fault. (it's 404.)</p>
-      <ul class="museum-grid">
-        <li class="poster poster-200">
-          <div class="poster-art" aria-hidden="true">
-            <img class="poster-pic" src="/assets/img/stickers/heart-full.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+
+      <noscript>
+        <p class="museum-noscript">javascript is off, so the exhibits are resting quietly in their frames. turn on javascript to poke them, or head <a href="/">home</a>.</p>
+      </noscript>
+
+      <div class="museum-stage" id="museum-stage">
+        <ul class="museum-wall" id="museum-wall" aria-label="Error museum gallery">
+          <li class="museum-slot" data-slot="0">
+            <article class="exhibit exhibit-200" id="exhibit-200" data-exhibit="200">
+              <div class="poster-frame">
+                <button class="poster-btn" id="btn-200" type="button" data-own-sound aria-label="Inspect 200 OK exhibit">
+                  <span class="poster-art">
+                    <img class="poster-pic" src="/assets/img/stickers/heart-full.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+                    <span class="hearts-burst" id="hearts-200" aria-hidden="true"></span>
+                  </span>
+                  <h3 class="poster-title">
+                    <span class="poster-code">200</span>
+                    <span class="poster-name">OK</span>
+                  </h3>
+                </button>
+              </div>
+              <div class="poster-plaque">
+                <p class="plaque-gag" id="gag-200">the most boring exhibit. everything works.</p>
+                <p class="plaque-help">for you: page loaded fine.</p>
+              </div>
+            </article>
+          </li>
+
+          <li class="museum-slot" data-slot="1" id="slot-1">
+            <article class="exhibit exhibit-301" id="exhibit-301" data-exhibit="301">
+              <div class="poster-frame">
+                <button class="poster-btn" id="btn-301" type="button" data-own-sound aria-label="Inspect 301 Moved Permanently exhibit">
+                  <span class="poster-art">
+                    <img class="poster-pic" src="/assets/img/stickers/house.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+                  </span>
+                  <h3 class="poster-title">
+                    <span class="poster-code">301</span>
+                    <span class="poster-name">Moved Permanently</span>
+                  </h3>
+                </button>
+              </div>
+              <div class="poster-plaque">
+                <p class="plaque-gag" id="gag-301">packed up and ready to relocate.</p>
+                <p class="plaque-help">for you: this address moved for good; your browser follows.</p>
+              </div>
+            </article>
+          </li>
+
+          <li class="museum-slot" data-slot="2">
+            <article class="exhibit exhibit-404 is-missing" id="exhibit-404" data-exhibit="404">
+              <div class="poster-frame">
+                <div class="poster-art poster-art-empty" id="art-404">
+                  <span class="empty-hooks" aria-hidden="true">missing</span>
+                  <img class="poster-pic poster-pic-404" id="pic-404" src="/assets/img/stickers/map-disk.webp" alt="" width="64" height="64" loading="lazy" decoding="async" hidden>
+                </div>
+                <h3 class="poster-title">
+                  <span class="poster-code">404</span>
+                  <span class="poster-name">Not Found</span>
+                </h3>
+              </div>
+              <div class="poster-plaque">
+                <p class="plaque-gag" id="gag-404">exhibit not found</p>
+                <p class="plaque-help">for you: nothing at this address. try <a href="#lost">Lost &amp; found</a>.</p>
+              </div>
+            </article>
+          </li>
+
+          <li class="museum-slot" data-slot="3">
+            <article class="exhibit exhibit-410" id="exhibit-410" data-exhibit="410">
+              <div class="poster-frame">
+                <button class="poster-btn" id="btn-410" type="button" data-own-sound aria-label="Inspect 410 Gone exhibit">
+                  <span class="poster-art poster-art-dust">
+                    <span class="dust-outline" aria-hidden="true"></span>
+                    <span class="tumbleweed" id="tumbleweed-410" aria-hidden="true" hidden></span>
+                  </span>
+                  <h3 class="poster-title">
+                    <span class="poster-code">410</span>
+                    <span class="poster-name">Gone</span>
+                  </h3>
+                </button>
+              </div>
+              <div class="poster-plaque">
+                <p class="plaque-gag" id="gag-410">empty frame with a dust outline.</p>
+                <p class="plaque-help">for you: removed on purpose. really gone.</p>
+              </div>
+            </article>
+          </li>
+
+          <li class="museum-slot" data-slot="4">
+            <article class="exhibit exhibit-418" id="exhibit-418" data-exhibit="418">
+              <div class="poster-frame">
+                <div class="poster-art poster-art-teapot">
+                  <svg class="teapot-svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                    <rect x="6" y="3" width="4" height="2" fill="#6fe8ff"/>
+                    <rect x="4" y="5" width="8" height="2" fill="#ff7eb6"/>
+                    <rect x="3" y="7" width="10" height="6" fill="#c9a8ff"/>
+                    <rect x="4" y="8" width="8" height="4" fill="#ffb8d9"/>
+                    <rect x="1" y="8" width="2" height="3" fill="#ff7eb6"/>
+                    <rect x="13" y="7" width="2" height="4" fill="#ff7eb6"/>
+                    <rect x="14" y="6" width="1" height="2" fill="#6fe8ff"/>
+                    <rect x="4" y="13" width="8" height="2" fill="#5b2c4f"/>
+                  </svg>
+                  <span class="teapot-steam" id="teapot-steam" aria-hidden="true" hidden>no</span>
+                </div>
+                <h3 class="poster-title">
+                  <span class="poster-code">418</span>
+                  <span class="poster-name">I'm a teapot</span>
+                </h3>
+                <button class="exhibit-action-btn" id="btn-418" type="button" data-own-sound hidden>brew coffee</button>
+              </div>
+              <div class="poster-plaque">
+                <p class="plaque-gag" id="gag-418">short, stout, strictly tea.</p>
+                <p class="plaque-help">for you: 1998 joke — wrong pot for coffee.</p>
+              </div>
+            </article>
+          </li>
+
+          <li class="museum-slot" data-slot="5">
+            <article class="exhibit exhibit-429" id="exhibit-429" data-exhibit="429">
+              <div class="poster-frame">
+                <div class="poster-art poster-art-429">
+                  <img class="poster-pic" src="/assets/img/stickers/sparkles.webp" alt="" width="56" height="56" loading="lazy" decoding="async">
+                  <div class="cooldown-track" id="cooldown-429" hidden aria-hidden="true">
+                    <div class="cooldown-fill" id="cooldown-fill-429"></div>
+                  </div>
+                </div>
+                <h3 class="poster-title">
+                  <span class="poster-code">429</span>
+                  <span class="poster-name">Too Many Requests</span>
+                </h3>
+                <button class="exhibit-action-btn" id="btn-429" type="button" data-own-sound hidden>poke</button>
+              </div>
+              <div class="poster-plaque">
+                <p class="plaque-gag" id="gag-429">one gentle poke at a time.</p>
+                <p class="plaque-help">for you: too many clicks too fast; wait a bit.</p>
+              </div>
+            </article>
+          </li>
+
+          <li class="museum-slot" data-slot="6">
+            <article class="exhibit exhibit-500" id="exhibit-500" data-exhibit="500">
+              <div class="poster-frame">
+                <div class="poster-art">
+                  <img class="poster-pic" src="/assets/img/stickers/chip.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+                </div>
+                <h3 class="poster-title">
+                  <span class="poster-code">500</span>
+                  <span class="poster-name">Internal Server Error</span>
+                </h3>
+                <button class="exhibit-action-btn exhibit-danger-btn" id="btn-500" type="button" data-own-sound hidden>touch</button>
+              </div>
+              <div class="poster-plaque">
+                <p class="plaque-gag" id="gag-500">fragile wiring. do not touch.</p>
+                <p class="plaque-help">for you: the computer tripped on its side, not yours.</p>
+              </div>
+            </article>
+          </li>
+
+          <li class="museum-slot is-spare" data-slot="7" id="slot-7">
+            <div class="spare-hook" aria-hidden="true"><span>spare frame</span></div>
+          </li>
+
+          <li class="museum-slot is-spare" data-slot="8" id="slot-8">
+            <div class="spare-hook" aria-hidden="true"><span>spare frame</span></div>
+          </li>
+        </ul>
+
+        <div class="museum-crash-panel" id="museum-crash" role="alertdialog" aria-labelledby="crash-panel-title" aria-describedby="crash-panel-desc" hidden>
+          <div class="os-win-bar crash-bar">
+            <span class="os-win-title" id="crash-panel-title">MUSEUM.EXE · ERROR 500</span>
+            <span class="os-win-ctrl" aria-hidden="true"><span>!</span></span>
           </div>
-          <h3 class="poster-title">
-            <span class="poster-code">200</span>
-            <span class="poster-name">OK</span>
-          </h3>
-          <p class="poster-desc">page loaded fine. glitch stays curled up.</p>
-        </li>
-        <li class="poster">
-          <div class="poster-art" aria-hidden="true">
-            <img class="poster-pic" src="/assets/img/stickers/house.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+          <div class="crash-body">
+            <p class="crash-big">the museum had an internal error</p>
+            <p class="crash-sub" id="crash-panel-desc">someone touched exhibit 500 and all the frames slid off the wall.</p>
+            <button class="museum-restart-btn" id="museum-restart" type="button" data-own-sound>restart museum</button>
           </div>
-          <h3 class="poster-title">
-            <span class="poster-code">301</span>
-            <span class="poster-name">Moved</span>
-          </h3>
-          <p class="poster-desc">this page packed up and moved. your browser follows.</p>
-        </li>
-        <li class="poster poster-404">
-          <div class="poster-art" aria-hidden="true">
-            <img class="poster-pic" src="/assets/img/stickers/map-disk.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
-          </div>
-          <h3 class="poster-title">
-            <span class="poster-code">404</span>
-            <span class="poster-name">Not Found</span>
-          </h3>
-          <p class="poster-desc">nothing at this address. check the spelling or use <a href="#lost">Lost &amp; found</a>.</p>
-        </li>
-        <li class="poster">
-          <div class="poster-art" aria-hidden="true">
-            <img class="poster-pic" src="/assets/img/stickers/box.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
-          </div>
-          <h3 class="poster-title">
-            <span class="poster-code">410</span>
-            <span class="poster-name">Gone</span>
-          </h3>
-          <p class="poster-desc">removed on purpose. not misplaced, really gone.</p>
-        </li>
-        <li class="poster">
-          <div class="poster-art" aria-hidden="true">
-            <img class="poster-pic" src="/assets/img/stickers/mug.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
-          </div>
-          <h3 class="poster-title">
-            <span class="poster-code">418</span>
-            <span class="poster-name">I'm a teapot</span>
-          </h3>
-          <p class="poster-desc">you asked a teapot for coffee. real 1998 joke.</p>
-        </li>
-        <li class="poster">
-          <div class="poster-art" aria-hidden="true">
-            <img class="poster-pic" src="/assets/img/stickers/chip.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
-          </div>
-          <h3 class="poster-title">
-            <span class="poster-code">500</span>
-            <span class="poster-name">Server error</span>
-          </h3>
-          <p class="poster-desc">the computer tripped over a cable. not your fault.</p>
-        </li>
-      </ul>
+        </div>
+      </div>
+
+      <div class="museum-status-bar">
+        <p class="museum-live-text" id="museum-live" aria-live="polite">7 exhibits on the wall. one of them is missing.</p>
+      </div>
     </section>
   </main>
   <footer class="keybar"><a href="#main">Back to top</a></footer>
