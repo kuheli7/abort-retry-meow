@@ -136,3 +136,181 @@
   .shelf-item { width: 38px; }
   .shelf-books { width: 50px; }
 }
+
+/* ---------- Pictures in place of the small pixel icons ---------- */
+
+/* Home: file buttons get a picture each. */
+.directory a .dir-pic {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  margin: -6px 0;
+  filter: drop-shadow(2px 2px 0 var(--ink));
+}
+
+#empty {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+#empty[hidden] {
+  display: none;
+}
+
+.empty-pic {
+  width: 72px;
+  flex: none;
+  filter: drop-shadow(3px 3px 0 var(--ink));
+}
+
+.hearts-pics {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.hearts-pics .hp {
+  width: 26px;
+  filter: drop-shadow(2px 2px 0 var(--ink));
+}
+
+/* 404: the three ways out get big pictures. */
+.room-stage .card-icon {
+  width: clamp(3.4rem, 5.4vw, 4.4rem);
+  height: clamp(3.4rem, 5.4vw, 4.4rem);
+  padding: 4px;
+}
+
+.card-pic {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(2px 2px 0 var(--ink));
+  transition: translate 0.12s steps(2);
+}
+
+.card-opt:hover .card-pic,
+.card-opt:focus-visible .card-pic {
+  translate: 0 -3px;
+}
+
+/* Recovery hearts. */
+.hearts .row {
+  gap: 3px;
+}
+
+.heart-pic {
+  width: 22px;
+  height: auto;
+  filter: drop-shadow(1px 1px 0 var(--ink));
+}
+
+.heart-pic.on {
+  animation: heart-pop 0.35s steps(3) 1;
+}
+
+@keyframes heart-pop {
+  from { scale: 1.5; }
+}
+
+/* Disk map tiles: a little bigger on wide screens so the pictures read. */
+@media (min-width: 54.01rem) {
+  .map {
+    --cell: 42px;
+  }
+}
+
+.cluster .tile-pic {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+  filter: drop-shadow(1px 1px 0 var(--ink));
+}
+
+.cluster.seen:not([data-kind="lost"]) .tile-pic {
+  opacity: 0.55;
+}
+
+.cluster.seen[data-kind="lost"] .tile-pic {
+  opacity: 0.45;
+}
+
+.cluster.seen[data-kind="lost"] .px-icon {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  width: 14px;
+  height: 14px;
+  color: var(--cyan);
+  filter: drop-shadow(1px 1px 0 var(--ink));
+}
+
+.legend-pic {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+/* Cluster inspector and the found pieces. */
+.insp-preview {
+  width: 4.6rem;
+  height: 4.6rem;
+  padding: 4px;
+}
+
+.insp-pic {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(2px 2px 0 var(--ink));
+}
+
+.frag-slot {
+  gap: 0.5rem;
+}
+
+.frag-pic {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  object-fit: contain;
+  filter: grayscale(1) brightness(0.45);
+  opacity: 0.7;
+}
+
+.frag-slot.found .frag-pic {
+  filter: drop-shadow(2px 2px 0 var(--ink));
+  opacity: 1;
+  animation: heart-pop 0.35s steps(3) 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heart-pic.on,
+  .frag-slot.found .frag-pic {
+    animation: none;
+  }
+
+  .card-pic {
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .cluster.seen[data-kind="lost"] .px-icon {
+    width: 10px;
+    height: 10px;
+  }
+
+  .heart-pic {
+    width: 18px;
+  }
+
+  .directory a .dir-pic {
+    width: 28px;
+    height: 28px;
+  }
+
+  .empty-pic {
+    width: 56px;
+  }
+}

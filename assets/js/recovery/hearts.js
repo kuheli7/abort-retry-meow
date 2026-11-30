@@ -2,6 +2,7 @@
 
 import { el } from '../lib/dom.js';
 import { icon } from '../lib/icons.js';
+import { pic } from '../lib/pics.js';
 import { CHAINS } from '../core/disk.js';
 
 const CHAIN_IDS = Array.from({ length: CHAINS }, (_, i) => `chain${i}`);
@@ -42,7 +43,7 @@ export class Hearts {
     const count = this.earned.size;
     const total = SOURCES.length;
     const activePips = count * 2;
-    const hearts = SOURCES.map((_, i) => el('span', { class: i < count ? 'on' : 'off', text: '♥' }));
+    const hearts = SOURCES.map((_, i) => pic(i < count ? 'heart-full' : 'heart-empty', i < count ? 'heart-pic on' : 'heart-pic off'));
     const pips = Array.from({ length: SEGMENTS }, (_, i) =>
       el('span', { class: i < activePips ? (this.full ? 'seg-pip done' : 'seg-pip lit') : 'seg-pip' }),
     );

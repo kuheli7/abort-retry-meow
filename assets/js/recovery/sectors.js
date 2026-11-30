@@ -2,16 +2,19 @@
 
 import { el } from '../lib/dom.js';
 import { icon } from '../lib/icons.js';
+import { pic, PIECES } from '../lib/pics.js';
 import { COLS, clusterName } from '../core/disk.js';
 import { FILES } from '../core/files.js';
 
-function cellGraphic(kind, seen = false) {
-  if (kind === 'lost') return icon(seen ? 'check' : 'sparkle');
-  if (kind === 'toy') return icon('mouse');
-  if (kind === 'file') return icon('folder');
-  if (kind === 'cat') return icon('cat');
-  if (kind === 'bad') return icon('bad');
-  return null;
+const TILE_PICS = { toy: 'toy-mouse', file: 'folder', cat: 'yarn', bad: 'chip' };
+
+function cellGraphic(cell, seen = false) {
+  if (cell.kind === 'lost') {
+    const piece = pic(PIECES[cell.chain % PIECES.length], 'tile-pic');
+    return seen ? [piece, icon('check')] : piece;
+  }
+  const name = TILE_PICS[cell.kind];
+  return name ? pic(name, 'tile-pic') : null;
 }
 
 export function describe(cell, found = false) {
@@ -39,7 +42,7 @@ export class SectorMap {
           onclick: () => this.select(cell.index),
           onfocus: () => this.setCurrent(cell.index),
         },
-        cellGraphic(cell.kind, false),
+        cellGraphic(cell, false),
       ),
     );
     this.buttons[0].tabIndex = 0;
@@ -71,7 +74,7 @@ export class SectorMap {
     const cell = this.cells[index];
     button.classList.add('seen');
     if (cell.kind === 'lost') {
-      button.replaceChildren(cellGraphic(cell.kind, true));
+      button.replaceChildren(...cellGraphic(cell, true));
       button.setAttribute('aria-label', describe(cell, true));
     }
   }

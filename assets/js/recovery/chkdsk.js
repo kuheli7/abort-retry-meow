@@ -1,5 +1,6 @@
 import { el } from '../lib/dom.js';
 import { icon } from '../lib/icons.js';
+import { pic, PIECES } from '../lib/pics.js';
 import { CHAINS } from '../core/disk.js';
 
 export const chkName = (n) => `FILE${String(n).padStart(4, '0')}.CHK`;
@@ -14,7 +15,7 @@ export function renderFragments(root, cells, foundChains) {
     const found = foundChains.has(cell.chain);
     const chunk = cell.text || 'EOF';
     return el('div', { class: found ? 'frag-slot found' : 'frag-slot' }, [
-      icon(found ? 'check' : 'sparkle'),
+      pic(PIECES[cell.chain % PIECES.length], 'frag-pic'),
       el('span', { text: found ? chunk : `Piece ${cell.chain + 1}` }),
     ]);
   });

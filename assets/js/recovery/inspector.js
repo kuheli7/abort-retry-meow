@@ -1,14 +1,14 @@
 import { el } from '../lib/dom.js';
 import { icon } from '../lib/icons.js';
+import { pic, PIECES } from '../lib/pics.js';
 import { FILES } from '../core/files.js';
 import { CHAINS, clusterName } from '../core/disk.js';
 
-const GLYPHS = {
-  lost: 'sparkle',
-  toy: 'mouse',
-  cat: 'cat',
-  bad: 'bad',
-  free: 'floppy',
+const PICS = {
+  toy: 'toy-mouse',
+  cat: 'yarn',
+  bad: 'chip',
+  free: 'floppy-purple',
   file: 'folder',
 };
 
@@ -50,7 +50,7 @@ export class Inspector {
 
     this.root.replaceChildren(
       el('div', { class: 'insp-card' }, [
-        el('div', { class: `insp-preview kind-${cell.kind}` }, icon(GLYPHS[cell.kind] ?? 'folder')),
+        el('div', { class: `insp-preview kind-${cell.kind}` }, pic(cell.kind === 'lost' ? PIECES[cell.chain % PIECES.length] : PICS[cell.kind] ?? 'folder', 'insp-pic')),
         el('div', { class: 'insp-info' }, [
           el('strong', { text: label }),
           el('span', { class: 'insp-addr', text: `Cluster ${addr}` }),
