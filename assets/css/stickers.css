@@ -1,0 +1,138 @@
+/* Desk stickers: little pictures of the things in Glitch's room, stuck on the panels below it.
+   They are decoration only, so they never catch clicks. */
+
+.has-deco > .deco,
+.sec-sticker,
+.pic,
+.shelf-item {
+  display: block;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  image-rendering: pixelated;
+  filter: drop-shadow(3px 3px 0 var(--ink));
+}
+
+.has-deco > .deco {
+  position: absolute;
+  z-index: 2;
+}
+
+/* Heading stickers replace the small pixel badges next to each h2. */
+.sec-head .sec-sticker {
+  width: 64px;
+  flex: none;
+  rotate: 6deg;
+}
+
+.sec-sticker-pair {
+  display: flex;
+  flex: none;
+}
+
+.sec-sticker-pair .sec-sticker {
+  width: 46px;
+  rotate: -8deg;
+}
+
+.sec-sticker-pair .sec-sticker + .sec-sticker {
+  margin-left: -14px;
+  rotate: 7deg;
+  translate: 0 4px;
+}
+
+/* How to play: two stickers on each polaroid. */
+.tile-badge {
+  position: relative;
+}
+
+.tile-badge .pic-a {
+  width: 5.2rem;
+  rotate: -5deg;
+}
+
+.tile-badge .pic-b {
+  position: absolute;
+  right: 6%;
+  bottom: 6%;
+  width: 2.6rem;
+  rotate: 10deg;
+}
+
+.tiles li:nth-child(2) .pic-a { rotate: 4deg; }
+.tiles li:nth-child(3) .pic-a { width: 4.4rem; rotate: -12deg; }
+
+/* Section corners. */
+.deco-vine { top: -14px; left: -10px; width: 58px; rotate: -4deg; }
+.deco-spark { right: 18px; bottom: -18px; width: 46px; }
+.deco-plant { left: -14px; bottom: -14px; width: 70px; }
+.deco-mug { top: -26px; right: 92px; width: 48px; rotate: 8deg; }
+.deco-hoodie { right: -10px; top: -26px; width: 78px; rotate: 7deg; }
+.deco-paw { left: -8px; bottom: -14px; width: 42px; rotate: -16deg; }
+.deco-lantern { right: 20px; top: -34px; width: 44px; }
+.deco-note { right: -10px; bottom: -16px; width: 62px; rotate: 6deg; }
+
+/* The 404 disk map window. */
+.disk.os-win {
+  position: relative;
+}
+
+.deco-disk-vine { top: -16px; right: 150px; width: 52px; rotate: 6deg; }
+.deco-disk-plant { left: -14px; bottom: -16px; width: 64px; }
+
+.desk-shelf {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  min-height: 64px;
+  padding: 0.5rem 0.4rem 0;
+  border-bottom: 6px solid #5b2c4f;
+  box-shadow: 0 3px 0 var(--ink);
+}
+
+.shelf-item { width: 60px; }
+.shelf-books { width: 80px; }
+.shelf-floppy-pink { rotate: -6deg; margin-right: -10px; }
+.shelf-floppy-purple { rotate: 5deg; }
+.shelf-star-jar { width: 46px; }
+.shelf-mug { width: 50px; }
+
+/* A slow bob for the hanging bits; off for people who want less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .deco-lantern,
+  .deco-vine,
+  .deco-disk-vine {
+    transform-origin: 50% 0;
+    animation: deco-sway 4s steps(4, jump-none) infinite alternate;
+  }
+}
+
+@keyframes deco-sway {
+  from { transform: rotate(-3deg); }
+  to { transform: rotate(3deg); }
+}
+
+/* Phones: smaller stickers, tucked inside the edges so nothing scrolls sideways. */
+@media (max-width: 640px) {
+  .deco-vine { left: -4px; width: 42px; }
+  .deco-plant { left: -4px; width: 50px; }
+  .deco-mug { right: 64px; width: 38px; }
+  .deco-hoodie { right: -4px; width: 56px; top: -22px; }
+  .deco-paw { left: -4px; width: 34px; }
+  .deco-lantern { width: 34px; top: -28px; }
+  .deco-note { right: -4px; width: 46px; }
+  .deco-spark { width: 36px; }
+  .deco-disk-plant { left: -4px; width: 48px; }
+  .deco-disk-vine { right: 70px; width: 40px; }
+
+  .sec-head .sec-sticker { width: 44px; }
+  .sec-sticker-pair .sec-sticker { width: 38px; }
+
+  .tile-badge .pic-a { width: 3.4rem; }
+  .tile-badge .pic-b { width: 1.8rem; right: 2%; bottom: 2%; }
+  .tiles li:nth-child(3) .pic-a { width: 3rem; }
+
+  .shelf-item { width: 38px; }
+  .shelf-books { width: 50px; }
+}

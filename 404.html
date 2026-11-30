@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="/assets/css/recovery.css">
   <link rel="stylesheet" href="/assets/css/glitch.css">
   <link rel="stylesheet" href="/assets/css/runner.css">
+  <link rel="stylesheet" href="/assets/css/stickers.css">
   <link rel="preload" href="/assets/img/glitch/idle.webp" as="image" type="image/webp">
   <script type="module" src="/assets/js/pages/404.js"></script>
 </head>
@@ -283,7 +284,8 @@
       </form>
     </div>
 
-    <section class="disk os-win" id="disk" aria-labelledby="disk-title" hidden>
+    <section class="disk os-win has-deco" id="disk" aria-labelledby="disk-title" hidden>
+      <img class="deco deco-disk-vine" src="/assets/img/stickers/vine.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="deco deco-disk-plant" src="/assets/img/stickers/plant.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
       <header class="os-win-bar">
         <div class="os-win-title">
           <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
@@ -295,7 +297,15 @@
       </header>
 
       <div class="disk-subhead">
-        <p class="dim">Arrows + Enter, or click a cluster.</p>
+        <div class="disk-hint">
+          <svg class="tag-badge" viewBox="0 0 26 14" shape-rendering="crispEdges" aria-hidden="true">
+            <path fill="#5b2c4f" d="M0 5h3v4H0zm23 0h3v4h-3z"/>
+            <path fill="#ff7eb6" d="M4 2h18v1H4zM3 3h20v8H3zM4 11h18v1H4z"/>
+            <path fill="#08060e" d="M5 4h16v6H5z"/>
+            <path fill="#6fe8ff" d="M8 5h1v1H8zM7 6h1v1H7zM6 7h1v1H6zM7 8h1v1H7zM8 9h1v1H8zm5-4h1v2h-1zm-1 2h1v1h-1zm-1 1h1v2h-1zm5-3h1v1h-1zm1 1h1v1h-1zm1 1h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1h-1z"/>
+          </svg>
+          <p class="dim">Arrows + Enter, or click a cluster.</p>
+        </div>
         <ul class="legend" aria-label="What the symbols mean">
           <li>
             <svg class="px-icon ic-lost" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M7 1h2v4h2v2h4v2h-4v2H9v4H7v-4H5V9H1V7h4V5h2z"/><path fill="var(--ink, #08060e)" d="M7 7h2v2H7z"/></svg>
@@ -340,6 +350,7 @@
             <p class="dim">Pick a cluster to inspect what's inside.</p>
           </div>
           <div class="fragments-tray" id="fragments" aria-label="Recovered fragments"></div>
+          <div class="desk-shelf" aria-hidden="true"><img class="shelf-item shelf-books" src="/assets/img/stickers/books.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="shelf-item shelf-floppy-pink" src="/assets/img/stickers/floppy-pink.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="shelf-item shelf-floppy-purple" src="/assets/img/stickers/floppy-purple.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="shelf-item shelf-star-jar" src="/assets/img/stickers/star-jar.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="shelf-item shelf-mug" src="/assets/img/stickers/mug.webp" alt="" aria-hidden="true" loading="lazy" decoding="async"></div>
         </div>
       </div>
 

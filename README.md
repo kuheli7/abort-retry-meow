@@ -43,7 +43,7 @@ Expect `200`, `404`, and `404` respectively. A browser console entry for the mis
 
 ## Credits
 
-- Glitch's pictures (hood up, hood down, hood off) and the room picture: generated with ChatGPT (OpenAI image generation) from my own character design, then cut into WebP frames.
+- Glitch's pictures (hood up, hood down, hood off), the room picture and the desk stickers: generated with ChatGPT (OpenAI image generation) from my own character design, then cut into WebP frames.
 - The live text on the CRT, the cards and the UI icons: HTML, CSS and inline pixel SVG.
 - Fonts: IBM VGA 9x16 and IBM BIOS from VileR's Ultimate Oldschool PC Font Pack, used under CC BY-SA 4.0. [Font pack](https://int10h.org/oldschool-pc-fonts/) · [Font license](assets/fonts/LICENSE-oldschool-pc-fonts.txt)
 - Colours: the CGA palette 1 idea (magenta and cyan on black), pushed toward Glitch's pinks.
