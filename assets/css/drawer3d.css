@@ -1904,3 +1904,8 @@
     transform: none;
   }
 }
+
+/* Two empty "spare frame" boxes made the museum look unfinished: keep the wall to the real exhibits. */
+.museum-slot.is-spare {
+  display: none;
+}
