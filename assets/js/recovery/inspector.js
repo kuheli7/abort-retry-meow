@@ -12,6 +12,15 @@ const GLYPHS = {
   file: 'folder',
 };
 
+const TYPE_INFO = {
+  lost: ['Lost piece', 'Recoverable'],
+  toy: ['Mouse driver', 'Ready'],
+  cat: ['Cat bed', 'Warm'],
+  bad: ['Bad sector', 'Damaged'],
+  free: ['Free space', 'Empty'],
+  file: ['File', 'Intact'],
+};
+
 export class Inspector {
   constructor(root, { onRunMouse }) {
     this.root = root;
@@ -21,15 +30,16 @@ export class Inspector {
   show(cell) {
     const file = FILES[cell.id];
     const addr = clusterName(cell.index);
+    const [kindLabel, statusLabel] = TYPE_INFO[cell.kind] ?? TYPE_INFO.file;
     let label = file?.name ?? `Cluster ${addr}`;
     let note = file?.blurb;
     if (cell.kind === 'lost') {
       label = `Piece ${cell.chain + 1}/${CHAINS}`;
-      note = cell.text ? `“${cell.text}”` : 'Empty end of the address.';
+      note = cell.text ? `Recovered chunk: “${cell.text}”` : 'Recovered end-of-path marker.';
     } else if (cell.kind === 'free') {
-      note = 'Free space.';
+      note = 'Empty cluster. Try another sector.';
     } else if (cell.kind === 'bad') {
-      note = 'Bad sector. Mostly cat hair.';
+      note = 'Unreadable sector. Mostly cat hair.';
     }
 
     const action = file?.href
@@ -45,6 +55,10 @@ export class Inspector {
           el('strong', { text: label }),
           el('span', { class: 'insp-addr', text: `Cluster ${addr}` }),
         ]),
+      ]),
+      el('dl', { class: 'insp-meta' }, [
+        el('div', {}, [el('dt', { text: 'Type' }), el('dd', { text: kindLabel })]),
+        el('div', {}, [el('dt', { text: 'Status' }), el('dd', { text: statusLabel })]),
       ]),
       el('p', { text: note }),
       action,

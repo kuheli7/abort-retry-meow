@@ -174,6 +174,8 @@ renderFragments(fragmentsEl, cells, foundChains);
 
 const hearts = new Hearts($('#hearts'), {
   onFull() {
+    $('#room').classList.add('is-recovered');
+    $('#crt-recovered').hidden = false;
     renderChkdsk($('#chkdsk'), { path: shown, route: guess.route, fileNo: lostFile.no });
     if (!chasing) cat.takeHoodOff(reducedMotion());
     say('File recovered!');

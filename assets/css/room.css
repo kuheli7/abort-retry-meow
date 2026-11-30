@@ -1,0 +1,481 @@
+/* Shared cozy neon pixel bedroom (CSS + inline SVG props, zero external room images).
+   Used by both index.html and 404.html so both pages live in the same room. */
+
+.room-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 62rem;
+  margin: 0 auto;
+  border: 2px solid var(--hot);
+  background:
+    radial-gradient(ellipse 58% 52% at 50% 42%, rgba(255, 126, 182, 0.14), rgba(111, 232, 255, 0.05) 48%, transparent 74%),
+    linear-gradient(180deg, #120c20 0%, #170f29 58%, #0f0a19 100%);
+  box-shadow: 8px 8px 0 var(--ink), var(--glow-pink);
+  overflow: hidden;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.room-stage.is-recovered {
+  border-color: var(--cyan);
+  box-shadow: 8px 8px 0 var(--ink), var(--glow-cyan);
+  background:
+    radial-gradient(ellipse 58% 52% at 50% 42%, rgba(111, 232, 255, 0.16), rgba(255, 126, 182, 0.08) 48%, transparent 74%),
+    linear-gradient(180deg, #120c20 0%, #170f29 58%, #0f0a19 100%);
+}
+
+/* Wallpaper vertical ribs and ceiling cords. */
+.room-wall {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 70%;
+  pointer-events: none;
+  user-select: none;
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      transparent 0 46px,
+      rgba(201, 168, 255, 0.035) 46px 48px
+    );
+}
+
+.room-cables {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 54px;
+  background:
+    linear-gradient(var(--bezel), var(--bezel)) 26% 0 / 3px 38px no-repeat,
+    linear-gradient(var(--fg-deep), var(--fg-deep)) 28% 0 / 2px 24px no-repeat,
+    linear-gradient(var(--bezel), var(--bezel)) 74% 0 / 3px 32px no-repeat,
+    linear-gradient(var(--fg-deep), var(--fg-deep)) 76% 0 / 2px 18px no-repeat;
+  opacity: 0.7;
+}
+
+.prop-window,
+.prop-shelves,
+.desk-props-left,
+.desk-props-right {
+  pointer-events: none;
+  user-select: none;
+}
+
+.prop-window {
+  position: absolute;
+  left: clamp(0.5rem, 2.2vw, 1.4rem);
+  top: clamp(0.45rem, 1.5vw, 1rem);
+  width: clamp(104px, 18.5%, 184px);
+}
+
+.prop-shelves {
+  position: absolute;
+  right: clamp(0.5rem, 2.2vw, 1.4rem);
+  top: clamp(0.45rem, 1.5vw, 1rem);
+  width: clamp(114px, 20%, 200px);
+}
+
+.prop-window svg,
+.prop-shelves svg,
+.desk-props-left svg,
+.desk-props-right svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Soft glow behind the star jar on the right shelf. */
+.prop-shelves::before {
+  content: "";
+  position: absolute;
+  left: 8%;
+  top: 4%;
+  width: 44%;
+  height: 40%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 184, 217, 0.34), rgba(255, 126, 182, 0.08) 58%, transparent 76%);
+}
+
+/* Subtle twinkling pixel stars & steam animations. */
+.px-twinkle {
+  animation: room-twinkle 2.8s steps(2, end) infinite;
+}
+
+.px-steam {
+  animation: room-steam 2.6s steps(3, end) infinite;
+}
+
+@keyframes room-twinkle {
+  50% { opacity: 0.4; }
+}
+
+@keyframes room-steam {
+  0% { transform: translateY(2px); opacity: 0.25; }
+  50% { transform: translateY(0); opacity: 0.85; }
+  100% { transform: translateY(-2px); opacity: 0.25; }
+}
+
+/* Center stack: Glitch perched on top of the 1987 CRT monitor. */
+.room-center {
+  position: relative;
+  z-index: 3;
+  padding: clamp(0.75rem, 2vw, 1.35rem) clamp(0.75rem, 2vw, 1.5rem) 0;
+}
+
+.crt-stack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 30.5rem);
+  margin: 0 auto;
+}
+
+.cat {
+  position: relative;
+  z-index: 5;
+  width: clamp(108px, 14.5vw, 146px);
+  margin: 0 auto -12px;
+}
+
+.cat-btn {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.cat-btn .glitch {
+  --glitch-w: 100%;
+}
+
+.cat-btn:hover .glitch:not(.tearing),
+.cat-btn:focus-visible .glitch:not(.tearing) {
+  filter: drop-shadow(0 0 8px rgba(255, 126, 182, 0.78));
+}
+
+/* Contact shadow on top of the CRT monitor bezel under Glitch. */
+.cat::after {
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 4px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(8, 6, 14, 0.72);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.says {
+  position: absolute;
+  left: calc(50% + clamp(60px, 7.8vw, 78px));
+  top: clamp(0.65rem, 1.8vw, 1.2rem);
+  z-index: 6;
+  max-width: clamp(150px, 23vw, 224px);
+  margin: 0;
+  padding: 0.4rem 0.7rem;
+  border: 2px solid var(--hot);
+  background: var(--ink);
+  color: var(--fg);
+  box-shadow: 3px 3px 0 var(--fg-deep), 0 0 12px rgba(255, 126, 182, 0.18);
+  font-size: clamp(12px, 1.3vw, 15px);
+  line-height: 1.25;
+}
+
+.says::after {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  translate: 0 -50%;
+  rotate: 45deg;
+  border: solid var(--hot);
+  border-width: 0 0 2px 2px;
+  background: var(--ink);
+}
+
+.room-stage.is-recovered .says {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.room-stage.is-recovered .says::after {
+  border-color: var(--cyan);
+}
+
+/* Chunky 1987 pixel CRT monitor drawn in pure CSS + tiny sticker SVG accents. */
+.crt-monitor {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.crt-bezel {
+  position: relative;
+  width: 100%;
+  padding: clamp(0.75rem, 1.8vw, 1.1rem) clamp(0.85rem, 2.2vw, 1.25rem) clamp(1.35rem, 2.6vw, 1.75rem);
+  border: 3px solid #2b1d3d;
+  border-top-color: #9e7ec0;
+  border-left-color: #8464a8;
+  border-right-color: #342449;
+  border-bottom-color: #241836;
+  background: linear-gradient(175deg, #5e4679 0%, #4b3663 45%, #3c2b52 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 214, 240, 0.25),
+    inset -3px -3px 0 rgba(15, 11, 26, 0.55),
+    0 12px 28px rgba(8, 6, 14, 0.7);
+}
+
+/* Subtle left-side CRT cooling vent slits. */
+.crt-vents {
+  position: absolute;
+  left: 5px;
+  bottom: 24px;
+  width: 6px;
+  height: 36px;
+  background: repeating-linear-gradient(
+    to bottom,
+    #1c132a 0 3px,
+    transparent 3px 6px
+  );
+  opacity: 0.85;
+}
+
+.crt-sticker-bandaid {
+  position: absolute;
+  left: -3px;
+  top: 14%;
+  width: 24px;
+  height: 24px;
+  transform: rotate(-14deg);
+  pointer-events: none;
+}
+
+.crt-sticker-star {
+  position: absolute;
+  left: 5px;
+  bottom: 22px;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+}
+
+/* Recessed inner tube frame & screen glass. */
+.crt-screen {
+  position: relative;
+  min-height: clamp(162px, 24vw, 224px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  padding: clamp(0.75rem, 1.8vw, 1.15rem) clamp(0.75rem, 2vw, 1.25rem);
+  border: 4px solid #1b1228;
+  border-top-color: #130c1e;
+  border-left-color: #160e22;
+  border-bottom-color: #775a99;
+  border-right-color: #634883;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(255, 126, 182, 0.14) 0%, rgba(22, 12, 34, 0.92) 64%, #07050c 100%),
+    #08060e;
+  box-shadow:
+    inset 0 0 24px rgba(0, 0, 0, 0.85),
+    inset 0 0 0 2px rgba(255, 126, 182, 0.16);
+  text-align: center;
+  overflow: hidden;
+}
+
+.room-stage.is-recovered .crt-screen {
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(111, 232, 255, 0.16) 0%, rgba(16, 18, 36, 0.92) 64%, #07050c 100%),
+    #08060e;
+  box-shadow:
+    inset 0 0 24px rgba(0, 0, 0, 0.85),
+    inset 0 0 0 2px rgba(111, 232, 255, 0.28);
+}
+
+/* CRT glass scanline sheen & corner highlight. */
+.crt-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 28%),
+    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
+}
+
+/* Bottom monitor bezel buttons, warning/heart badge, and glowing power LED. */
+.crt-panel {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 0.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.crt-btns {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.crt-btns i {
+  display: block;
+  width: 8px;
+  height: 6px;
+  background: #271a38;
+  border-top: 1px solid #8a6cb0;
+}
+
+.crt-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.crt-badge svg {
+  width: 18px;
+  height: 18px;
+}
+
+.crt-led {
+  width: 10px;
+  height: 5px;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+}
+
+/* CRT neck & pedestal resting on the desk edge. */
+.crt-stand {
+  position: relative;
+  width: 46%;
+  height: 14px;
+  background: linear-gradient(180deg, #271a38 0%, #3d2b54 100%);
+  border-left: 3px solid #6b508c;
+  border-right: 3px solid #1b1228;
+}
+
+.crt-stand::after {
+  content: "";
+  position: absolute;
+  left: -18%;
+  right: -18%;
+  bottom: -6px;
+  height: 9px;
+  background: #4b3663;
+  border-top: 2px solid #8a6cb0;
+  border-bottom: 2px solid #170f24;
+  box-shadow: 0 4px 10px rgba(8, 6, 14, 0.75);
+}
+
+/* Cozy dark desk surface foreground. */
+.room-desk {
+  position: relative;
+  z-index: 4;
+  margin-top: 6px;
+  padding: clamp(0.85rem, 2.2vw, 1.35rem) clamp(0.8rem, 2.4vw, 1.5rem) clamp(0.9rem, 2.2vw, 1.35rem);
+  border-top: 3px solid #6f4e90;
+  background:
+    linear-gradient(180deg, rgba(255, 126, 182, 0.12) 0, transparent 10px),
+    linear-gradient(180deg, #160e26 0%, #0d0816 58%, #090610 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 184, 217, 0.25);
+}
+
+.desk-props-left {
+  position: absolute;
+  left: clamp(0.5rem, 2vw, 1.25rem);
+  bottom: calc(100% - 2px);
+  width: clamp(92px, 17.5%, 172px);
+  z-index: 3;
+}
+
+.desk-props-right {
+  position: absolute;
+  right: clamp(0.5rem, 2vw, 1.25rem);
+  bottom: calc(100% - 2px);
+  width: clamp(92px, 17.5%, 172px);
+  z-index: 3;
+}
+
+.desk-foreground {
+  position: relative;
+  z-index: 4;
+  max-width: 48rem;
+  margin: 0 auto;
+  display: grid;
+  gap: clamp(0.65rem, 1.6vw, 0.95rem);
+}
+
+/* Mobile / narrow screens: keep window & shelves neatly framed beside Glitch,
+   speech bubble cleanly below the monitor, and desk props compact. */
+@media (max-width: 46rem) {
+  .prop-window {
+    width: clamp(78px, 23vw, 118px);
+    left: 0.45rem;
+    top: 0.45rem;
+  }
+
+  .prop-shelves {
+    width: clamp(82px, 24vw, 124px);
+    right: 0.45rem;
+    top: 0.45rem;
+  }
+
+  .desk-props-left,
+  .desk-props-right {
+    width: clamp(64px, 18vw, 100px);
+  }
+}
+
+@media (max-width: 40rem) {
+  .room-center {
+    padding: 0.75rem 0.65rem 0;
+  }
+
+  .crt-stack {
+    width: 100%;
+  }
+
+  .cat {
+    width: clamp(98px, 29vw, 122px);
+    margin-bottom: -10px;
+  }
+
+  .says {
+    position: relative;
+    left: auto;
+    top: auto;
+    max-width: 100%;
+    margin: 0.65rem auto 0;
+    text-align: center;
+    font-size: 13px;
+  }
+
+  .says::after {
+    left: 50%;
+    top: -7px;
+    translate: -50% 0;
+    border-width: 2px 0 0 2px;
+  }
+
+  .crt-screen {
+    min-height: 150px;
+  }
+
+  .desk-props-left,
+  .desk-props-right {
+    display: none;
+  }
+}

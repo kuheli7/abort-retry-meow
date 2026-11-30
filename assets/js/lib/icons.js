@@ -7,6 +7,12 @@ const ICONS = {
     ['path', { fill: 'currentColor', d: 'M2 1h1v1h1v1h1v1h6V3h1V2h1V1h1v13H2z' }],
     ['path', { fill: 'var(--ink, #08060e)', d: 'M4 7h1v1H4zm2 0h1v1H6zm-1 1h1v1H5zm-1 1h1v1H4zm2 0h1v1H6zm3-2h1v1H9zm2 0h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1H9zm2 0h1v1h-1zm-4 2h2v1H7z' }],
   ],
+  whiteCat: [
+    ['path', { fill: 'currentColor', d: 'M2 1h1v1h1v1h1v1h6V3h1V2h1V1h1v10H2z' }],
+    ['path', { fill: 'var(--hot, #ff7eb6)', d: 'M3 3h1v2H3zm9 0h1v2h-1zM6 9h4v1H6z' }],
+    ['path', { fill: 'var(--ink, #08060e)', d: 'M4 7h1v1H4zm2 0h1v1H6zm3 0h1v1H9zm2 0h1v1h-1zM2 11h12v3H2z' }],
+    ['path', { fill: 'var(--cyan, #6fe8ff)', d: 'M6 12h4v1H6z' }],
+  ],
   home: [
     ['path', { fill: 'currentColor', d: 'M7 2h2v1h2v1h2v2h2v2h-2v6H9v-4H7v4H3V8H1V6h2V4h2V3h2z' }],
   ],
@@ -16,6 +22,10 @@ const ICONS = {
   floppy: [
     ['path', { fill: 'currentColor', d: 'M2 2h10l2 2v10H2z' }],
     ['path', { fill: 'var(--ink, #08060e)', d: 'M4 2h6v4H4zm4 1h1v2H8zM4 8h8v5H4z' }],
+  ],
+  drive: [
+    ['path', { fill: 'currentColor', d: 'M1 4h14v8H1z' }],
+    ['path', { fill: 'var(--ink, #08060e)', d: 'M3 7h10v2H3zm8-2h2v1h-2z' }],
   ],
   folder: [
     ['path', { fill: 'currentColor', d: 'M2 3h5l1 2h6v8H2z' }],
@@ -40,6 +50,9 @@ const ICONS = {
   ],
   arrowRight: [
     ['path', { fill: 'currentColor', d: 'M2 7h8V5h2v2h2v2h-2v2h-2V9H2z' }],
+  ],
+  arrowUp: [
+    ['path', { fill: 'currentColor', d: 'M7 2h2v2h2v2h2v2H9v6H7V8H3V6h2V4h2z' }],
   ],
 };
 

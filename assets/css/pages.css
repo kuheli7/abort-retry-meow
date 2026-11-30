@@ -1,129 +1,34 @@
-/* Home page: same cozy pixel room with Glitch asleep, directory tabs, and single-page sections. */
+/* Home page: cozy pixel room with sleeping hood-down Glitch, directory tabs, and single-page panels. */
 
 .desk {
   max-width: 62rem;
 }
 
-.home-room {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  margin: 0 auto;
-  border: 2px solid var(--hot);
-  background: var(--ink);
-  box-shadow: 8px 8px 0 var(--ink), var(--glow-pink);
-  overflow: hidden;
-}
-
-.room-pic,
-.room-img {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  pointer-events: none;
-  user-select: none;
-}
-
-.home-cat {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  width: 14.5%;
-  margin: 0;
-  transform: translateX(-50%);
-  z-index: 4;
-}
-
-.home-cat .glitch {
-  --glitch-w: 100%;
-}
-
-.home-cat button {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-.home-says {
-  position: absolute;
-  left: 59.5%;
-  top: 3%;
-  z-index: 4;
-  padding: 0.3rem 0.65rem;
-  border: 2px solid var(--hot);
-  background: var(--ink);
-  color: var(--cyan);
-  box-shadow: 3px 3px 0 var(--fg-deep);
-  font-size: clamp(12px, 1.35vw, 15px);
-}
-
-.home-says::after {
-  content: "";
-  position: absolute;
-  left: -7px;
-  top: 50%;
-  width: 10px;
-  height: 10px;
-  translate: 0 -50%;
-  rotate: 45deg;
-  border: solid var(--hot);
-  border-width: 0 0 2px 2px;
-  background: var(--ink);
-}
-
-.home-crt {
-  position: absolute;
-  left: 30%;
-  top: 20.5%;
-  width: 40%;
-  height: 34%;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.25rem;
-  padding: 0.4rem 0.7rem;
-  text-align: center;
-  overflow: hidden;
-}
-
-.eyebrow {
+.home-crt .eyebrow {
   margin: 0;
   color: var(--cyan);
   font-family: var(--chunky);
-  font-size: clamp(10px, 1.2vw, 13px);
+  font-size: clamp(10px, 1.25vw, 13px);
   letter-spacing: 0.14em;
 }
 
 .home-crt h1 {
-  margin: 0;
-  font-size: clamp(20px, 3vw, 34px);
+  margin: 0.15rem 0;
+  font-size: clamp(24px, 3.6vw, 40px);
   line-height: 1.05;
-  text-shadow: 3px 3px 0 var(--fg-deep), 0 0 14px rgba(255, 126, 182, 0.35);
+  text-shadow: 3px 3px 0 var(--fg-deep), 0 0 16px rgba(255, 126, 182, 0.42);
 }
 
 .home-pitch {
   margin: 0;
-  font-size: clamp(11px, 1.35vw, 16px);
-  line-height: 1.25;
+  font-size: clamp(13px, 1.4vw, 16px);
+  line-height: 1.3;
 }
 
 .home-desk {
-  position: absolute;
-  left: 16%;
-  top: 66%;
-  width: 68%;
-  z-index: 4;
   display: grid;
   justify-items: center;
-  gap: 0.75rem;
+  gap: 0.7rem;
   text-align: center;
 }
 
@@ -131,8 +36,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.65rem 1.35rem;
-  border: 2px solid var(--hot);
+  padding: 0.7rem 1.45rem;
+  border: 2px solid var(--fg);
   background: var(--hot);
   color: var(--ink);
   box-shadow: 4px 4px 0 var(--ink), var(--glow-pink);
@@ -153,10 +58,16 @@
 .tries {
   margin: 0;
   color: var(--fg-dim);
+  font-size: 15px;
 }
 
 .tries a {
   display: inline-block;
+  color: var(--cyan);
+}
+
+.tries a:hover {
+  color: var(--ink);
 }
 
 .directory,
@@ -171,8 +82,8 @@
 .directory {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1.25rem;
+  gap: 0.55rem;
+  margin-top: 1.15rem;
 }
 
 .directory a {
@@ -181,7 +92,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.6rem 0.85rem;
+  padding: 0.65rem 0.9rem;
   border: 2px solid var(--bezel);
   background: var(--panel);
   text-decoration: none;
@@ -204,16 +115,16 @@
   color: var(--ink);
 }
 
-.desk > section:not(.home-room) {
-  margin-top: 1.35rem;
-  padding: 1.25rem 1.4rem;
+.desk > section:not(.room-stage) {
+  margin-top: 1.15rem;
+  padding: 1.15rem 1.3rem;
   border: 2px solid var(--bezel);
   background: var(--panel);
   box-shadow: 5px 5px 0 var(--ink);
   scroll-margin-top: 1rem;
 }
 
-.desk > section:not(.home-room) > :last-child {
+.desk > section:not(.room-stage) > :last-child {
   margin-bottom: 0;
 }
 
@@ -281,6 +192,9 @@
 .forget {
   width: auto;
   margin-top: 1rem;
+}
+
+.forget:not(:hover):not(:focus-visible) {
   background: var(--ink);
 }
 
@@ -310,60 +224,14 @@ details li + li {
   margin-top: 0.4rem;
 }
 
-/* Below 40rem: switch to tall 9:16 phone room. */
 @media (max-width: 40rem) {
-  .home-room {
-    aspect-ratio: 9 / 16;
-  }
-
-  .home-cat {
-    top: 4.5%;
-    width: 28%;
-  }
-
-  .home-crt {
-    left: 11.7%;
-    top: 23.2%;
-    width: 76.6%;
-    height: 19.6%;
-    padding: 0.35rem 0.5rem;
-  }
-
-  .home-crt h1 {
-    font-size: clamp(24px, 7.5vw, 34px);
-  }
-
-  .home-pitch {
-    font-size: 13px;
-  }
-
-  .home-says {
-    left: 50%;
-    top: 47.5%;
-    transform: translateX(-50%);
-    font-size: 14px;
-  }
-
-  .home-says::after {
-    left: 50%;
-    top: -7px;
-    translate: -50% 0;
-    border-width: 2px 0 0 2px;
-  }
-
-  .home-desk {
-    left: 6%;
-    top: 60%;
-    width: 88%;
-  }
-
   .directory {
     display: grid;
     grid-template-columns: 1fr 1fr;
   }
 
-  .desk > section:not(.home-room) {
-    padding: 1.1rem 1rem;
+  .desk > section:not(.room-stage) {
+    padding: 1rem 0.95rem;
   }
 
   .tiles {

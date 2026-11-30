@@ -31,7 +31,7 @@ export function renderFragments(root, cells, foundChains) {
 export function renderChkdsk(root, { path, route, fileNo }) {
   root.replaceChildren(
     el('div', { class: 'chk-head' }, [
-      icon('check'),
+      icon('whiteCat'),
       el('h3', { text: `File recovered! · ${chkName(fileNo)}` }),
     ]),
     el('p', {}, [el('code', { text: path }), ' saved as ', el('code', { text: chkName(fileNo) }), '.']),
@@ -39,6 +39,7 @@ export function renderChkdsk(root, { path, route, fileNo }) {
       el('a', { class: 'opt', href: '/' }, [icon('home'), el('span', { text: 'Home' })]),
       el('a', { class: 'opt', href: '/#lost' }, [el('span', { text: 'Open lost & found' }), icon('arrowRight')]),
       el('a', { class: 'opt', href: route.path }, [el('span', { text: `Retry ${route.name}` }), icon('arrowRight')]),
+      el('a', { class: 'opt', href: '#room' }, [el('span', { text: 'See Glitch' }), icon('arrowUp')]),
     ]),
   );
   root.hidden = false;

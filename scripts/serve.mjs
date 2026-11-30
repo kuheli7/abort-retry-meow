@@ -1,4 +1,4 @@
-// A tiny static server that behaves like GitHub Pages for this site:
+// A tiny static server that mirrors Vercel static hosting for this site:
 // folders serve index.html, "/dir" redirects to "/dir/", and anything missing
 // gets 404.html with a real 404 status. No dependencies.
 //

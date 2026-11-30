@@ -1,22 +1,25 @@
 import { $, el, announce } from '../lib/dom.js';
-import { Cat, preloadStrips } from '../glitch/cat.js';
+import { Cat } from '../glitch/cat.js';
 import { lostList, forgetAll } from '../lib/store.js';
 import { chkName } from '../recovery/chkdsk.js';
 
+const figure = $('#cat');
+const says = $('#says');
+const pet = $('#pet');
 const cat = new Cat($('#sprite'));
 cat.setMood('whitesleep');
-preloadStrips();
-
-const pet = $('#pet');
+figure.hidden = false;
+says.hidden = false;
 pet.hidden = false;
+
 let timer;
 pet.addEventListener('click', () => {
   clearTimeout(timer);
   cat.setMood('whitedown');
-  $('#says').textContent = 'prrrt.';
+  says.textContent = 'prrrt.';
   timer = setTimeout(() => {
     cat.setMood('whitesleep');
-    $('#says').textContent = 'zzz';
+    says.textContent = 'zzz';
   }, 2600);
 });
 

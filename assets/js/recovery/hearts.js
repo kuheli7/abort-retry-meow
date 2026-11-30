@@ -1,6 +1,7 @@
 // Five hearts, one for each thing Glitch wants: a pet, the mouse, and the three lost pieces.
 
 import { el } from '../lib/dom.js';
+import { icon } from '../lib/icons.js';
 import { CHAINS } from '../core/disk.js';
 
 const CHAIN_IDS = Array.from({ length: CHAINS }, (_, i) => `chain${i}`);
@@ -48,16 +49,19 @@ export class Hearts {
     const left = this.todo();
     this.root.replaceChildren(
       el('div', { class: 'progress-top' }, [
-        el('span', { class: 'progress-label', text: 'RECOVERY' }),
+        el('span', { class: 'progress-label' }, [icon('drive'), el('span', { text: 'RECOVERY' })]),
+        el('div', { class: 'seg-bar', 'aria-hidden': 'true' }, pips),
         el('span', { class: 'row', 'aria-hidden': 'true' }, hearts),
-        el('span', { class: 'progress-count', 'aria-hidden': 'true', text: `${count} of ${total}` }),
+        el('span', { class: 'progress-count', 'aria-hidden': 'true', text: `${count} / ${total}` }),
       ]),
-      el('div', { class: 'seg-bar', 'aria-hidden': 'true' }, pips),
-      el('span', { class: 'sr-only', text: `${count} of ${total} hearts. ${left.join(', ').replace('?', 'address pieces marked with question marks')}` }),
       el('span', {
-        class: 'todo',
+        class: 'sr-only',
+        text: `${count} of ${total} hearts. ${left.join(', ').replace('?', 'address pieces marked with question marks')}`,
+      }),
+      el('span', {
+        class: this.full ? 'todo ok' : 'todo',
         'aria-hidden': 'true',
-        text: left.length ? left.join(' · ') : 'All five. File recovered!',
+        text: left.length ? left.join(' · ') : 'All 5 hearts! File recovered.',
       }),
     );
   }
