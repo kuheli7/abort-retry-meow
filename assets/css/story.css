@@ -1815,6 +1815,10 @@
 }
 
 /* ---------- Topbar sound target size ---------- */
+.topbar-sound {
+  min-height: 44px;
+}
+
 .topbar-sound .sound-toggle {
   min-width: 44px;
   min-height: 44px;

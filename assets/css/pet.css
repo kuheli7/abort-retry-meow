@@ -5,6 +5,10 @@
   max-width: var(--page-max);
 }
 
+.topbar-sound {
+  min-height: 44px;
+}
+
 .topbar-sound .sound-toggle {
   min-width: 44px;
   min-height: 44px;

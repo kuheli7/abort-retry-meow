@@ -230,6 +230,9 @@ kbd {
 .topbar-sound {
   display: inline-flex;
   align-items: center;
+  /* Hold the button's space before sound.js mounts it, so the page does not jump. */
+  min-width: 102px;
+  min-height: 30px;
 }
 
 .sound-toggle {
