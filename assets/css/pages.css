@@ -1176,7 +1176,7 @@ details li + li {
   font-family: var(--chunky);
   font-size: 12px;
   line-height: 1.2;
-  opacity: 0.55;
+  opacity: 1;
 }
 
 .lostbox-app.has-held .cubby-slot-cue {

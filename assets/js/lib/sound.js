@@ -262,7 +262,7 @@ export function mountSoundToggle(container) {
   function sync(muted) {
     const on = !muted;
     button.setAttribute('aria-pressed', String(on));
-    button.setAttribute('aria-label', on ? 'Sound on' : 'Sound off');
+    button.setAttribute('aria-label', on ? 'SFX on' : 'SFX off');
     button.classList.toggle('is-muted', muted);
     iconSlot.replaceChildren(makeSpeakerSvg(muted));
     labelSlot.textContent = on ? 'SFX ON' : 'SFX OFF';

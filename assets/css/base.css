@@ -429,7 +429,7 @@ kbd {
   display: inline-flex;
   gap: 0.4rem;
   align-items: baseline;
-  padding: 0.15rem 0;
+  padding: 0.55rem 0;
   border: 0;
   background: none;
   color: var(--fg);
