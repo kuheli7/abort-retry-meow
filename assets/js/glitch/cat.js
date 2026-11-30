@@ -201,7 +201,7 @@ export class Cat {
     this.setMood('hoodoff');
     this.moodTimer = setTimeout(() => {
       this.setMood('whitedown');
-    }, 1150);
+    }, 1900);
   }
 
   /** Turns toward a point on screen while sitting still. */

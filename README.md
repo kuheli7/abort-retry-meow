@@ -12,7 +12,7 @@ Use Node.js 20 or newer. From the repository root, run:
 node scripts/serve.mjs 8404
 ```
 
-Open [the local disk](http://127.0.0.1:8404/). The site uses vanilla HTML, CSS, inline pixel SVG art, ES modules, self-hosted WOFF fonts, and WebP sprite strips. It has no build step or runtime dependencies.
+Open [the local disk](http://127.0.0.1:8404/). The site uses vanilla HTML, CSS, inline pixel SVG icons, ES modules, self-hosted WOFF fonts, and WebP sprite strips. It has no build step or runtime dependencies.
 
 ## 404 routing setup
 
@@ -43,8 +43,8 @@ Expect `200`, `404`, and `404` respectively. A browser console entry for the mis
 
 ## Credits
 
-- Glitch's pictures: generated with ChatGPT (OpenAI image generation) from my own character design.
-- Pixel room, CRT monitor, hood-down SVG states, and UI icons: drawn with CSS and inline pixel SVG.
+- Glitch's pictures (hood up, hood down, hood off) and the room picture: generated with ChatGPT (OpenAI image generation) from my own character design, then cut into WebP frames.
+- The live text on the CRT, the cards and the UI icons: HTML, CSS and inline pixel SVG.
 - Fonts: IBM VGA 9x16 and IBM BIOS from VileR's Ultimate Oldschool PC Font Pack, used under CC BY-SA 4.0. [Font pack](https://int10h.org/oldschool-pc-fonts/) · [Font license](assets/fonts/LICENSE-oldschool-pc-fonts.txt)
 - Colours: the CGA palette 1 idea (magenta and cyan on black), pushed toward Glitch's pinks.
 - Code and UI written with help from Claude Code, OpenAI Codex (GPT-6), and Antigravity (Gemini).

@@ -1,5 +1,5 @@
-/* Shared cozy neon pixel bedroom (CSS + inline SVG props, zero external room images).
-   Used by both index.html and 404.html so both pages live in the same room. */
+/* Glitch's neon pixel bedroom. The painted room picture is at the bottom of this file;
+   the live CRT text sits on its blank screen. Shared by index.html and 404.html. */
 
 .room-stage {
   position: relative;
@@ -477,5 +477,166 @@
   .desk-props-left,
   .desk-props-right {
     display: none;
+  }
+}
+
+/* ===== The painted room =====================================================
+   The room is one picture (room/wide.webp, room/tall.webp under 40rem). The
+   drawn props are hidden and the live CRT text sits on the picture's blank
+   screen, placed in % of the picture so it stays put at every width. */
+.room-stage {
+  --desk: #1d0d29;
+  --scr-l: 35.65%;
+  --scr-t: 24.29%;
+  --scr-w: 27.81%;
+  --scr-h: 47.86%;
+  --mon-top: 21.5%;
+  background: var(--desk);
+  overflow: visible;
+}
+
+.room-stage.is-recovered {
+  background: var(--desk);
+}
+
+.room-wall,
+.desk-props-left,
+.desk-props-right,
+.crt-vents,
+.crt-sticker-bandaid,
+.crt-sticker-star,
+.crt-panel,
+.crt-stand,
+.crt-glints {
+  display: none;
+}
+
+.room-center {
+  aspect-ratio: 1440 / 603;
+  padding: 0;
+  background: url("/assets/img/room/wide.webp") center / 100% 100% no-repeat;
+}
+
+.crt-stack {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  margin: 0;
+  display: block;
+}
+
+.crt-monitor {
+  position: absolute;
+  left: var(--scr-l);
+  top: var(--scr-t);
+  width: var(--scr-w);
+  height: var(--scr-h);
+  display: block;
+}
+
+.crt-bezel {
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.crt-screen,
+.room-stage.is-recovered .crt-screen {
+  container-type: inline-size;
+  height: 100%;
+  min-height: 0;
+  gap: 0.2em;
+  padding: 3% 6%;
+  border: 0;
+  border-radius: 7% / 9%;
+  background: radial-gradient(ellipse at 50% 46%, rgba(255, 126, 182, 0.16), transparent 70%);
+  box-shadow: inset 0 0 0 1px rgba(255, 126, 182, 0.12);
+}
+
+.room-stage.is-recovered .crt-screen {
+  background: radial-gradient(ellipse at 50% 46%, rgba(111, 232, 255, 0.18), transparent 70%);
+}
+
+.room-stage .crt-screen > * { flex-shrink: 0; }
+.room-stage .crt-screen .cmd { font-size: clamp(8px, 4.6cqw, 13px); }
+.room-stage .crt-screen .oops { margin: 0; font-size: clamp(9px, 5.6cqw, 16px); }
+.room-stage .crt-screen .error-code { font-size: clamp(28px, 21cqw, 76px); text-shadow: 0.6cqw 0.6cqw 0 var(--fg-deep), 0 0 18px rgba(255, 126, 182, 0.5); }
+.room-stage.is-recovered .crt-screen .error-code { text-shadow: 0.6cqw 0.6cqw 0 #1e3b52, 0 0 18px rgba(111, 232, 255, 0.48); }
+.room-stage .crt-screen .explain { margin: 0; font-size: clamp(10px, 5.4cqw, 16px); }
+.room-stage .crt-screen .crt-recovered { margin: 0; font-size: clamp(8px, 4.2cqw, 12px); }
+.room-stage .home-crt .eyebrow { font-size: clamp(8px, 4.6cqw, 13px); }
+.room-stage .home-crt h1 { margin: 0; font-size: clamp(20px, 13cqw, 44px); }
+.room-stage .home-pitch { font-size: clamp(9px, 4.8cqw, 15px); }
+
+/* Glitch sits on the top edge of the monitor. */
+.cat {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - var(--mon-top));
+  width: clamp(84px, 11.5%, 150px);
+  margin: 0;
+  translate: -50% 0;
+}
+
+.cat::after {
+  display: none;
+}
+
+.says {
+  left: calc(50% + clamp(48px, 7%, 96px));
+  top: 3%;
+}
+
+.room-desk {
+  margin-top: 0;
+  border-top: 0;
+  background: var(--desk);
+  box-shadow: none;
+}
+
+@media (max-width: 40rem) {
+  .room-stage {
+    --scr-l: 23.91%;
+    --scr-t: 41.77%;
+    --scr-w: 49.1%;
+    --scr-h: 35.73%;
+    --mon-top: 40.5%;
+  }
+
+  .room-center {
+    aspect-ratio: 720 / 735;
+    padding: 0;
+    background-image: url("/assets/img/room/tall.webp");
+  }
+
+  .crt-stack {
+    width: auto;
+  }
+
+  .cat {
+    width: 27%;
+    margin: 0;
+  }
+
+  .says {
+    position: absolute;
+    left: auto;
+    right: 3%;
+    top: 3%;
+    max-width: 40%;
+    margin: 0;
+    font-size: 11px;
+    text-align: left;
+  }
+
+  .says::after {
+    left: 12%;
+    top: auto;
+    bottom: -7px;
+    translate: 0 0;
+    rotate: -45deg;
+    border-width: 0 0 2px 2px;
   }
 }

@@ -1,5 +1,5 @@
-/* Glitch, drawn from WebP strips for hood-up error states and inline pixel SVG
-   for hood-down / hood-off states. */
+/* Glitch, drawn from WebP strips: hood up while the page is broken,
+   hood off and hood down once it is recovered. */
 
 .glitch {
   --n: 4;
@@ -213,5 +213,53 @@
   50% {
     clip-path: inset(24% 0 60% 0);
     translate: 8px 0;
+  }
+}
+
+/* Hood down and hood off: Glitch's own pictures (248 x 224 cells). */
+.glitch .glitch-svg,
+.glitch[data-anim] .glitch-svg {
+  display: none;
+}
+
+.glitch[data-anim="whitedown"],
+.glitch[data-anim="whitesleep"],
+.glitch[data-anim="hoodoff"] {
+  aspect-ratio: 248 / 224;
+}
+
+.glitch[data-anim="whitedown"] {
+  --n: 3;
+  background-image: url("/assets/img/glitch/white.webp");
+  animation: glitch-frames 4.2s steps(3, jump-none) infinite;
+}
+
+.glitch[data-anim="whitesleep"] {
+  --n: 1;
+  background-image: url("/assets/img/glitch/whitesleep.webp");
+  background-size: 100% 100%;
+  animation: glitch-breathe 3s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+.glitch[data-anim="hoodoff"] {
+  --n: 4;
+  background-image: url("/assets/img/glitch/hoodoff.webp");
+  animation: glitch-frames 1.8s steps(4, jump-none) 1 forwards;
+}
+
+@keyframes glitch-breathe {
+  50% { transform: scaleY(0.97); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glitch[data-anim="whitedown"],
+  .glitch[data-anim="whitesleep"] {
+    animation: none;
+  }
+
+  .glitch[data-anim="hoodoff"] {
+    animation: none;
+    background-position-x: 100%;
   }
 }
