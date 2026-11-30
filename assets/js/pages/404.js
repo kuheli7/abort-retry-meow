@@ -108,6 +108,28 @@ petButton.addEventListener('click', () => {
 $('#crt-meow-wrap').hidden = false;
 $('#crt-meow').addEventListener('click', () => petButton.click());
 
+// The CRT taunts you a little, then points at the way out (which was there all along).
+(() => {
+  const typed = $('#crt-typed');
+  const prompt = $('#crt-prompt');
+  if (!typed || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const final = typed.textContent;
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  const type = async (text, ms) => { for (const ch of text) { typed.textContent += ch; await wait(ms); } };
+  const erase = async (ms) => { while (typed.textContent) { typed.textContent = typed.textContent.slice(0, -1); await wait(ms); } };
+  typed.textContent = '';
+  typed.classList.add('is-typing');
+  (async () => {
+    await wait(700);
+    await type('...and still, you came.', 60);
+    await wait(1100);
+    await erase(22);
+    await wait(250);
+    await type(final, 55);
+    prompt.classList.add('is-called');
+  })();
+})();
+
 function crash() {
   crashed = true;
   pets = [];

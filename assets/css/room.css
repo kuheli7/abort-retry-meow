@@ -796,3 +796,27 @@
 @media (max-width: 40rem) {
   .crt-prompt { display: none; }
 }
+
+/* "...and still, you came." typed on the CRT, then the prompt blinks as the answer. */
+.crt-taunt {
+  margin: 0.25em 0 0;
+  min-height: 1.3em;
+  font-size: clamp(9px, 4.6cqw, 14px);
+  color: var(--fg-dim);
+  white-space: nowrap;
+}
+.crt-taunt .typed.is-typing::after {
+  content: "_";
+  color: var(--cyan);
+  animation: crt-caret 0.8s steps(1, end) infinite;
+}
+@keyframes crt-caret { 50% { opacity: 0; } }
+.crt-prompt.is-called { animation: crt-called 0.42s steps(1, end) 4; }
+@keyframes crt-called { 50% { opacity: 0.25; } }
+@container (max-width: 300px) {
+  .room-stage .crt-screen .oops { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crt-taunt .typed::after,
+  .crt-prompt.is-called { animation: none; }
+}
