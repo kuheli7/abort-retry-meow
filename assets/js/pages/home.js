@@ -5,6 +5,7 @@ import { chkName } from '../recovery/chkdsk.js';
 import { sound, mountSoundToggle } from '../lib/sound.js';
 import { scrollBuddy } from '../lib/scroll-buddy.js';
 import { deskChase } from '../lib/desk-chase.js';
+import { dreamer } from '../lib/dreamer.js';
 
 const figure = $('#cat');
 const says = $('#says');
@@ -95,6 +96,7 @@ pet.addEventListener('click', () => {
 });
 
 mountSoundToggle($('#sound-slot'));
+dreamer({ figure, sprite, says, pet, flipWrap, cat });
 scrollBuddy(figure);
 deskChase({
   figure,

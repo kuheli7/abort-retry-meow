@@ -170,6 +170,14 @@ const EFFECTS = {
       });
     });
   },
+  sing(audio) {
+    // A sleepy, slightly off-key little tune.
+    const tune = [392, 440, 523.25, 493.88, 392, 349.23, 392];
+    tune.forEach((freq, idx) => {
+      const wobble = idx === 3 ? 1.04 : 1;
+      tone(audio, { type: 'triangle', from: freq * wobble, to: freq * 0.98, start: idx * 0.3, dur: 0.26, gain: 0.05 });
+    });
+  },
   catch(audio) {
     tone(audio, { type: 'triangle', from: 440, to: 880, dur: 0.065, gain: 0.058 });
   },
