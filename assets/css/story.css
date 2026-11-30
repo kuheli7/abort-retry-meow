@@ -699,6 +699,7 @@
 /* ---------- Scene 3: the folder forest ---------- */
 .scene-3 {
   background-image:
+    url("/assets/img/story/scene-3.webp"),
     linear-gradient(180deg, #1b0e2e 0%, #2b1548 64%, #150a24 100%);
 }
 
@@ -1718,3 +1719,12 @@
 .scene-2 .s2-key { bottom: 24%; left: 56%; }
 .scene-2 .prop-lantern { bottom: 24%; }
 .glitch-actor[data-scene="1"] { bottom: 21%; }
+
+.scene-3 .folder-tree,
+.scene-3 .paper-sheet,
+.scene-3 .s3-ground {
+  display: none;
+}
+
+.scene-3 .forest-folders { bottom: 21%; }
+.glitch-actor[data-scene="2"] { bottom: 20%; }

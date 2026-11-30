@@ -13,6 +13,7 @@ import { Inspector } from '../recovery/inspector.js';
 import { Hearts } from '../recovery/hearts.js';
 import { renderChkdsk, renderFragments } from '../recovery/chkdsk.js';
 import { sound, mountSoundToggle } from '../lib/sound.js';
+import { liveRoom } from '../lib/room-video.js';
 
 const path = location.pathname;
 const shown = displayPath(path + location.search);
@@ -213,6 +214,7 @@ hearts.earn = (source) => {
 
 // A small blip for every button and link, except the ones with their own sound.
 mountSoundToggle($('#sound-slot'));
+liveRoom(document.querySelector('.room-center'));
 document.addEventListener('click', (event) => {
   const target = event.target instanceof Element ? event.target.closest('button, a') : null;
   if (target && target !== petButton && target.id !== 'reboot' && !target.classList.contains('sound-toggle')) {

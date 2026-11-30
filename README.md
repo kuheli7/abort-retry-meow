@@ -27,6 +27,7 @@ This site deploys to **Vercel** as a plain static site (no framework preset and 
 ### How the recovery game works
 
 - **Abort / Retry / Explore**: Abort opens Home, Retry jumps to the closest real destination (including old route names and typos such as `/manaul`), and Explore scrolls to the Disk Map. With JavaScript disabled, the static 404 message on the CRT and the Home link work cleanly in a fresh tab.
+- **Story (`/story/`)**: GLITCH.EXE, the way home. A six-scene side-scrolling picture story: Glitch fell into the computer and walks you back out. Use ← → to walk, ↓ (or the USE button) to act in each scene, with a catch game in scene 5. It is a real folder page (`story/index.html`), so `/story` and `/story/` return `200` and anything under it that does not exist (such as `/story/nope`) still gets the 404 page.
 - **Disk Map & MOUSE.COM**: Each missing address seeds a deterministic 80-cluster disk. Pet Glitch, find the three address pieces, and run `MOUSE.COM` to launch a pointer/tap/keyboard mouse chase (respects `prefers-reduced-motion`). Filling all five hearts takes Glitch's hood off and saves the recovered `.CHK` label in browser `localStorage`, viewable and clearable from the Lost & Found section on Home.
 
 ## Check a build
@@ -37,13 +38,16 @@ node scripts/serve.mjs 8404
 curl -I http://127.0.0.1:8404/
 curl -I http://127.0.0.1:8404/ghost
 curl -I http://127.0.0.1:8404/deep/lost/page
+curl -I http://127.0.0.1:8404/story/
 ```
 
-Expect `200`, `404`, and `404` respectively. A browser console entry for the missing document's `404` is expected; scripts, styles, fonts, and images should each return `200`.
+Expect `200`, `404`, `404`, and `200` respectively. A browser console entry for the missing document's `404` is expected; scripts, styles, fonts, and images should each return `200`.
 
 ## Credits
 
-- Glitch's pictures (hood up, hood down, hood off), the room picture and the desk stickers: generated with ChatGPT (OpenAI image generation) from my own character design, then cut into WebP frames.
+- Glitch's pictures (hood up, hood down, hood off), the room picture, the desk stickers and the story backgrounds: generated with ChatGPT (OpenAI image generation) from my own character design, then cut into WebP frames.
+- The moving room loop (`assets/video/room-live.*`): animated from the room picture with Gemini (Veo video generation), then trimmed into a silent 9-second loop with ffmpeg. It only plays on wide screens and never under reduced motion.
+- Sounds: chiptune blips made in code with the Web Audio API (`assets/js/lib/sound.js`); no audio files. The SFX button in the top bar turns them off.
 - The live text on the CRT, the cards and the UI icons: HTML, CSS and inline pixel SVG.
 - Fonts: IBM VGA 9x16 and IBM BIOS from VileR's Ultimate Oldschool PC Font Pack, used under CC BY-SA 4.0. [Font pack](https://int10h.org/oldschool-pc-fonts/) · [Font license](assets/fonts/LICENSE-oldschool-pc-fonts.txt)
 - Colours: the CGA palette 1 idea (magenta and cyan on black), pushed toward Glitch's pinks.
