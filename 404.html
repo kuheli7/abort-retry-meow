@@ -15,11 +15,14 @@
   <link rel="icon" id="tab-icon" href="/assets/img/tab/hood.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/ibm-vga-9x16.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="/assets/fonts/ibm-bios.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/assets/img/room/wide.webp" as="image" type="image/webp" media="(min-width: 40.01rem)">
+  <link rel="preload" href="/assets/img/room/tall.webp" as="image" type="image/webp" media="(max-width: 40rem)">
   <link rel="stylesheet" href="/assets/css/base.css">
   <link rel="stylesheet" href="/assets/css/room.css">
   <link rel="stylesheet" href="/assets/css/recovery.css">
   <link rel="stylesheet" href="/assets/css/glitch.css">
-  <link rel="stylesheet" href="/assets/css/runner.css">
+  <link rel="stylesheet" href="/assets/css/runner.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="/assets/css/runner.css"></noscript>
   <link rel="stylesheet" href="/assets/css/stickers.css">
   <link rel="stylesheet" href="/assets/css/surprises.css">
   <link rel="stylesheet" href="/assets/css/alive.css">
