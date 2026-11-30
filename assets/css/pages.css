@@ -2,7 +2,7 @@
    taped pixel polaroids, 3.5" floppy hoard cards, chunky keycaps, and disk sleeve. */
 
 .desk {
-  max-width: 62rem;
+  max-width: var(--page-max);
 }
 
 .home-crt .eyebrow {

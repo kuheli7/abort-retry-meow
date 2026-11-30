@@ -16,6 +16,7 @@
 }
 
 :root {
+  --page-max: 84rem;
   --bg: #0f0b1a;       /* the tube, switched off */
   --fg: #ffb8d9;       /* body text, 12:1 on --bg */
   --hot: #ff7eb6;      /* magenta: headings, frames, inverse video, 8:1 */
@@ -300,7 +301,7 @@ kbd {
 
 .screen {
   width: 100%;
-  max-width: 68rem;
+  max-width: calc(var(--page-max) + 2rem);
   margin: 0 auto;
   padding: 1.25rem 1rem 2.25rem;
   flex: 1;
