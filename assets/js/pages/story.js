@@ -241,11 +241,26 @@ function initStoryPage() {
   const gameStartBtn = $('#game-start');
   const confettiLayer = $('#confetti-layer');
 
+  const btnFullscreen = $('#btn-fullscreen');
+  const introEl = $('#story-intro');
+  const introIdleEl = $('#intro-idle');
+  const introBootEl = $('#intro-boot');
+  const introBootLines = introBootEl ? $$('.intro-boot-line', introBootEl) : [];
+  const introFloppyBtn = $('#intro-floppy');
+  const introSkipBtn = $('#intro-skip');
+  const introPlayHereBtn = $('#intro-play-here');
+  const introPlayFsBtn = $('#intro-play-fs');
+
   mountSoundToggle($('#sound-slot'));
   preloadAssets();
 
   const state = createStoryState();
   const game = createCatchState(reducedMotion(), readBestScore());
+
+  let introPhase = introEl ? 'waiting' : 'done';
+  let introTimers = [];
+  let fallbackFullscreen = false;
+  let lastFullscreenUi = false;
 
   let walkTimer = 0;
   let stepTimers = [];
@@ -258,6 +273,11 @@ function initStoryPage() {
   let nextItemId = 1;
   let badStreak = 0;
   const keysHeld = { left: false, right: false };
+
+  function clearIntroTimers() {
+    for (const t of introTimers) clearTimeout(t);
+    introTimers = [];
+  }
 
   function clearWalkTimers() {
     clearTimeout(walkTimer);
@@ -335,8 +355,12 @@ function initStoryPage() {
   }
 
   function updateNavigationUi() {
-    const meta = SCENES[state.scene];
-    hudScene.textContent = `0${state.scene + 1} / 06 · ${meta.title}`;
+    if (introPhase !== 'done') {
+      hudScene.textContent = '00 / 06 · insert disk';
+    } else {
+      const meta = SCENES[state.scene];
+      hudScene.textContent = `0${state.scene + 1} / 06 · ${meta.title}`;
+    }
     const tabIcon = $('#tab-icon');
     if (tabIcon) {
       tabIcon.setAttribute('href', state.scene === 5 ? '/assets/img/tab/happy.svg' : '/assets/img/tab/hood.svg');
@@ -410,7 +434,227 @@ function initStoryPage() {
     btnUse.classList.add('is-nudge');
   }
 
+  function getNativeFullscreenEl() {
+    return document.fullscreenElement || document.webkitFullscreenElement || null;
+  }
+
+  function isFullscreenActive() {
+    return fallbackFullscreen || getNativeFullscreenEl() === stageShell;
+  }
+
+  function syncFullscreenUi({ notify = false } = {}) {
+    const active = isFullscreenActive();
+    const changed = active !== lastFullscreenUi;
+    lastFullscreenUi = active;
+
+    stageShell.classList.toggle('is-fullscreen', active);
+    stageShell.classList.toggle('is-fullscreen-fallback', fallbackFullscreen);
+    document.body.classList.toggle('has-story-fullscreen', fallbackFullscreen);
+
+    if (btnFullscreen) {
+      btnFullscreen.setAttribute('aria-pressed', String(active));
+      btnFullscreen.setAttribute('aria-label', active ? 'Exit full screen (Esc or F)' : 'Enter full screen (F)');
+      const label = $('.hud-fs-label', btnFullscreen);
+      if (label) label.textContent = active ? 'exit full screen' : 'full screen';
+      const path = $('path', btnFullscreen);
+      if (path) {
+        path.setAttribute(
+          'd',
+          active
+            ? 'M4 2h2v4H2V4h2zm6 0h2v2h2v2h-4zM2 10h4v4H4v-2H2zm8 0h4v2h-2v2h-2z'
+            : 'M2 2h4v2H4v2H2zm8 0h4v4h-2V4h-2zM2 10h2v2h2v2H2zm10 0h2v4h-4v-2h2z',
+        );
+      }
+    }
+
+    if (introPlayFsBtn) {
+      introPlayFsBtn.hidden = active;
+    }
+    if (introPlayHereBtn) {
+      introPlayHereBtn.textContent = active ? 'play' : 'play here';
+    }
+
+    if (notify && changed) {
+      announce(active ? 'Entered full screen. Press Escape or F to exit.' : 'Exited full screen.');
+    }
+  }
+
+  async function enterFullscreen() {
+    if (isFullscreenActive()) return true;
+    const req = stageShell.requestFullscreen || stageShell.webkitRequestFullscreen;
+    const enabled = document.fullscreenEnabled !== false && document.webkitFullscreenEnabled !== false;
+    if (typeof req === 'function' && enabled) {
+      try {
+        const res = req.call(stageShell);
+        if (res && typeof res.then === 'function') {
+          await res;
+        } else {
+          await new Promise((resolve) => setTimeout(resolve, 60));
+        }
+        if (getNativeFullscreenEl() === stageShell) {
+          fallbackFullscreen = false;
+          syncFullscreenUi({ notify: true });
+          return true;
+        }
+      } catch {
+        // Fall back to CSS viewport fullscreen when native Fullscreen API is unavailable.
+      }
+    }
+
+    fallbackFullscreen = true;
+    syncFullscreenUi({ notify: true });
+    return true;
+  }
+
+  async function exitFullscreen() {
+    if (!isFullscreenActive()) return;
+    fallbackFullscreen = false;
+
+    if (getNativeFullscreenEl() === stageShell) {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (typeof exit === 'function') {
+        try {
+          const res = exit.call(document);
+          if (res && typeof res.then === 'function') await res;
+        } catch {
+          // Ignore exit failures.
+        }
+      }
+    }
+
+    syncFullscreenUi({ notify: true });
+  }
+
+  function toggleFullscreen() {
+    sound.play('click');
+    if (isFullscreenActive()) {
+      void exitFullscreen();
+    } else {
+      void enterFullscreen();
+    }
+  }
+
+  function finishIntro({ skipped = false } = {}) {
+    clearIntroTimers();
+    if (introPhase === 'done') return;
+    introPhase = 'done';
+    const introHadFocus = Boolean(introEl && introEl.contains(document.activeElement));
+
+    if (introEl) {
+      introEl.hidden = true;
+      introEl.classList.remove('is-inserting', 'is-inserted', 'is-booting', 'is-zooming', 'is-fading');
+    }
+    stageShell.classList.remove('is-intro');
+
+    updatePiecesHud();
+    updateNavigationUi();
+    updateControls();
+    const caption = getCaptionForScene(state, 0);
+    showCaption(caption, { instant: skipped || reducedMotion(), withKeys: !skipped });
+    announce(`${skipped ? 'Skipped intro. ' : ''}Scene 1: ${SCENES[0].title}. ${caption}`);
+
+    if (introHadFocus || document.activeElement === document.body) {
+      stageShell.focus({ preventScroll: true });
+    }
+  }
+
+  function runIntroSequence() {
+    if (introPhase !== 'inserting' || !introEl) return;
+    const still = reducedMotion();
+
+    if (still) {
+      introPhase = 'booting';
+      introEl.classList.add('is-inserted', 'is-booting');
+      if (introIdleEl) introIdleEl.hidden = true;
+      if (introBootEl) introBootEl.hidden = false;
+      for (const line of introBootLines) line.hidden = false;
+      sound.play('boot');
+      showCaption('GLITCH OS v1.04 ... loading world ... 1 cat found.', { instant: true });
+      announce('Booting GLITCH OS v1.04. Loading world. 1 cat found.');
+
+      introTimers.push(
+        setTimeout(() => {
+          if (introPhase !== 'booting') return;
+          introPhase = 'zooming';
+          introEl.classList.add('is-fading');
+        }, 650),
+        setTimeout(() => {
+          finishIntro();
+        }, 900),
+      );
+      return;
+    }
+
+    introEl.classList.add('is-inserting');
+    showCaption('inserting disk a:...', { instant: true });
+    announce('Inserting disk into Glitch OS.');
+
+    introTimers.push(
+      setTimeout(() => {
+        if (introPhase !== 'inserting') return;
+        introPhase = 'booting';
+        introEl.classList.remove('is-inserting');
+        introEl.classList.add('is-inserted', 'is-booting');
+        if (introIdleEl) introIdleEl.hidden = true;
+        if (introBootEl) introBootEl.hidden = false;
+        sound.play('boot');
+        if (introBootLines[0]) introBootLines[0].hidden = false;
+        showCaption('GLITCH OS v1.04', { instant: true });
+      }, 460),
+      setTimeout(() => {
+        if (introPhase !== 'booting') return;
+        sound.play('key');
+        if (introBootLines[1]) introBootLines[1].hidden = false;
+        showCaption('GLITCH OS v1.04 ... loading world...', { instant: true });
+      }, 820),
+      setTimeout(() => {
+        if (introPhase !== 'booting') return;
+        sound.play('heart');
+        if (introBootLines[2]) introBootLines[2].hidden = false;
+        showCaption('GLITCH OS v1.04 ... loading world ... 1 cat found.', { instant: true });
+        announce('GLITCH OS v1.04. Loading world. 1 cat found.');
+      }, 1180),
+      setTimeout(() => {
+        if (introPhase !== 'booting') return;
+        introPhase = 'zooming';
+        introEl.classList.add('is-zooming');
+        sound.play('whoosh');
+      }, 1680),
+      setTimeout(() => {
+        finishIntro();
+      }, 2460),
+    );
+  }
+
+  function startIntroBoot() {
+    if (introPhase !== 'waiting') return;
+    introPhase = 'inserting';
+    sound.play('click');
+    if (introPlayHereBtn) introPlayHereBtn.disabled = true;
+    if (introPlayFsBtn) introPlayFsBtn.disabled = true;
+    if (introFloppyBtn) introFloppyBtn.disabled = true;
+    runIntroSequence();
+  }
+
+  async function startIntroFullScreen() {
+    if (introPhase !== 'waiting') return;
+    introPhase = 'inserting';
+    sound.play('click');
+    if (introPlayHereBtn) introPlayHereBtn.disabled = true;
+    if (introPlayFsBtn) introPlayFsBtn.disabled = true;
+    if (introFloppyBtn) introFloppyBtn.disabled = true;
+    await enterFullscreen();
+    runIntroSequence();
+  }
+
+  function skipIntro() {
+    if (introPhase === 'done') return;
+    sound.play('click');
+    finishIntro({ skipped: true });
+  }
+
   function handlePrev() {
+    if (introPhase !== 'done') return;
     if (state.scene === 4 && game.phase === 'playing') {
       keysHeld.left = true;
       setTimeout(() => { keysHeld.left = false; }, 160);
@@ -423,6 +667,7 @@ function initStoryPage() {
   }
 
   function handleNext() {
+    if (introPhase !== 'done') return;
     if (state.scene === 4 && game.phase === 'playing') {
       keysHeld.right = true;
       setTimeout(() => { keysHeld.right = false; }, 160);
@@ -730,6 +975,7 @@ function initStoryPage() {
   }
 
   function handleUse() {
+    if (introPhase !== 'done') return;
     if (state.scene === 4) {
       if (game.phase === 'ready' || game.phase === 'won') {
         sound.play('click');
@@ -762,6 +1008,7 @@ function initStoryPage() {
   }
 
   function petGlitch() {
+    if (introPhase !== 'done') return;
     sound.play('purr');
     clearTimeout(petTimer);
     if (!reducedMotion()) {
@@ -778,6 +1025,19 @@ function initStoryPage() {
   }
 
   function jumpTo(targetIndex, { scroll = false } = {}) {
+    if (introPhase !== 'done') {
+      if (targetIndex === 0) {
+        sound.play('click');
+        if (scroll) {
+          stageShell.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
+        }
+        finishIntro({ skipped: true });
+      } else if (targetIndex > state.unlockedMax) {
+        sound.play('error');
+        announce('Finish earlier scenes first to unlock this chapter.');
+      }
+      return;
+    }
     const prev = state.scene;
     const res = jumpToScene(state, targetIndex);
     if (!res.moved) {
@@ -794,6 +1054,22 @@ function initStoryPage() {
   }
 
   /* ---------- Event wiring ---------- */
+
+  btnFullscreen?.addEventListener('click', toggleFullscreen);
+  introFloppyBtn?.addEventListener('click', startIntroBoot);
+  introPlayHereBtn?.addEventListener('click', startIntroBoot);
+  introPlayFsBtn?.addEventListener('click', () => {
+    void startIntroFullScreen();
+  });
+  introSkipBtn?.addEventListener('click', skipIntro);
+
+  function handleNativeFullscreenChange() {
+    if (getNativeFullscreenEl() !== stageShell && fallbackFullscreen) return;
+    fallbackFullscreen = false;
+    syncFullscreenUi({ notify: true });
+  }
+  document.addEventListener('fullscreenchange', handleNativeFullscreenChange);
+  document.addEventListener('webkitfullscreenchange', handleNativeFullscreenChange);
 
   btnPrev.addEventListener('click', handlePrev);
   btnNext.addEventListener('click', handleNext);
@@ -860,6 +1136,7 @@ function initStoryPage() {
   }
 
   viewport.addEventListener('pointerdown', (event) => {
+    if (introPhase !== 'done') return;
     if (state.scene === 4 && game.phase === 'playing') {
       if (event.target.closest('button')) return;
       draggingCatcher = true;
@@ -884,6 +1161,7 @@ function initStoryPage() {
     const dx = event.clientX - swipeStart.x;
     const dy = event.clientY - swipeStart.y;
     swipeStart = null;
+    if (introPhase !== 'done') return;
     if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
       if (dx < 0) handleNext();
       else handlePrev();
@@ -904,9 +1182,42 @@ function initStoryPage() {
 
   window.addEventListener('keydown', (event) => {
     if (event.defaultPrevented || isTyping(event) || hasModifier(event)) return;
-    if (!isStageActive()) return;
+
+    if (event.key === 'Escape' && isFullscreenActive()) {
+      if (fallbackFullscreen) {
+        event.preventDefault();
+        sound.play('click');
+        void exitFullscreen();
+      }
+      return;
+    }
+
+    if (!isStageActive() && !isFullscreenActive()) return;
 
     const key = event.key.toLowerCase();
+
+    if (key === 'f') {
+      event.preventDefault();
+      toggleFullscreen();
+      return;
+    }
+
+    if (introPhase !== 'done') {
+      if (event.key === ' ' || event.key === 'Enter') {
+        if (event.target instanceof Element && event.target.closest('button, a, input, select, textarea, summary')) {
+          return;
+        }
+        event.preventDefault();
+        if (introPhase === 'waiting') startIntroBoot();
+      } else if (event.key === 'ArrowDown' || key === 's') {
+        if (introPhase === 'waiting') {
+          event.preventDefault();
+          startIntroBoot();
+        }
+      }
+      return;
+    }
+
     const playing = state.scene === 4 && game.phase === 'playing';
 
     if (playing) {
@@ -956,12 +1267,19 @@ function initStoryPage() {
   });
 
   // Initial sync (never play sound on load)
+  if (btnFullscreen) btnFullscreen.hidden = false;
+  syncFullscreenUi();
   renderGameHud();
   renderBanner(`catch ${game.target} toys! dodge chips!`, 'press v to play', true);
   updatePiecesHud();
   updateNavigationUi();
   updateControls();
-  showCaption(getCaptionForScene(state, 0), { instant: true });
+  showCaption(
+    introPhase !== 'done'
+      ? 'an old pink computer hums on a dark desk. insert the disk?'
+      : getCaptionForScene(state, 0),
+    { instant: true },
+  );
 }
 
 if (typeof document !== 'undefined') {

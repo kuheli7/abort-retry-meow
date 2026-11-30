@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="/assets/css/surprises.css">
   <script type="module" src="/assets/js/pages/story.js"></script>
   <script type="module" src="/assets/js/lib/surprises.js"></script>
+  <noscript><style>#story-intro { display: none !important; } .story-shell.is-intro .stage-bar { display: flex !important; }</style></noscript>
 </head>
 <body>
   <a class="skip" href="#story-stage">Skip to story</a>
@@ -38,19 +39,27 @@
   </header>
 
   <main id="main" class="screen story-screen" tabindex="-1">
-    <section class="story-shell" id="story-stage" aria-labelledby="story-title" tabindex="0">
+    <section class="story-shell is-intro" id="story-stage" aria-labelledby="story-title" tabindex="0">
       <header class="story-hud">
         <div class="hud-title-wrap">
           <h1 id="story-title">GLITCH.EXE · the way home</h1>
           <p class="hud-scene" id="hud-scene">01 / 06 · the desk, 3am</p>
         </div>
-        <div class="hud-pieces" id="hud-pieces" aria-label="Address pieces collected: 0 of 3">
-          <span class="hud-pieces-label">pieces <strong id="pieces-count">0</strong>/3</span>
-          <span class="hud-piece-slots" aria-hidden="true">
-            <img class="hud-piece" data-piece="0" src="/assets/img/stickers/piece-pink.webp" alt="" decoding="async">
-            <img class="hud-piece" data-piece="1" src="/assets/img/stickers/piece-lilac.webp" alt="" decoding="async">
-            <img class="hud-piece" data-piece="2" src="/assets/img/stickers/piece-cyan.webp" alt="" decoding="async">
-          </span>
+        <div class="hud-right">
+          <div class="hud-pieces" id="hud-pieces" aria-label="Address pieces collected: 0 of 3">
+            <span class="hud-pieces-label">pieces <strong id="pieces-count">0</strong>/3</span>
+            <span class="hud-piece-slots" aria-hidden="true">
+              <img class="hud-piece" data-piece="0" src="/assets/img/stickers/piece-pink.webp" alt="" decoding="async">
+              <img class="hud-piece" data-piece="1" src="/assets/img/stickers/piece-lilac.webp" alt="" decoding="async">
+              <img class="hud-piece" data-piece="2" src="/assets/img/stickers/piece-cyan.webp" alt="" decoding="async">
+            </span>
+          </div>
+          <button class="hud-fs-btn" id="btn-fullscreen" type="button" aria-pressed="false" aria-label="Enter full screen (F)" hidden>
+            <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+              <path fill="currentColor" d="M2 2h4v2H4v2H2zm8 0h4v4h-2V4h-2zM2 10h2v2h2v2H2zm10 0h2v4h-4v-2h2z"/>
+            </svg>
+            <span class="hud-fs-label">full screen</span>
+          </button>
         </div>
       </header>
 
@@ -227,6 +236,77 @@
             <img src="/assets/img/stickers/heart-full.webp" alt="" decoding="async">
           </span>
         </button>
+
+        <!-- First screen: insert disk into the old pink CRT computer -->
+        <div class="story-intro" id="story-intro" role="region" aria-label="Insert disk to boot Glitch's computer">
+          <div class="intro-camera" id="intro-camera">
+            <div class="intro-room-bg" aria-hidden="true">
+              <span class="intro-glow"></span>
+              <span class="intro-cables"></span>
+              <div class="intro-desk"></div>
+            </div>
+
+            <div class="intro-pc" id="intro-pc">
+              <div class="intro-monitor">
+                <div class="intro-bezel">
+                  <span class="intro-vents" aria-hidden="true"></span>
+                  <div class="intro-glass" id="intro-glass">
+                    <span class="intro-scanlines" aria-hidden="true"></span>
+                    <div class="intro-idle" id="intro-idle">
+                      <span class="intro-prompt-tag" aria-hidden="true">A:\&gt;</span>
+                      <span class="intro-insert-line" id="intro-insert-line">INSERT DISK<span class="intro-cursor" aria-hidden="true"></span></span>
+                    </div>
+                    <div class="intro-boot" id="intro-boot" hidden aria-live="off">
+                      <p class="intro-boot-line" data-boot-step="0" hidden>GLITCH OS v1.04</p>
+                      <p class="intro-boot-line" data-boot-step="1" hidden>loading world...</p>
+                      <p class="intro-boot-line is-cat" data-boot-step="2" hidden>1 cat found.<span class="intro-cursor" aria-hidden="true"></span></p>
+                    </div>
+                  </div>
+                  <div class="intro-bezel-foot" aria-hidden="true">
+                    <span class="intro-dots"><i></i><i></i><i></i></span>
+                    <span class="intro-badge">CRT-87</span>
+                    <span class="intro-led" id="intro-pwr-led"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="intro-chassis">
+                <div class="intro-drive-bay" aria-hidden="true">
+                  <span class="intro-drive-label">A:</span>
+                  <span class="intro-drive-slot" id="intro-drive-slot">
+                    <span class="intro-drive-flap"></span>
+                  </span>
+                  <span class="intro-drive-eject"></span>
+                  <span class="intro-drive-led" id="intro-drive-led"></span>
+                </div>
+                <div class="intro-chassis-vents" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <button
+              class="intro-floppy"
+              id="intro-floppy"
+              type="button"
+              aria-label="Insert Glitch OS floppy disk (Enter or Space)"
+            >
+              <img
+                class="st intro-floppy-img"
+                src="/assets/img/stickers/floppy-pink.webp"
+                alt=""
+                aria-hidden="true"
+                decoding="async"
+              >
+              <span class="intro-floppy-tag" aria-hidden="true">DISK A:</span>
+            </button>
+          </div>
+
+          <button class="intro-skip" id="intro-skip" type="button" aria-label="Skip intro animation">skip &gt;</button>
+
+          <div class="intro-actions" id="intro-actions">
+            <button class="intro-btn intro-btn-here" id="intro-play-here" type="button">play here</button>
+            <button class="intro-btn intro-btn-fs" id="intro-play-fs" type="button">play full screen</button>
+          </div>
+        </div>
       </div>
 
       <div class="stage-bar">
@@ -235,7 +315,7 @@
           <button class="ctrl-btn ctrl-use" id="btn-use" type="button" aria-label="Use in this scene">USE v</button>
           <button class="ctrl-btn" id="btn-next" type="button" aria-label="Walk forward" disabled>&gt;</button>
         </div>
-        <p class="key-hint" aria-hidden="true"><kbd>&lt;-</kbd> <kbd>-&gt;</kbd> walk &nbsp; <kbd>v</kbd> use</p>
+        <p class="key-hint" aria-hidden="true"><kbd>&lt;-</kbd> <kbd>-&gt;</kbd> walk &nbsp; <kbd>v</kbd> use &nbsp; <kbd>F</kbd> full screen</p>
       </div>
 
       <div class="caption-bar">
