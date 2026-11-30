@@ -560,15 +560,15 @@
 }
 
 .room-stage .crt-screen > * { flex-shrink: 0; }
-.room-stage .crt-screen .cmd { font-size: clamp(8px, 4.6cqw, 13px); }
-.room-stage .crt-screen .oops { margin: 0; font-size: clamp(9px, 5.6cqw, 16px); }
+.room-stage .crt-screen .cmd { font-size: clamp(10px, 4.6cqw, 13px); }
+.room-stage .crt-screen .oops { margin: 0; font-size: clamp(11px, 5.6cqw, 16px); }
 .room-stage .crt-screen .error-code { font-size: clamp(28px, 21cqw, 76px); text-shadow: 0.6cqw 0.6cqw 0 var(--fg-deep), 0 0 18px rgba(255, 126, 158, 0.5); }
 .room-stage.is-recovered .crt-screen .error-code { text-shadow: 0.6cqw 0.6cqw 0 #1d3246, 0 0 18px rgba(111, 232, 255, 0.48); }
-.room-stage .crt-screen .explain { margin: 0; font-size: clamp(10px, 5.4cqw, 16px); }
-.room-stage .crt-screen .crt-recovered { margin: 0; font-size: clamp(8px, 4.2cqw, 12px); }
-.room-stage .home-crt .eyebrow { font-size: clamp(8px, 4.6cqw, 13px); }
+.room-stage .crt-screen .explain { margin: 0; font-size: clamp(12px, 5.4cqw, 16px); }
+.room-stage .crt-screen .crt-recovered { margin: 0; font-size: clamp(10px, 4.2cqw, 12px); }
+.room-stage .home-crt .eyebrow { font-size: clamp(10px, 4.6cqw, 13px); }
 .room-stage .home-crt h1 { margin: 0; font-size: clamp(20px, 13cqw, 44px); }
-.room-stage .home-pitch { font-size: clamp(9px, 4.8cqw, 15px); }
+.room-stage .home-pitch { font-size: clamp(11px, 4.8cqw, 15px); }
 
 /* Glitch sits on the top edge of the monitor. */
 .cat {

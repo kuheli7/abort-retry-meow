@@ -84,7 +84,7 @@
 
 .peek-code {
   font-family: var(--chunky);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
   color: var(--hot);
   text-shadow: 2px 2px 0 var(--ink);
@@ -213,7 +213,7 @@
   background: var(--ink);
   color: var(--fg-dim);
   font-family: var(--chunky);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.25;
   box-shadow: 4px 4px 0 var(--ink);
 }
@@ -250,7 +250,7 @@
   background: #1a0a15;
   color: var(--fg);
   font-family: var(--chunky);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
   box-shadow: 4px 4px 0 var(--ink);
   cursor: pointer;
@@ -409,7 +409,7 @@
   background: #f4d7e3;
   color: var(--ink);
   font-family: var(--chunky);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.04em;
   text-shadow: none;
   box-shadow: 2px 2px 0 var(--ink);
@@ -848,14 +848,14 @@
 .address-card-3d .addr-tag {
   display: block;
   font-family: var(--chunky);
-  font-size: 7px;
+  font-size: 12px;
   color: var(--hot);
 }
 
 .address-card-3d strong {
   display: block;
   font-family: var(--chunky);
-  font-size: 10px;
+  font-size: 12px;
   white-space: nowrap;
 }
 
@@ -945,7 +945,7 @@
   background: var(--ink);
   color: var(--cyan);
   font-family: var(--chunky);
-  font-size: 9px;
+  font-size: 12px;
   text-decoration: none;
   white-space: nowrap;
   box-shadow: 3px 3px 0 var(--ink), var(--glow-cyan);
@@ -997,7 +997,7 @@
   position: relative;
   z-index: 1;
   font-family: var(--mono);
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.15;
   color: #50263a;
   text-align: center;
@@ -1057,7 +1057,7 @@
 .secret-note-mini {
   display: none;
   font-family: var(--chunky);
-  font-size: 8px;
+  font-size: 12px;
   color: var(--cyan);
 }
 
@@ -1177,7 +1177,7 @@
   background: #101321;
   color: var(--cyan);
   font-family: var(--chunky);
-  font-size: 10px;
+  font-size: 12px;
   text-decoration: none;
   box-shadow: 3px 3px 0 var(--ink);
 }
@@ -1210,7 +1210,7 @@
   background: var(--hot);
   color: var(--ink);
   font-family: var(--chunky);
-  font-size: 11px;
+  font-size: 12px;
   text-decoration: none;
   text-shadow: none;
   box-shadow: 4px 4px 0 var(--ink);
@@ -1350,7 +1350,7 @@
   background: var(--ink);
   color: var(--cyan);
   font-family: var(--chunky);
-  font-size: 10px;
+  font-size: 12px;
   box-shadow: 3px 3px 0 var(--ink);
   cursor: pointer;
 }
@@ -1501,7 +1501,7 @@
   background: #230f1c;
   color: var(--fg);
   font-family: var(--chunky);
-  font-size: 11px;
+  font-size: 12px;
   box-shadow: 3px 3px 0 var(--ink);
   cursor: pointer;
 }
@@ -1572,7 +1572,7 @@
 
 .empty-hooks {
   font-family: var(--chunky);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--fg-dim);
   opacity: 0.65;
 }
@@ -1652,7 +1652,7 @@
   background: var(--ink);
   color: #ffe8ef;
   font-family: var(--chunky);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-shadow: none;
   box-shadow: 2px 2px 0 var(--ink);
@@ -1812,7 +1812,7 @@
   }
 
   .drawer-drag-hint {
-    font-size: 11px;
+    font-size: 12px;
     max-width: 92%;
     overflow: hidden;
     text-overflow: ellipsis;

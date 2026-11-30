@@ -9,7 +9,7 @@
   margin: 0;
   color: var(--cyan);
   font-family: var(--chunky);
-  font-size: clamp(10px, 1.25vw, 13px);
+  font-size: clamp(12px, 1.25vw, 13px);
   letter-spacing: 0.14em;
 }
 
@@ -396,7 +396,7 @@
   background-color: var(--hot);
   color: var(--ink);
   font-family: var(--chunky);
-  font-size: 11px;
+  font-size: 12px;
   text-shadow: none;
 }
 
@@ -594,7 +594,7 @@ details li + li {
   border-bottom: 4px solid var(--ink);
   background-color: #210e1b;
   font-family: var(--chunky);
-  font-size: 11px;
+  font-size: 12px;
   box-shadow: 3px 3px 0 var(--ink);
 }
 
@@ -631,7 +631,7 @@ details li + li {
     min-width: 0;
     padding: 0.55rem 0.4rem;
     gap: 0.35rem;
-    font-size: 10.5px;
+    font-size: 12px;
   }
 
   .directory a::after {
@@ -875,7 +875,7 @@ details li + li {
   padding-bottom: 0.5rem;
   border-bottom: 2px dashed var(--fg-deep);
   font-family: var(--chunky);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--fg);
 }
 
@@ -966,7 +966,7 @@ details li + li {
   background: var(--cyan);
   color: var(--ink);
   font-family: var(--chunky);
-  font-size: 8px;
+  font-size: 12px;
   line-height: 1.1;
   text-shadow: none;
 }
@@ -1045,7 +1045,7 @@ details li + li {
   background-color: #101321;
   color: var(--cyan);
   font-family: var(--chunky);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.2;
   text-shadow: none;
   box-shadow: 4px 4px 0 var(--ink);
@@ -1150,7 +1150,7 @@ details li + li {
 
 .cubby-name {
   font-family: var(--chunky);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.25;
   color: var(--fg);
   text-shadow: 1px 1px 0 var(--ink);
@@ -1174,7 +1174,7 @@ details li + li {
   background: var(--ink);
   color: var(--fg-dim);
   font-family: var(--chunky);
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.2;
   opacity: 0.55;
 }
@@ -1265,7 +1265,7 @@ details li + li {
   background-color: #101321;
   color: var(--cyan);
   font-family: var(--chunky);
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.2;
   text-decoration: none;
   text-shadow: none;

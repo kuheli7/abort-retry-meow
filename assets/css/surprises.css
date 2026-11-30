@@ -206,7 +206,7 @@ textarea,
   background: var(--panel);
   color: var(--fg);
   font-family: var(--chunky);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.45;
   text-shadow: none;
   box-shadow: 4px 4px 0 var(--ink), var(--glow-cyan);
@@ -389,12 +389,12 @@ textarea,
   }
 
   .surprise-toast {
-    font-size: 10px;
+    font-size: 12px;
     padding: 0.5rem 0.65rem;
   }
 
   .saver-banner {
-    font-size: 11px;
+    font-size: 12px;
     padding: 0.5rem 0.75rem;
   }
 

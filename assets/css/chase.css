@@ -88,7 +88,7 @@
   background: var(--ink);
   color: var(--fg);
   box-shadow: 2px 2px 0 var(--fg-deep);
-  font-size: clamp(11px, 1.05vw, 14px);
+  font-size: clamp(12px, 1.05vw, 14px);
   line-height: 1.2;
   white-space: nowrap;
 }
