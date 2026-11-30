@@ -1,13 +1,13 @@
 # Disk 404 · Abort, Retry, Meow
 
-Glitch fell asleep on a floppy disk. Open a missing address to wake the cat and recover its pieces. Made for the Old Computer world of the [haX.baby 404 Hackathon](https://hax.baby/hack404/problem).
+Glitch fell asleep on a floppy disk. Open a missing address to wake the cat and recover its pieces. He eats missing pages. Each one tastes of something different. Made for the Old Computer world of the [haX.baby 404 Hackathon](https://hax.baby/hack404/problem).
 
 - Live site: [abort-retry-meow.vercel.app](https://abort-retry-meow.vercel.app)
 - Repository: [kuheli7/abort-retry-meow](https://github.com/kuheli7/abort-retry-meow)
 
 ## Try this first (about a minute)
 
-1. Open [/ghost](https://abort-retry-meow.vercel.app/ghost). It is a real 404. Press **R** and it guesses where you meant to go, or **P** to pet Glitch.
+1. Open [/ghost](https://abort-retry-meow.vercel.app/ghost). It is a real 404. Wait five seconds: Glitch eats the address and says what it tasted like. Press **R** and it guesses where you meant to go, or **P** to pet Glitch.
 2. [/story/](https://abort-retry-meow.vercel.app/story/): walk Glitch home with ← →, and ↓ to use things.
 3. [/pet/](https://abort-retry-meow.vercel.app/pet/): kick the yarn (**B**), then click high up on the wall.
 4. On [Home](https://abort-retry-meow.vercel.app/), wave the mouse around the room: Glitch comes down to catch it (he can't). Then touch the **500** in the error museum and open the desk drawer.

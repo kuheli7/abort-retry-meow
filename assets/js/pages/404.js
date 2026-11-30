@@ -127,8 +127,103 @@ $('#crt-meow').addEventListener('click', () => petButton.click());
     await wait(250);
     await type(final, 55);
     prompt.classList.add('is-called');
+    setTimeout(eatPath, 600);
   })();
 })();
+
+// Glitch ate the missing page. Every address has its own taste: same path, same taste.
+const TASTES = ['warm static', 'a 1998 modem', 'cold floppy', 'beige', 'a sneeze in Comic Sans', 'unplugged cable', 'sticky keyboard', 'rain on a fax', 'Tuesday', 'dial tone', 'screensaver', 'printer smell', 'a dusty fan', 'blue screen', 'old mouse ball', 'a missing semicolon'];
+const taste = (() => {
+  let h = 2166136261;
+  for (const ch of path.toLowerCase()) h = Math.imul(h ^ ch.codePointAt(0), 16777619) >>> 0;
+  return TASTES[h % TASTES.length];
+})();
+const ateLine = `${displayPath(path, 16)}? ate it. tasted like ${taste}.`;
+let eating = false;
+let ateOnce = false;
+
+function eatPath() {
+  if (eating || crashed || chasing) return;
+  const code = $('.crt-screen [data-path]');
+  const sprite = $('#sprite');
+  const text = code?.firstChild;
+  const tell = () => {
+    if (!crashed && !chasing) say(ateLine);
+    if (!ateOnce) announce(`Glitch ate ${displayPath(path, 40)}. It tasted like ${taste}.`);
+    ateOnce = true;
+  };
+  if (!code || !sprite || !text || text.nodeType !== 3 || reducedMotion() || !document.body.animate) return tell();
+  eating = true;
+  code.classList.remove('is-eaten');
+  const style = getComputedStyle(code);
+  const box = sprite.getBoundingClientRect();
+  const mouthX = box.left + box.width * 0.5 + scrollX;
+  const mouthY = box.top + box.height * 0.52 + scrollY;
+  const layer = el('div', { class: 'eat-layer', 'aria-hidden': 'true' });
+  const range = document.createRange();
+  const letters = [];
+  let offset = 0;
+  for (const ch of text.data) {
+    if (ch.trim()) {
+      range.setStart(text, offset);
+      range.setEnd(text, offset + ch.length);
+      const r = range.getBoundingClientRect();
+      if (r.width) {
+        const node = el('span', { class: 'eat-letter', text: ch });
+        Object.assign(node.style, {
+          left: `${r.left + scrollX}px`, top: `${r.top + scrollY}px`, height: `${r.height}px`, lineHeight: `${r.height}px`,
+          fontFamily: style.fontFamily, fontSize: style.fontSize, fontWeight: style.fontWeight,
+          letterSpacing: style.letterSpacing, color: style.color, textShadow: style.textShadow,
+        });
+        layer.append(node);
+        letters.push({ node, x: r.left + scrollX + r.width / 2, y: r.top + scrollY + r.height / 2 });
+      }
+    }
+    offset += ch.length;
+  }
+  if (!letters.length) {
+    eating = false;
+    return tell();
+  }
+  document.body.append(layer);
+  code.classList.add('is-eaten');
+  let left = letters.length;
+  let over = false;
+  const finish = () => {
+    if (over) return;
+    over = true;
+    layer.remove();
+    eating = false;
+    if (!crashed && !chasing && !hearts.full) cat.setMood('happy', 1200);
+    tell();
+  };
+  const gap = Math.max(45, Math.min(120, 1700 / letters.length));
+  letters.forEach((item, n) => {
+    const dx = Math.round(mouthX - item.x);
+    const dy = Math.round(mouthY - item.y);
+    const side = n % 2 ? 1 : -1;
+    const anim = item.node.animate([
+      { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+      { transform: `translate(${Math.round(dx * 0.3 + side * 14)}px, ${Math.round(dy * 0.5)}px) scale(1.2) rotate(${side * 14}deg)`, opacity: 1, offset: 0.45 },
+      { transform: `translate(${dx}px, ${dy}px) scale(0.2) rotate(0deg)`, opacity: 0 },
+    ], { duration: 760, delay: 350 + n * gap, easing: 'steps(8, end)', fill: 'both' });
+    anim.onfinish = () => {
+      item.node.remove();
+      if (n % 2 === 0 || left === 1) sound.play('key');
+      figure.classList.remove('is-nom');
+      void figure.offsetWidth;
+      figure.classList.add('is-nom');
+      left -= 1;
+      if (!left) finish();
+    };
+  });
+  // In case a hidden tab never finishes the animations.
+  setTimeout(finish, 350 + letters.length * gap + 2500);
+}
+
+// Click the eaten address to watch him do it again.
+$('.crt-screen .explain')?.addEventListener('click', () => eatPath());
+if (matchMedia('(prefers-reduced-motion: reduce)').matches || !$('#crt-typed')) setTimeout(eatPath, 1500);
 
 function crash() {
   crashed = true;

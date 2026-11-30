@@ -1,0 +1,39 @@
+/* 404: Glitch eats the missing address (404.js eatPath). */
+.eat-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 205;
+  pointer-events: none;
+}
+
+.eat-letter {
+  position: absolute;
+  white-space: pre;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* What is left of the address: crumbs. */
+.crt-screen [data-path].is-eaten {
+  color: transparent;
+  text-shadow: none;
+  text-decoration: underline dotted 2px;
+  text-decoration-color: var(--fg-dim);
+  text-underline-offset: 3px;
+}
+
+.cat.is-nom .cat-btn {
+  animation: weird404-nom 0.18s steps(2, end);
+}
+
+@keyframes weird404-nom {
+  50% { scale: 1.06 0.94; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eat-layer { display: none; }
+  .cat.is-nom .cat-btn { animation: none; }
+}

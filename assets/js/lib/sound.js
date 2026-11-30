@@ -195,6 +195,8 @@ export const sound = {
 
   play(name) {
     if (readMuted()) return false;
+    // Browsers block audio until the visitor has clicked or pressed a key: stay quiet until then.
+    if (typeof navigator !== 'undefined' && navigator.userActivation && !navigator.userActivation.hasBeenActive) return false;
     const fx = EFFECTS[name];
     if (!fx) return false;
     const audio = getContext();
