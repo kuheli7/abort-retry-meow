@@ -1739,7 +1739,8 @@
 
 /* The painted sign frame hangs over the gap; the live "404" glows inside it. */
 .scene-4 .s4-sign {
-  top: 22%;
+  left: 61%;
+  top: 20%;
   transform: translate(-50%, -50%);
   padding: 0;
   border: 0;
@@ -1751,13 +1752,15 @@
 }
 
 .scene-4 .bridge-gap {
-  left: 38%;
-  right: 30%;
-  bottom: 22%;
-  height: 16%;
+  left: 47%;
+  right: 29%;
+  bottom: 9%;
+  height: 12%;
 }
 
-.glitch-actor[data-scene="3"] { bottom: 26%; }
+.glitch-actor[data-scene="3"] { bottom: 20%; }
+.glitch-actor[data-scene="3"].is-bridge-crossed { left: 84%; bottom: 20%; }
+.glitch-actor[data-scene="4"] { bottom: 20%; }
 
 .scene-6 .s6-backdrop,
 .scene-6 .s6-floor {
@@ -1776,7 +1779,7 @@
 
 /* Toy room: the painted floor is the ground the catcher slides on. */
 .scene-5 .s5-floor { display: none; }
-.scene-5 .game-arena { bottom: 16%; }
+.scene-5 .game-arena { bottom: 19%; }
 
 /* The desk at 3am: the painted room replaces the drawn wall and desk. */
 .scene-1 .s1-wall,
