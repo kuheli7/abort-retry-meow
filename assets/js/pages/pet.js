@@ -1,0 +1,906 @@
+// PET.EXE - play with Glitch: interactive cozy pixel playroom.
+
+import { $, $$, el, announce, reducedMotion, isTyping, hasModifier } from '../lib/dom.js';
+import { sound, mountSoundToggle } from '../lib/sound.js';
+
+export const TRICK_IDS = ['jump', 'spin', 'nap', 'zoomies', 'fetch', 'boo'];
+export const BASKET_X = 82;
+export const TOY_MOUSE_X = 24;
+export const WALK_FAR_THRESHOLD = 22;
+export const IDLE_DELAY_MS = 8000;
+export const IDLE_REPEAT_MS = 12000;
+export const SLEEP_DELAY_MS = 40000;
+export const PET_NAP_STREAK = 5;
+export const PET_NAP_MS = 4500;
+export const PET_STREAK_WINDOW_MS = 8000;
+
+const PLAY_STRIPS = [
+  'sit',
+  'walk',
+  'run',
+  'start',
+  'stop',
+  'jump',
+  'land',
+  'spin',
+  'surprise',
+  'sleep',
+];
+
+const LINES = {
+  greet: 'hi! wanna play?',
+  pet: [
+    'purr.exe running',
+    "i'm a good cat",
+    'more pets please',
+    'cozy black hoodie',
+    'happy cat noises',
+  ],
+  petNap: 'purred right to sleep',
+  walk: [
+    'on my way!',
+    'new spot, cozy spot',
+    'tap tap tap',
+    'good floor right here',
+  ],
+  jump: [
+    'that was a 404 jump',
+    'cleared the gap!',
+    'boing!',
+  ],
+  spin: [
+    '360 pixel spin!',
+    'dizzy little cat',
+    'round and round',
+  ],
+  nap: 'zzz',
+  zoomies: [
+    'nyoooom!',
+    '3am hallway energy',
+    'too fast to buffer',
+  ],
+  zoomiesStill: 'tiny indoor zoomies!',
+  fetch: [
+    'got the yarn!',
+    'again!',
+    'best fetch ever',
+  ],
+  boo: [
+    'hehe. got me!',
+    '404: bravery not found',
+    'eep! ...hehehe',
+  ],
+  mouse: [
+    'squeak! caught it',
+    'tiny mouse down',
+  ],
+  yarn: [
+    'tangled on purpose',
+    'got the yarn!',
+  ],
+  idle: [
+    'just checking pixels',
+    'sniffing the floor',
+    'listening to the fans',
+  ],
+  sleep: 'zzz',
+};
+
+export function createPetState() {
+  return {
+    x: 50,
+    facing: 1,
+    mode: 'sit',
+    seenTricks: new Set(),
+    petStreak: 0,
+    lastPetAt: 0,
+    actionId: 0,
+  };
+}
+
+export function getWalkMode(distance) {
+  return Math.abs(distance) >= WALK_FAR_THRESHOLD ? 'run' : 'walk';
+}
+
+export function markTrickSeen(state, trickId) {
+  if (!TRICK_IDS.includes(trickId)) {
+    return { added: false, count: state.seenTricks.size, master: state.seenTricks.size >= TRICK_IDS.length };
+  }
+  const before = state.seenTricks.size;
+  state.seenTricks.add(trickId);
+  const count = state.seenTricks.size;
+  return {
+    added: count > before,
+    count,
+    master: count >= TRICK_IDS.length,
+  };
+}
+
+export function clampX(x, min = 11, max = 89) {
+  return Math.max(min, Math.min(max, x));
+}
+
+export function pickFetchSpot(currentX, min = 14, max = 68, rand = Math.random) {
+  let candidate = min + rand() * (max - min);
+  for (let i = 0; i < 6; i += 1) {
+    if (Math.abs(candidate - currentX) >= 14) break;
+    candidate = min + rand() * (max - min);
+  }
+  return clampX(candidate, min, max);
+}
+
+function pickLine(pool, lastLine) {
+  if (!Array.isArray(pool)) return pool;
+  if (pool.length <= 1) return pool[0] || '';
+  const filtered = pool.filter((item) => item !== lastLine);
+  const list = filtered.length ? filtered : pool;
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+function preloadPlaySprites() {
+  const load = () => {
+    for (const name of PLAY_STRIPS) {
+      new Image().src = `/assets/img/play/${name}.webp`;
+    }
+  };
+  if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 1500 });
+  else setTimeout(load, 350);
+}
+
+function initPetPage() {
+  const stage = $('#play-stage');
+  const floorArea = $('#floor-area');
+  const floorPin = $('#floor-pin');
+  const rig = $('#glitch-rig');
+  const actor = $('#glitch-actor');
+  const bubble = $('#glitch-bubble');
+  const bubbleText = $('#bubble-text');
+  const zzzEl = $('#glitch-zzz');
+  const heartsLayer = $('#glitch-hearts');
+  const toyMouseBtn = $('#toy-mouse');
+  const toyYarnBtn = $('#toy-yarn');
+  const yarnTossEl = $('#yarn-toss');
+  const tricksCounter = $('#tricks-counter');
+  const trickButtons = $$('.trick-btn');
+
+  if (!stage || !actor || !rig) return;
+
+  mountSoundToggle($('#sound-slot'));
+  preloadPlaySprites();
+
+  const state = createPetState();
+  const activeTimers = new Set();
+  const heartTimers = new Set();
+  const toyTimers = new WeakMap();
+  let activeRaf = 0;
+  let heldDir = 0;
+  let heldWalkRaf = 0;
+  let lastLine = '';
+  let bubbleTimer = 0;
+  let pinTimer = 0;
+  let idleTimer = 0;
+  let sleepTimer = 0;
+  let idleStep = 0;
+
+  function getStageBounds() {
+    const stageW = stage.clientWidth || 800;
+    const catW = actor.offsetWidth || 160;
+    const halfPct = (catW / stageW) * 50;
+    const pad = Math.min(26, Math.max(10, Math.ceil(halfPct + 1.5)));
+    return { min: pad, max: 100 - pad };
+  }
+
+  function renderPosition() {
+    const bounds = getStageBounds();
+    state.x = clampX(state.x, bounds.min, bounds.max);
+    rig.style.setProperty('--x', `${state.x.toFixed(2)}%`);
+    rig.style.setProperty('--facing', String(state.facing));
+    rig.classList.toggle('is-edge-left', state.x < 24);
+    rig.classList.toggle('is-edge-right', state.x > 76);
+  }
+
+  function setPose(pose, { restart = false } = {}) {
+    state.mode = pose;
+    if (restart || actor.dataset.pose === pose) {
+      actor.dataset.pose = '';
+      void actor.offsetWidth;
+    }
+    actor.dataset.pose = pose;
+  }
+
+  function say(text, holdMs = 3600) {
+    clearTimeout(bubbleTimer);
+    if (!text) {
+      bubble.hidden = true;
+      return;
+    }
+    lastLine = text;
+    bubbleText.textContent = text;
+    bubble.hidden = false;
+    if (holdMs > 0) {
+      bubbleTimer = setTimeout(() => {
+        if (state.mode !== 'sleep') bubble.hidden = true;
+      }, holdMs);
+    }
+  }
+
+  function clearYarnVisual() {
+    yarnTossEl.hidden = true;
+    yarnTossEl.style.left = `${BASKET_X}%`;
+    yarnTossEl.style.transform = 'translate(-50%, 0)';
+    toyYarnBtn.classList.remove('is-fetched');
+  }
+
+  function setActiveTrickButton(trickId = null) {
+    for (const btn of trickButtons) {
+      btn.classList.toggle('is-active', btn.dataset.trick === trickId);
+    }
+  }
+
+  function cancelAction({ resetPetStreak = false } = {}) {
+    state.actionId += 1;
+    for (const timer of activeTimers) clearTimeout(timer);
+    activeTimers.clear();
+    if (activeRaf) {
+      cancelAnimationFrame(activeRaf);
+      activeRaf = 0;
+    }
+    if (heldWalkRaf) {
+      cancelAnimationFrame(heldWalkRaf);
+      heldWalkRaf = 0;
+    }
+    heldDir = 0;
+    actor.style.setProperty('--jump-y', '0px');
+    zzzEl.hidden = true;
+    clearYarnVisual();
+    setActiveTrickButton(null);
+    if (resetPetStreak) state.petStreak = 0;
+    return state.actionId;
+  }
+
+  function wait(ms, token) {
+    return new Promise((resolve) => {
+      const timer = setTimeout(() => {
+        activeTimers.delete(timer);
+        resolve(token === state.actionId);
+      }, ms);
+      activeTimers.add(timer);
+    });
+  }
+
+  function animateFrames(durationMs, token, onFrame) {
+    return new Promise((resolve) => {
+      const start = performance.now();
+      const step = (now) => {
+        if (token !== state.actionId) {
+          activeRaf = 0;
+          resolve(false);
+          return;
+        }
+        const progress = Math.min(1, (now - start) / durationMs);
+        onFrame(progress);
+        if (progress >= 1) {
+          activeRaf = 0;
+          resolve(true);
+          return;
+        }
+        activeRaf = requestAnimationFrame(step);
+      };
+      activeRaf = requestAnimationFrame(step);
+    });
+  }
+
+  function moveHorizontal(targetX, pose, speedPctPerSec, token, { stepSound = false } = {}) {
+    return new Promise((resolve) => {
+      const bounds = getStageBounds();
+      const dest = clampX(targetX, bounds.min, bounds.max);
+      if (Math.abs(dest - state.x) < 0.5) {
+        state.x = dest;
+        renderPosition();
+        resolve(token === state.actionId);
+        return;
+      }
+
+      state.facing = dest >= state.x ? 1 : -1;
+      renderPosition();
+      setPose(pose);
+
+      let lastNow = performance.now();
+      let nextStepAt = stepSound ? lastNow + 60 : Infinity;
+      const stepEvery = pose === 'run' ? 165 : 260;
+
+      const tick = (now) => {
+        if (token !== state.actionId) {
+          activeRaf = 0;
+          resolve(false);
+          return;
+        }
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
+        lastNow = now;
+
+        const diff = dest - state.x;
+        const stepDist = speedPctPerSec * dt;
+        if (Math.abs(diff) <= stepDist) {
+          state.x = dest;
+          renderPosition();
+          activeRaf = 0;
+          resolve(true);
+          return;
+        }
+
+        state.x += Math.sign(diff) * stepDist;
+        renderPosition();
+
+        if (stepSound && now >= nextStepAt) {
+          sound.play('step');
+          nextStepAt = now + stepEvery;
+        }
+
+        activeRaf = requestAnimationFrame(tick);
+      };
+
+      activeRaf = requestAnimationFrame(tick);
+    });
+  }
+
+  async function goToSpot(targetX, token, { alwaysRun = false, stopAnim = true, stepSound = true } = {}) {
+    const bounds = getStageBounds();
+    const dest = clampX(targetX, bounds.min, bounds.max);
+    const dist = Math.abs(dest - state.x);
+    if (dest !== state.x) {
+      state.facing = dest >= state.x ? 1 : -1;
+      renderPosition();
+    }
+    if (dist < 1.5) return true;
+
+    if (reducedMotion()) {
+      state.x = dest;
+      renderPosition();
+      if (stepSound) sound.play('step');
+      return true;
+    }
+
+    const mode = alwaysRun ? 'run' : getWalkMode(dist);
+    setPose('start', { restart: true });
+    if (!(await wait(240, token))) return false;
+
+    const speed = mode === 'run' ? 46 : 22;
+    if (!(await moveHorizontal(dest, mode, speed, token, { stepSound }))) return false;
+
+    if (stopAnim) {
+      setPose('stop', { restart: true });
+      if (!(await wait(260, token))) return false;
+    }
+
+    return token === state.actionId;
+  }
+
+  async function playHopJump(token, { heightRatio = 0.11, durationMs = 460 } = {}) {
+    setPose('jump', { restart: true });
+    if (reducedMotion()) {
+      return wait(320, token);
+    }
+    const peakPx = Math.max(22, Math.round((stage.clientHeight || 360) * heightRatio));
+    const ok = await animateFrames(durationMs, token, (t) => {
+      const y = Math.sin(t * Math.PI) * peakPx;
+      actor.style.setProperty('--jump-y', `${y.toFixed(1)}px`);
+    });
+    actor.style.setProperty('--jump-y', '0px');
+    return ok;
+  }
+
+  function spawnPetHearts() {
+    const still = reducedMotion();
+    const count = 1 + Math.floor(Math.random() * 3);
+    while (heartsLayer.childElementCount > 6) {
+      heartsLayer.firstElementChild?.remove();
+    }
+    for (let i = 0; i < count; i += 1) {
+      const heart = el('img', {
+        class: 'pet-heart-pop',
+        src: '/assets/img/stickers/heart-full.webp',
+        alt: '',
+        'aria-hidden': 'true',
+        decoding: 'async',
+      });
+      const offsetPct = 50 + (i - (count - 1) / 2) * 26 + (still ? 0 : (Math.random() * 10 - 5));
+      heart.style.left = `${offsetPct}%`;
+      heart.style.bottom = still ? `${10 + i * 10}px` : '0px';
+      if (!still) {
+        heart.style.animationDelay = `${i * 90}ms`;
+      }
+      heartsLayer.append(heart);
+      const timer = setTimeout(() => {
+        heartTimers.delete(timer);
+        heart.remove();
+      }, 950 + i * 90);
+      heartTimers.add(timer);
+    }
+  }
+
+  function showFloorPin(xPct) {
+    if (reducedMotion()) return;
+    clearTimeout(pinTimer);
+    floorPin.style.left = `${xPct.toFixed(2)}%`;
+    floorPin.hidden = false;
+    floorPin.style.animation = 'none';
+    void floorPin.offsetWidth;
+    floorPin.style.animation = '';
+    pinTimer = setTimeout(() => {
+      floorPin.hidden = true;
+    }, 460);
+  }
+
+  function pulseToy(toyBtn) {
+    if (reducedMotion()) return;
+    clearTimeout(toyTimers.get(toyBtn));
+    toyBtn.classList.remove('is-pounced');
+    void toyBtn.offsetWidth;
+    toyBtn.classList.add('is-pounced');
+    toyTimers.set(
+      toyBtn,
+      setTimeout(() => toyBtn.classList.remove('is-pounced'), 380),
+    );
+  }
+
+  /* ---------- Idle (8s) & Auto-sleep (40s) ---------- */
+
+  function clearIdleTimers() {
+    clearTimeout(idleTimer);
+    clearTimeout(sleepTimer);
+  }
+
+  function scheduleNextIdle(delayMs) {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => {
+      runIdleThing();
+    }, delayMs);
+  }
+
+  function bumpUserActivity() {
+    clearIdleTimers();
+    scheduleNextIdle(IDLE_DELAY_MS);
+    sleepTimer = setTimeout(() => {
+      triggerAutoSleep();
+    }, SLEEP_DELAY_MS);
+  }
+
+  async function runIdleThing() {
+    if (state.mode === 'sleep') return;
+    if (state.mode !== 'sit' || heldDir !== 0 || activeRaf) {
+      scheduleNextIdle(IDLE_REPEAT_MS);
+      return;
+    }
+    const token = cancelAction({ resetPetStreak: false });
+    const line = pickLine(LINES.idle, lastLine);
+
+    if (reducedMotion()) {
+      state.facing = state.facing === 1 ? -1 : 1;
+      renderPosition();
+      say(line, 2600);
+      scheduleNextIdle(IDLE_REPEAT_MS);
+      return;
+    }
+
+    const doSpin = idleStep % 2 === 0;
+    idleStep += 1;
+
+    if (doSpin) {
+      say(line, 2400);
+      setPose('spin', { restart: true });
+      if (!(await wait(720, token))) return;
+      setPose('sit');
+    } else {
+      const bounds = getStageBounds();
+      const stepDelta = (Math.random() < 0.5 ? -1 : 1) * (9 + Math.random() * 6);
+      const target = clampX(
+        state.x + stepDelta < bounds.min || state.x + stepDelta > bounds.max
+          ? state.x - stepDelta
+          : state.x + stepDelta,
+        bounds.min,
+        bounds.max,
+      );
+      say(line, 2400);
+      if (!(await moveHorizontal(target, 'walk', 18, token, { stepSound: false }))) return;
+      setPose('sit');
+    }
+
+    if (token === state.actionId) {
+      scheduleNextIdle(IDLE_REPEAT_MS);
+    }
+  }
+
+  function triggerAutoSleep() {
+    clearTimeout(idleTimer);
+    if (state.mode === 'sleep') return;
+    cancelAction({ resetPetStreak: true });
+    setPose('sleep');
+    zzzEl.hidden = false;
+    say(LINES.sleep, 0);
+    announce('Glitch fell asleep.');
+  }
+
+  /* ---------- Trick counter & triggers ---------- */
+
+  function updateTricksCounter(trickId) {
+    const res = markTrickSeen(state, trickId);
+    const btn = trickButtons.find((item) => item.dataset.trick === trickId);
+    if (btn) btn.classList.add('is-seen');
+
+    if (res.master) {
+      tricksCounter.textContent = 'trick master';
+      tricksCounter.classList.add('has-any', 'is-master');
+    } else {
+      tricksCounter.textContent = `tricks seen ${res.count}/${TRICK_IDS.length}`;
+      tricksCounter.classList.toggle('has-any', res.count > 0);
+    }
+    return res;
+  }
+
+  async function runTrick(trickId) {
+    if (!TRICK_IDS.includes(trickId)) return;
+    bumpUserActivity();
+    const token = cancelAction({ resetPetStreak: true });
+    setActiveTrickButton(trickId);
+
+    const progress = updateTricksCounter(trickId);
+    const masterSuffix = progress.added && progress.master ? ' Trick master! All 6 tricks seen.' : '';
+    if (progress.added && progress.master) {
+      const winTimer = setTimeout(() => {
+        activeTimers.delete(winTimer);
+        sound.play('win');
+      }, 280);
+      activeTimers.add(winTimer);
+    }
+
+    if (trickId === 'jump') {
+      sound.play('heart');
+      const line = pickLine(LINES.jump, lastLine);
+      say(line);
+      announce(`Glitch jumps and lands. ${line}${masterSuffix}`);
+      if (!(await playHopJump(token))) return;
+      setPose('land', { restart: true });
+      if (!(await wait(280, token))) return;
+      setPose('sit');
+      setActiveTrickButton(null);
+      return;
+    }
+
+    if (trickId === 'spin') {
+      sound.play('whoosh');
+      const line = pickLine(LINES.spin, lastLine);
+      say(line);
+      announce(`Glitch spins around. ${line}${masterSuffix}`);
+      setPose('spin', { restart: true });
+      if (!(await wait(reducedMotion() ? 360 : 720, token))) return;
+      setPose('sit');
+      setActiveTrickButton(null);
+      return;
+    }
+
+    if (trickId === 'nap') {
+      sound.play('purr');
+      setPose('sleep');
+      zzzEl.hidden = false;
+      say(LINES.nap, 0);
+      announce(`Glitch curls up for a nap.${masterSuffix}`);
+      return;
+    }
+
+    if (trickId === 'zoomies') {
+      sound.play('whoosh');
+      if (reducedMotion()) {
+        const line = LINES.zoomiesStill;
+        say(line);
+        announce(`Glitch does tiny indoor zoomies. ${line}${masterSuffix}`);
+        setPose('jump', { restart: true });
+        if (!(await wait(320, token))) return;
+        setPose('sit');
+        setActiveTrickButton(null);
+        return;
+      }
+
+      const bounds = getStageBounds();
+      const origin = state.x;
+      const firstSide = origin < 50 ? bounds.max : bounds.min;
+      const secondSide = firstSide === bounds.max ? bounds.min : bounds.max;
+      const line = pickLine(LINES.zoomies, lastLine);
+      say(line, 3200);
+      announce(`Glitch gets the zoomies! ${line}${masterSuffix}`);
+
+      if (!(await goToSpot(firstSide, token, { alwaysRun: true, stopAnim: false, stepSound: true }))) return;
+      sound.play('catch');
+      if (!(await goToSpot(secondSide, token, { alwaysRun: true, stopAnim: false, stepSound: true }))) return;
+      sound.play('whoosh');
+      if (!(await goToSpot(origin, token, { alwaysRun: true, stopAnim: true, stepSound: true }))) return;
+      setPose('sit');
+      setActiveTrickButton(null);
+      return;
+    }
+
+    if (trickId === 'fetch') {
+      const bounds = getStageBounds();
+      const landX = pickFetchSpot(state.x, Math.max(14, bounds.min + 2), Math.min(68, bounds.max - 12));
+      const line = pickLine(LINES.fetch, lastLine);
+
+      sound.play('whoosh');
+      toyYarnBtn.classList.add('is-fetched');
+      yarnTossEl.hidden = false;
+      announce(`Yarn tossed! Glitch fetches the yarn ball.${masterSuffix}`);
+
+      if (reducedMotion()) {
+        yarnTossEl.style.left = `${landX.toFixed(2)}%`;
+        yarnTossEl.style.transform = 'translate(-50%, 0)';
+        state.facing = landX >= state.x ? 1 : -1;
+        state.x = clampX(landX + (state.x < landX ? -3 : 3), bounds.min, bounds.max);
+        renderPosition();
+        if (!(await wait(160, token))) return;
+        sound.play('catch');
+        setPose('jump', { restart: true });
+        say(line);
+        if (!(await wait(320, token))) return;
+        clearYarnVisual();
+        setPose('sit');
+        setActiveTrickButton(null);
+        return;
+      }
+
+      const peakPx = Math.max(40, Math.round((stage.clientHeight || 360) * 0.28));
+      const tossed = await animateFrames(460, token, (t) => {
+        const ease = 1 - (1 - t) * (1 - t);
+        const curX = BASKET_X + (landX - BASKET_X) * ease;
+        const arcY = 4 * peakPx * t * (1 - t);
+        yarnTossEl.style.left = `${curX.toFixed(2)}%`;
+        yarnTossEl.style.transform = `translate(-50%, ${(-arcY).toFixed(1)}px)`;
+      });
+      if (!tossed) return;
+
+      const pounceX = clampX(landX + (state.x < landX ? -3.5 : 3.5), bounds.min, bounds.max);
+      if (!(await goToSpot(pounceX, token, { alwaysRun: true, stopAnim: false, stepSound: true }))) return;
+
+      state.facing = landX >= state.x ? 1 : -1;
+      renderPosition();
+      sound.play('catch');
+      say(line);
+      if (!(await playHopJump(token, { heightRatio: 0.1, durationMs: 420 }))) return;
+      clearYarnVisual();
+      pulseToy(toyYarnBtn);
+
+      setPose('land', { restart: true });
+      if (!(await wait(260, token))) return;
+      setPose('sit');
+      setActiveTrickButton(null);
+      return;
+    }
+
+    if (trickId === 'boo') {
+      sound.play('error');
+      setPose('surprise', { restart: true });
+      say('!', 1200);
+      if (!(await wait(reducedMotion() ? 380 : 640, token))) return;
+      setPose('sit');
+      const giggle = pickLine(LINES.boo, lastLine);
+      say(giggle);
+      announce(`Boo! Glitch is startled, then giggles: ${giggle}${masterSuffix}`);
+      setActiveTrickButton(null);
+    }
+  }
+
+  /* ---------- Floor, toy & pet actions ---------- */
+
+  async function handleFloorClick(event) {
+    const rect = stage.getBoundingClientRect();
+    if (!rect.width) return;
+    const rawPct = ((event.clientX - rect.left) / rect.width) * 100;
+    const bounds = getStageBounds();
+    const targetX = clampX(rawPct, bounds.min, bounds.max);
+
+    stage.focus({ preventScroll: true });
+    bumpUserActivity();
+    const token = cancelAction({ resetPetStreak: true });
+    showFloorPin(targetX);
+
+    const dist = Math.abs(targetX - state.x);
+    if (dist < 1.5) {
+      sound.play('click');
+      setPose('sit');
+      say('right here!');
+      announce('Glitch is already there.');
+      return;
+    }
+
+    const mode = getWalkMode(dist);
+    const line = pickLine(LINES.walk, lastLine);
+    say(line);
+    announce(`Glitch ${mode === 'run' ? 'runs' : 'walks'} across the floor.`);
+
+    if (!(await goToSpot(targetX, token, { alwaysRun: false, stopAnim: true, stepSound: true }))) return;
+    setPose('sit');
+  }
+
+  async function handleToyClick(kind, toyBtn) {
+    bumpUserActivity();
+    const token = cancelAction({ resetPetStreak: true });
+    const toyX = kind === 'mouse' ? TOY_MOUSE_X : BASKET_X;
+    const bounds = getStageBounds();
+    const pounceX = clampX(toyX + (state.x < toyX ? -5.5 : 5.5), bounds.min, bounds.max);
+    const line = pickLine(kind === 'mouse' ? LINES.mouse : LINES.yarn, lastLine);
+
+    if (reducedMotion()) {
+      state.facing = toyX >= state.x ? 1 : -1;
+      state.x = pounceX;
+      renderPosition();
+      sound.play('catch');
+      setPose('jump', { restart: true });
+      say(line);
+      announce(`Glitch pounces on the ${kind === 'mouse' ? 'toy mouse' : 'yarn ball'}. ${line}`);
+      if (!(await wait(320, token))) return;
+      setPose('sit');
+      return;
+    }
+
+    announce(`Glitch runs to the ${kind === 'mouse' ? 'toy mouse' : 'yarn ball'}.`);
+    if (Math.abs(pounceX - state.x) >= 4) {
+      if (!(await goToSpot(pounceX, token, { alwaysRun: true, stopAnim: false, stepSound: true }))) return;
+    }
+    state.facing = toyX >= state.x ? 1 : -1;
+    renderPosition();
+    sound.play('catch');
+    pulseToy(toyBtn);
+    say(line);
+    if (!(await playHopJump(token, { heightRatio: 0.09, durationMs: 420 }))) return;
+    setPose('land', { restart: true });
+    if (!(await wait(260, token))) return;
+    setPose('sit');
+  }
+
+  async function handlePet() {
+    const now = performance.now();
+    const streak = now - state.lastPetAt <= PET_STREAK_WINDOW_MS ? state.petStreak + 1 : 1;
+    state.lastPetAt = now;
+
+    bumpUserActivity();
+    const token = cancelAction({ resetPetStreak: false });
+    sound.play('purr');
+    spawnPetHearts();
+
+    if (streak >= PET_NAP_STREAK) {
+      state.petStreak = 0;
+      setPose('sleep');
+      zzzEl.hidden = false;
+      say(LINES.petNap, 0);
+      announce('Glitch purred right to sleep for a quick nap.');
+      if (!(await wait(PET_NAP_MS, token))) return;
+      zzzEl.hidden = true;
+      setPose('sit');
+      say('good nap!', 2600);
+      scheduleNextIdle(IDLE_DELAY_MS);
+      return;
+    }
+
+    state.petStreak = streak;
+    setPose('sit');
+    const line = pickLine(LINES.pet, lastLine);
+    say(line);
+    announce(`Glitch purrs. ${line}`);
+  }
+
+  /* ---------- Arrow keys while stage focused ---------- */
+
+  function startArrowWalk(dir) {
+    if (reducedMotion()) {
+      bumpUserActivity();
+      cancelAction({ resetPetStreak: true });
+      const bounds = getStageBounds();
+      state.facing = dir;
+      state.x = clampX(state.x + dir * 6, bounds.min, bounds.max);
+      renderPosition();
+      setPose('sit');
+      sound.play('step');
+      announce(`Glitch steps ${dir < 0 ? 'left' : 'right'}.`);
+      return;
+    }
+
+    if (heldDir === dir) return;
+    bumpUserActivity();
+    const token = cancelAction({ resetPetStreak: true });
+    heldDir = dir;
+    state.facing = dir;
+    renderPosition();
+    setPose('walk');
+    sound.play('step');
+
+    let lastNow = performance.now();
+    let nextStepAt = lastNow + 250;
+
+    const frame = (now) => {
+      if (heldDir !== dir || token !== state.actionId) {
+        heldWalkRaf = 0;
+        return;
+      }
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
+      lastNow = now;
+      const bounds = getStageBounds();
+      state.x = clampX(state.x + dir * 24 * dt, bounds.min, bounds.max);
+      renderPosition();
+
+      if (now >= nextStepAt) {
+        sound.play('step');
+        nextStepAt = now + 260;
+      }
+
+      heldWalkRaf = requestAnimationFrame(frame);
+    };
+
+    heldWalkRaf = requestAnimationFrame(frame);
+  }
+
+  function stopArrowWalk() {
+    if (heldDir === 0) return;
+    const dir = heldDir;
+    heldDir = 0;
+    if (heldWalkRaf) {
+      cancelAnimationFrame(heldWalkRaf);
+      heldWalkRaf = 0;
+    }
+    setPose('sit');
+    announce(`Glitch walked ${dir < 0 ? 'left' : 'right'}.`);
+  }
+
+  /* ---------- Event wiring ---------- */
+
+  floorArea.addEventListener('click', handleFloorClick);
+  actor.addEventListener('click', handlePet);
+  toyMouseBtn.addEventListener('click', () => handleToyClick('mouse', toyMouseBtn));
+  toyYarnBtn.addEventListener('click', () => handleToyClick('yarn', toyYarnBtn));
+
+  for (const btn of trickButtons) {
+    btn.addEventListener('click', () => runTrick(btn.dataset.trick));
+  }
+
+  window.addEventListener('keydown', (event) => {
+    if (event.defaultPrevented || isTyping(event) || hasModifier(event)) return;
+
+    if ((event.key === 'ArrowLeft' || event.key === 'ArrowRight') && stage.contains(document.activeElement)) {
+      event.preventDefault();
+      startArrowWalk(event.key === 'ArrowLeft' ? -1 : 1);
+      return;
+    }
+
+    const key = event.key.toLowerCase();
+    const map = {
+      j: 'jump',
+      s: 'spin',
+      n: 'nap',
+      z: 'zoomies',
+      f: 'fetch',
+      b: 'boo',
+    };
+    if (map[key]) {
+      event.preventDefault();
+      runTrick(map[key]);
+    } else if (key === 'p') {
+      event.preventDefault();
+      handlePet();
+    }
+  });
+
+  window.addEventListener('keyup', (event) => {
+    if ((event.key === 'ArrowLeft' && heldDir === -1) || (event.key === 'ArrowRight' && heldDir === 1)) {
+      stopArrowWalk();
+    }
+  });
+
+  window.addEventListener('blur', stopArrowWalk);
+  window.addEventListener('resize', renderPosition);
+
+  // Initial state (no sound on page load)
+  renderPosition();
+  setPose('sit');
+  say(LINES.greet, 4000);
+  bumpUserActivity();
+}
+
+if (typeof document !== 'undefined') {
+  initPetPage();
+}

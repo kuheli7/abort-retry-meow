@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PET.EXE · play with Glitch</title>
+  <meta name="description" content="Hang out and play tricks with Glitch the cat in a cozy neon pixel playroom.">
+  <meta name="theme-color" content="#0f0b1a">
+  <link rel="icon" id="tab-icon" href="/assets/img/tab/hood.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-vga-9x16.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-bios.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/pet.css">
+  <script type="module" src="/assets/js/pages/pet.js"></script>
+</head>
+<body>
+  <a class="skip" href="#play-stage">Skip to playroom</a>
+
+  <header class="topbar">
+    <a class="topbar-brand" href="/">
+      <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+        <path fill="currentColor" d="M2 1h1v1h1v1h1v1h6V3h1V2h1V1h1v13H2z"/>
+        <path fill="var(--ink, #08060e)" d="M4 7h1v1H4zm2 0h1v1H6zm-1 1h1v1H5zm-1 1h1v1H4zm2 0h1v1H6zm3-2h1v1H9zm2 0h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1H9zm2 0h1v1h-1zm-4 2h2v1H7z"/>
+      </svg>
+      <span>GLITCH OS</span>
+      <span class="topbar-ver">v1.04</span>
+    </a>
+    <span class="topbar-drive">
+      <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+        <path fill="currentColor" d="M2 2h10l2 2v10H2z"/>
+        <path fill="var(--ink, #08060e)" d="M4 2h6v4H4zm4 1h1v2H8zM4 8h8v5H4z"/>
+      </svg>
+      <span>DRIVE A: · PET.EXE</span>
+    </span>
+    <span class="topbar-sound" id="sound-slot"></span>
+  </header>
+
+  <main id="main" class="screen pet-screen" tabindex="-1">
+    <section class="play-shell" aria-labelledby="pet-title">
+      <header class="play-hud">
+        <h1 id="pet-title">PET.EXE · play with glitch</h1>
+        <p class="tricks-pill" id="tricks-counter">tricks seen 0/6</p>
+      </header>
+
+      <div
+        class="playroom-stage"
+        id="play-stage"
+        tabindex="0"
+        role="region"
+        aria-label="Glitch's playroom. Click the floor to walk there, click a toy to pounce, or use Left and Right arrow keys while focused."
+      >
+        <div class="floor-area" id="floor-area" aria-hidden="true"></div>
+        <div class="floor-pin" id="floor-pin" aria-hidden="true" hidden></div>
+
+        <div class="toy-basket" id="toy-basket" aria-hidden="true"></div>
+
+        <button class="floor-toy toy-mouse" id="toy-mouse" type="button" aria-label="Play with the toy mouse">
+          <img src="/assets/img/stickers/toy-mouse.webp" alt="" aria-hidden="true" decoding="async">
+        </button>
+
+        <button class="floor-toy toy-yarn" id="toy-yarn" type="button" aria-label="Play with the yarn ball">
+          <img src="/assets/img/stickers/yarn.webp" alt="" aria-hidden="true" decoding="async">
+        </button>
+
+        <div class="yarn-toss" id="yarn-toss" aria-hidden="true" hidden>
+          <img src="/assets/img/stickers/yarn.webp" alt="" decoding="async">
+        </div>
+
+        <!-- ONE single Glitch cat on stage -->
+        <div class="glitch-rig" id="glitch-rig" style="--x: 50%; --facing: 1;">
+          <div class="glitch-bubble" id="glitch-bubble" aria-hidden="true" hidden>
+            <span id="bubble-text"></span>
+          </div>
+          <div class="glitch-zzz" id="glitch-zzz" aria-hidden="true" hidden>
+            <span>z</span><span>z</span><span>z</span>
+          </div>
+          <div class="glitch-hearts" id="glitch-hearts" aria-hidden="true"></div>
+          <button class="glitch-actor" id="glitch-actor" type="button" data-pose="sit" aria-label="Pet Glitch">
+            <span class="glitch-sprite" id="glitch-sprite" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="trick-bar" id="trick-bar" role="group" aria-label="Tricks for Glitch">
+        <button class="trick-btn" type="button" data-trick="jump">
+          <img class="trick-sticker" src="/assets/img/stickers/sparkles.webp" alt="" aria-hidden="true" decoding="async">
+          <span>jump</span>
+        </button>
+        <button class="trick-btn" type="button" data-trick="spin">
+          <img class="trick-sticker" src="/assets/img/stickers/star-jar.webp" alt="" aria-hidden="true" decoding="async">
+          <span>spin</span>
+        </button>
+        <button class="trick-btn" type="button" data-trick="nap">
+          <img class="trick-sticker" src="/assets/img/stickers/lantern.webp" alt="" aria-hidden="true" decoding="async">
+          <span>nap</span>
+        </button>
+        <button class="trick-btn" type="button" data-trick="zoomies">
+          <img class="trick-sticker" src="/assets/img/stickers/toy-mouse.webp" alt="" aria-hidden="true" decoding="async">
+          <span>zoomies</span>
+        </button>
+        <button class="trick-btn" type="button" data-trick="fetch">
+          <img class="trick-sticker" src="/assets/img/stickers/yarn.webp" alt="" aria-hidden="true" decoding="async">
+          <span>fetch</span>
+        </button>
+        <button class="trick-btn" type="button" data-trick="boo">
+          <img class="trick-sticker" src="/assets/img/stickers/chip.webp" alt="" aria-hidden="true" decoding="async">
+          <span>boo</span>
+        </button>
+      </div>
+
+      <p class="key-hint" aria-hidden="true">
+        <span><kbd>J</kbd> jump</span>
+        <span><kbd>S</kbd> spin</span>
+        <span><kbd>N</kbd> nap</span>
+        <span><kbd>Z</kbd> zoomies</span>
+        <span><kbd>F</kbd> fetch</span>
+        <span><kbd>B</kbd> boo</span>
+        <span><kbd>P</kbd> pet</span>
+        <span><kbd>&lt;-</kbd> <kbd>-&gt;</kbd> walk</span>
+      </p>
+
+      <noscript>
+        <p class="noscript-note">javascript is off, so glitch is resting on the floor. turn on javascript to play, or head <a href="/">back home</a>.</p>
+      </noscript>
+    </section>
+
+    <div class="play-after">
+      <p class="play-after-line">click the floor, poke a toy, or teach glitch every trick.</p>
+      <nav class="play-after-links" aria-label="Other places">
+        <a class="after-link" href="/">
+          <img class="after-pic" src="/assets/img/stickers/house.webp" alt="" aria-hidden="true" decoding="async">
+          <span>home</span>
+        </a>
+        <a class="after-link" href="/story/">
+          <img class="after-pic" src="/assets/img/stickers/lantern.webp" alt="" aria-hidden="true" decoding="async">
+          <span>story · GLITCH.EXE</span>
+        </a>
+      </nav>
+    </div>
+
+    <p class="sr-only" id="live" aria-live="polite"></p>
+  </main>
+
+  <footer class="keybar">
+    <a href="/">Home</a>
+    <a href="/story/">Story</a>
+    <a href="#play-stage">Back to stage</a>
+  </footer>
+</body>
+</html>

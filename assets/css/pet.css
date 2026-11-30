@@ -1,0 +1,718 @@
+/* PET.EXE - play with Glitch: cozy neon pixel playroom.
+   Uses base.css palette, pixel fonts, hard edges, and stepped shadows. */
+
+.pet-screen {
+  max-width: var(--page-max);
+}
+
+.topbar-sound .sound-toggle {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* ---------- Playroom window ---------- */
+.play-shell {
+  border: 2px solid var(--hot);
+  background: #130a21;
+  box-shadow: 6px 6px 0 var(--ink), var(--glow-pink);
+}
+
+.play-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 1rem;
+  padding: 0.55rem 0.85rem;
+  background: var(--chrome);
+  border-bottom: 2px solid var(--hot);
+}
+
+.play-hud h1 {
+  margin: 0;
+  font-size: 13px;
+  color: var(--hot);
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+.tricks-pill {
+  margin: 0;
+  padding: 0.3rem 0.65rem;
+  border: 2px solid var(--fg-deep);
+  background: var(--ink);
+  color: var(--fg-dim);
+  font-family: var(--chunky);
+  font-size: 11px;
+  line-height: 1.2;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.tricks-pill.has-any {
+  border-color: var(--hot);
+  color: var(--fg);
+}
+
+.tricks-pill.is-master {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  box-shadow: 3px 3px 0 var(--ink), var(--glow-cyan);
+}
+
+/* ---------- 16:9 playroom stage ---------- */
+.playroom-stage {
+  --floor: 19.5%;
+  --stage-max-h: min(78vh, calc(100vh - 15rem));
+  position: relative;
+  width: min(100%, calc(var(--stage-max-h) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  max-height: var(--stage-max-h);
+  margin: 0 auto;
+  overflow: hidden;
+  background-color: #1a0b2e;
+  background-image: url("/assets/img/story/scene-5.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-bottom: 2px solid var(--hot);
+  box-shadow: inset 0 0 0 1px rgba(255, 126, 182, 0.25);
+  user-select: none;
+}
+
+.playroom-stage:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: -3px;
+}
+
+.floor-area {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 44%;
+  z-index: 4;
+  cursor: pointer;
+}
+
+.floor-pin {
+  position: absolute;
+  bottom: calc(var(--floor) - 4px);
+  width: 14px;
+  height: 8px;
+  transform: translateX(-50%);
+  border: 2px solid var(--cyan);
+  background: rgba(111, 232, 255, 0.28);
+  box-shadow: 2px 2px 0 var(--ink);
+  pointer-events: none;
+  z-index: 5;
+  animation: pin-pop 0.45s steps(3, end) forwards;
+}
+
+@keyframes pin-pop {
+  0% { opacity: 1; transform: translateX(-50%) scale(0.8); }
+  70% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+  100% { opacity: 0; transform: translateX(-50%) scale(1.2); }
+}
+
+/* ---------- Floor toys & basket ---------- */
+.toy-basket {
+  position: absolute;
+  left: 82%;
+  bottom: calc(var(--floor) - 1.4%);
+  width: clamp(56px, 6.8vw, 92px);
+  height: clamp(22px, 2.5vw, 34px);
+  transform: translateX(-50%);
+  border: 2px solid var(--ink);
+  border-top: 4px solid var(--hot);
+  background: repeating-linear-gradient(
+    90deg,
+    #3d1f59 0 6px,
+    #2a1440 6px 12px
+  );
+  box-shadow:
+    inset 0 2px 0 #7a4599,
+    4px 4px 0 var(--ink);
+  pointer-events: none;
+  z-index: 14;
+}
+
+.floor-toy {
+  position: absolute;
+  bottom: var(--floor);
+  transform: translateX(-50%);
+  z-index: 13;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px;
+  border: 2px solid transparent;
+  background: transparent;
+  cursor: pointer;
+}
+
+.floor-toy img {
+  display: block;
+  width: clamp(36px, 4.4vw, 56px);
+  height: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(3px 3px 0 var(--ink));
+  pointer-events: none;
+  transition: transform 0.16s steps(2);
+}
+
+.toy-mouse {
+  left: 24%;
+}
+
+.toy-yarn {
+  left: 82%;
+  bottom: calc(var(--floor) + 0.6%);
+  z-index: 13;
+}
+
+.floor-toy:hover img,
+.floor-toy:focus-visible img {
+  transform: translateY(-3px);
+  filter: drop-shadow(0 0 8px var(--cyan)) drop-shadow(3px 3px 0 var(--ink));
+}
+
+.floor-toy:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.toy-yarn.is-fetched img {
+  opacity: 0.18;
+  filter: grayscale(1);
+}
+
+.floor-toy.is-pounced img {
+  animation: toy-bounce 0.36s steps(4, end) 1;
+}
+
+@keyframes toy-bounce {
+  0%, 100% { transform: translateY(0); }
+  35% { transform: translateY(-10px) scale(1.08); }
+  70% { transform: translateY(2px); }
+}
+
+.yarn-toss {
+  position: absolute;
+  left: 82%;
+  bottom: var(--floor);
+  width: clamp(34px, 4.2vw, 52px);
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 15;
+}
+
+.yarn-toss img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 8px rgba(255, 126, 182, 0.7)) drop-shadow(3px 3px 0 var(--ink));
+}
+
+/* ---------- Single Glitch actor & speech bubble ---------- */
+.glitch-rig {
+  --x: 50%;
+  --facing: 1;
+  --jump-y: 0px;
+  --cat-w: clamp(150px, 13.5vw, 188px);
+  position: absolute;
+  left: var(--x);
+  bottom: var(--floor);
+  width: var(--cat-w);
+  transform: translateX(-50%);
+  z-index: 12;
+  pointer-events: none;
+}
+
+.glitch-actor {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 230 / 200;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: translateY(calc(-1 * var(--jump-y, 0px)));
+}
+
+.glitch-actor:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.glitch-actor:hover .glitch-sprite,
+.glitch-actor:focus-visible .glitch-sprite {
+  filter: drop-shadow(0 0 10px rgba(255, 126, 182, 0.85));
+}
+
+.glitch-sprite {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  background-repeat: no-repeat;
+  background-position: 0% 0;
+  background-size: calc(var(--frames, 4) * 100%) 100%;
+  transform: scaleX(var(--facing, 1));
+}
+
+/* Sprite strips: 230x200 frames, facing right, flipped with scaleX(-1) for left */
+.glitch-actor[data-pose="sit"] .glitch-sprite {
+  --frames: 4;
+  background-image: url("/assets/img/play/sit.webp");
+  animation: pet-sprite 1.1s steps(4, jump-none) infinite;
+}
+
+.glitch-actor[data-pose="walk"] .glitch-sprite {
+  --frames: 8;
+  background-image: url("/assets/img/play/walk.webp");
+  animation: pet-sprite 0.72s steps(8, jump-none) infinite;
+}
+
+.glitch-actor[data-pose="run"] .glitch-sprite {
+  --frames: 8;
+  background-image: url("/assets/img/play/run.webp");
+  animation: pet-sprite 0.44s steps(8, jump-none) infinite;
+}
+
+.glitch-actor[data-pose="start"] .glitch-sprite {
+  --frames: 6;
+  background-image: url("/assets/img/play/start.webp");
+  animation: pet-sprite 0.26s steps(6, jump-none) 1 forwards;
+}
+
+.glitch-actor[data-pose="stop"] .glitch-sprite {
+  --frames: 6;
+  background-image: url("/assets/img/play/stop.webp");
+  animation: pet-sprite 0.28s steps(6, jump-none) 1 forwards;
+}
+
+.glitch-actor[data-pose="jump"] .glitch-sprite {
+  --frames: 4;
+  background-image: url("/assets/img/play/jump.webp");
+  animation: pet-sprite 0.48s steps(4, jump-none) 1 forwards;
+}
+
+.glitch-actor[data-pose="land"] .glitch-sprite {
+  --frames: 3;
+  background-image: url("/assets/img/play/land.webp");
+  animation: pet-sprite 0.28s steps(3, jump-none) 1 forwards;
+}
+
+.glitch-actor[data-pose="spin"] .glitch-sprite {
+  --frames: 8;
+  background-image: url("/assets/img/play/spin.webp");
+  animation: pet-sprite 0.72s steps(8, jump-none) 1 forwards;
+}
+
+.glitch-actor[data-pose="surprise"] .glitch-sprite {
+  --frames: 4;
+  background-image: url("/assets/img/play/surprise.webp");
+  animation: pet-sprite 0.62s steps(4, jump-none) 1 forwards;
+}
+
+.glitch-actor[data-pose="sleep"] .glitch-sprite {
+  --frames: 4;
+  background-image: url("/assets/img/play/sleep.webp");
+  background-position-x: 33.3333%;
+  animation: pet-sleep 2.2s steps(3, jump-none) infinite;
+}
+
+@keyframes pet-sprite {
+  from { background-position-x: 0%; }
+  to { background-position-x: 100%; }
+}
+
+@keyframes pet-sleep {
+  from { background-position-x: 33.3333%; }
+  to { background-position-x: 100%; }
+}
+
+/* One speech bubble above Glitch */
+.glitch-bubble {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(215px, 52vw);
+  padding: 0.38rem 0.65rem;
+  border: 2px solid var(--hot);
+  background: rgba(15, 11, 26, 0.94);
+  color: #ffe8f4;
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.2;
+  text-align: center;
+  box-shadow: 3px 3px 0 var(--ink), var(--glow-pink);
+  pointer-events: none;
+  z-index: 18;
+}
+
+.glitch-bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 8px;
+  height: 8px;
+  transform: translateX(-50%) rotate(45deg);
+  border-right: 2px solid var(--hot);
+  border-bottom: 2px solid var(--hot);
+  background: var(--bg);
+}
+
+.glitch-rig.is-edge-left .glitch-bubble {
+  left: 0;
+  transform: translateX(0);
+}
+
+.glitch-rig.is-edge-left .glitch-bubble::after {
+  left: 28%;
+}
+
+.glitch-rig.is-edge-right .glitch-bubble {
+  left: auto;
+  right: 0;
+  transform: translateX(0);
+}
+
+.glitch-rig.is-edge-right .glitch-bubble::after {
+  left: 72%;
+}
+
+/* Floating zzz while sleeping */
+.glitch-zzz {
+  position: absolute;
+  right: 4%;
+  top: -10px;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  font-family: var(--chunky);
+  font-size: 12px;
+  color: var(--cyan);
+  text-shadow: 2px 2px 0 var(--ink);
+  pointer-events: none;
+  z-index: 16;
+}
+
+.glitch-zzz span {
+  display: inline-block;
+  animation: zzz-bob 1.5s steps(3, end) infinite;
+}
+
+.glitch-zzz span:nth-child(2) {
+  font-size: 10px;
+  animation-delay: 0.25s;
+}
+
+.glitch-zzz span:nth-child(3) {
+  font-size: 8px;
+  animation-delay: 0.5s;
+}
+
+@keyframes zzz-bob {
+  0%, 100% { transform: translateY(0); opacity: 0.9; }
+  50% { transform: translateY(-6px); opacity: 1; }
+}
+
+/* Floating pixel hearts on pet */
+.glitch-hearts {
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  width: 96px;
+  height: 54px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 17;
+}
+
+.pet-heart-pop {
+  position: absolute;
+  bottom: 0;
+  width: 24px;
+  height: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 2px 0 var(--ink));
+  animation: pet-heart-rise 0.85s steps(6, end) forwards;
+}
+
+@keyframes pet-heart-rise {
+  0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+  75% { opacity: 1; transform: translate(-50%, -32px) scale(1.08); }
+  100% { opacity: 0; transform: translate(-50%, -42px) scale(1.08); }
+}
+
+/* ---------- Trick bar & key hint ---------- */
+.trick-bar {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.65rem;
+  padding: 0.85rem 0.9rem 0.7rem;
+  background: var(--panel);
+  border-bottom: 2px dashed var(--fg-deep);
+}
+
+.trick-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 44px;
+  min-height: 52px;
+  padding: 0.45rem 0.65rem;
+  border: 2px solid var(--hot);
+  border-bottom: 4px solid var(--ink);
+  background: var(--ink);
+  color: var(--fg);
+  font-family: var(--chunky);
+  font-size: 12px;
+  line-height: 1.1;
+  box-shadow: 4px 4px 0 var(--ink);
+  cursor: pointer;
+}
+
+.trick-sticker {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 2px 0 var(--ink));
+  pointer-events: none;
+}
+
+.trick-btn:hover,
+.trick-btn:focus-visible {
+  background: var(--hot);
+  border-color: var(--fg);
+  color: var(--ink);
+  text-shadow: none;
+}
+
+.trick-btn:active {
+  translate: 0 2px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.trick-btn.is-active {
+  border-color: var(--cyan);
+  background: #102536;
+  color: var(--cyan);
+  box-shadow: 4px 4px 0 var(--ink), var(--glow-cyan);
+}
+
+.trick-btn.is-seen::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 6px;
+  height: 6px;
+  background: var(--cyan);
+  box-shadow: 0 0 6px rgba(111, 232, 255, 0.7);
+}
+
+.key-hint {
+  margin: 0;
+  padding: 0.6rem 0.9rem 0.72rem;
+  background: var(--ink);
+  color: var(--fg-dim);
+  font-size: 13px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0.85rem;
+}
+
+.key-hint span {
+  white-space: nowrap;
+}
+
+.noscript-note {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-top: 2px solid var(--hot);
+  background: #1b0f2d;
+  color: var(--fg);
+}
+
+/* ---------- Under-stage strip ---------- */
+.play-after {
+  margin-top: 1.25rem;
+  padding: 0.85rem 1rem;
+  border: 2px solid var(--fg-deep);
+  background: var(--panel);
+  box-shadow: 4px 4px 0 var(--ink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.play-after-line {
+  margin: 0;
+  color: var(--fg);
+}
+
+.play-after-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.after-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  border: 2px solid var(--cyan);
+  background: var(--ink);
+  color: var(--cyan);
+  font-family: var(--chunky);
+  font-size: 11px;
+  text-decoration: none;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.after-pic {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.after-link:hover,
+.after-link:focus-visible {
+  background: var(--cyan);
+  border-color: var(--fg);
+  color: var(--ink);
+  text-shadow: none;
+}
+
+/* ---------- Responsive rules (tablet & 360px phone) ---------- */
+@media (max-width: 58rem) {
+  .trick-bar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  .topbar-drive {
+    margin-left: 0;
+  }
+
+  .playroom-stage {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 220px;
+    max-height: 78vh;
+  }
+
+  .glitch-rig {
+    --cat-w: 110px;
+  }
+
+  .glitch-bubble {
+    bottom: calc(100% + 6px);
+    max-width: min(176px, 54vw);
+    padding: 0.28rem 0.5rem;
+    font-size: 13px;
+  }
+
+  .toy-basket {
+    width: 50px;
+    height: 20px;
+  }
+
+  .floor-toy img {
+    width: 34px;
+  }
+
+  .yarn-toss {
+    width: 34px;
+  }
+
+  .trick-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding: 0.7rem 0.65rem 0.6rem;
+  }
+
+  .trick-btn {
+    font-size: 11px;
+    padding: 0.45rem 0.5rem;
+  }
+
+  .trick-sticker {
+    width: 24px;
+    height: 24px;
+  }
+
+  .key-hint {
+    font-size: 12px;
+    padding: 0.5rem 0.65rem 0.6rem;
+    gap: 0.3rem 0.65rem;
+  }
+
+  .play-after {
+    padding: 0.75rem 0.85rem;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .floor-toy img,
+  .trick-btn {
+    transition: none !important;
+  }
+
+  .trick-btn:active {
+    translate: none;
+  }
+
+  .glitch-actor .glitch-sprite,
+  .floor-toy.is-pounced img,
+  .glitch-zzz span,
+  .pet-heart-pop,
+  .floor-pin {
+    animation: none !important;
+  }
+
+  .glitch-actor[data-pose="sleep"] .glitch-sprite {
+    background-position-x: 33.3333%;
+  }
+
+  .glitch-actor[data-pose="jump"] .glitch-sprite {
+    background-position-x: 66.6667%;
+  }
+
+  .glitch-actor[data-pose="spin"] .glitch-sprite {
+    background-position-x: 42.8571%;
+  }
+
+  .glitch-actor[data-pose="surprise"] .glitch-sprite {
+    background-position-x: 0%;
+  }
+
+  .glitch-actor[data-pose="land"] .glitch-sprite {
+    background-position-x: 0%;
+  }
+}
