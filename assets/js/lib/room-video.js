@@ -6,8 +6,16 @@ export function liveRoom(room) {
   const wide = matchMedia('(min-width: 40.01rem)').matches;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const saveData = navigator.connection?.saveData;
-  if (!wide || still || saveData) return;
+  const slow = /(^|-)2g|3g/.test(navigator.connection?.effectiveType || '');
+  if (!wide || still || saveData || slow) return;
 
+  // Load the loop only after the page itself has finished, so the escape links come first.
+  const start = () => (window.requestIdleCallback || setTimeout)(() => mountVideo(room), { timeout: 2500 });
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start, { once: true });
+}
+
+function mountVideo(room) {
   const video = document.createElement('video');
   video.className = 'room-live';
   video.muted = true;
