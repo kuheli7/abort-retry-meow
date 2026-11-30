@@ -82,11 +82,11 @@ Expect `200`, `404`, `404`, then `200` for the three folder pages. A browser con
 
 - Glitch himself is older than this hackathon. His poses and his run, walk, jump and sleep frames are ChatGPT images I made of my own character on 11 Nov 2026 for an earlier class project; here they were only cut into WebP strips (`assets/img/glitch/`, `runner/`, `walker/`, `play/`).
 - Made with ChatGPT during the hackathon: the hood-down and hood-off pictures, the room picture, the desk stickers and the story backgrounds.
-- The moving room loop (`assets/video/room-live.*`): animated from the room picture with Gemini (Veo video generation), then trimmed into a silent 9-second loop with ffmpeg. It only plays on wide screens and never under reduced motion.
+- The moving room loop (`assets/video/room-live.mp4`): animated from the room picture with Gemini (Veo video generation), then trimmed into a silent 9-second loop with ffmpeg. It only plays on wide screens and never under reduced motion.
 - Sounds: chiptune blips made in code with the Web Audio API (`assets/js/lib/sound.js`); no audio files. The SFX button in the top bar turns them off.
 - The live text on the CRT, the cards and the UI icons: HTML, CSS and inline pixel SVG.
 - Fonts: IBM VGA 9x16 and IBM BIOS from VileR's Ultimate Oldschool PC Font Pack, used under CC BY-SA 4.0. [Font pack](https://int10h.org/oldschool-pc-fonts/) · [Font license](assets/fonts/LICENSE-oldschool-pc-fonts.txt)
-- Colours: the CGA palette 1 idea (magenta and cyan on black), pushed toward Glitch's pinks.
+- Colours: the CGA palette 1 idea (magenta and cyan on black), pushed toward Glitch's own black and red-pink. The room, the story scenes, the video and the CSS colours all went through one colour grade (a small Python/ffmpeg LUT) so they match him.
 - Code and UI written mostly with Claude Code and Antigravity (Gemini), with a little help from OpenAI Codex. Gemini also reviewed the finished site.
 
 The project code is available under the [MIT License](LICENSE).

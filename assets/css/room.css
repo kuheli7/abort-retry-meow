@@ -10,8 +10,8 @@
   margin: 0 auto;
   border: 2px solid var(--hot);
   background:
-    radial-gradient(ellipse 58% 52% at 50% 42%, rgba(255, 126, 182, 0.14), rgba(111, 232, 255, 0.05) 48%, transparent 74%),
-    linear-gradient(180deg, #120c20 0%, #170f29 58%, #0f0a19 100%);
+    radial-gradient(ellipse 58% 52% at 50% 42%, rgba(255, 126, 158, 0.14), rgba(111, 232, 255, 0.05) 48%, transparent 74%),
+    linear-gradient(180deg, #140710 0%, #180913 58%, #12060c 100%);
   box-shadow: 8px 8px 0 var(--ink), var(--glow-pink);
   overflow: hidden;
   transition: border-color 0.4s ease, box-shadow 0.4s ease;
@@ -21,8 +21,8 @@
   border-color: var(--cyan);
   box-shadow: 8px 8px 0 var(--ink), var(--glow-cyan);
   background:
-    radial-gradient(ellipse 58% 52% at 50% 42%, rgba(111, 232, 255, 0.16), rgba(255, 126, 182, 0.08) 48%, transparent 74%),
-    linear-gradient(180deg, #120c20 0%, #170f29 58%, #0f0a19 100%);
+    radial-gradient(ellipse 58% 52% at 50% 42%, rgba(111, 232, 255, 0.16), rgba(255, 126, 158, 0.08) 48%, transparent 74%),
+    linear-gradient(180deg, #140710 0%, #180913 58%, #12060c 100%);
 }
 
 /* Wallpaper vertical ribs and ceiling cords. */
@@ -36,7 +36,7 @@
     repeating-linear-gradient(
       to right,
       transparent 0 46px,
-      rgba(201, 168, 255, 0.035) 46px 48px
+      rgba(189, 143, 185, 0.035) 46px 48px
     );
 }
 
@@ -92,7 +92,7 @@
   width: 44%;
   height: 40%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 184, 217, 0.34), rgba(255, 126, 182, 0.08) 58%, transparent 76%);
+  background: radial-gradient(circle, rgba(255, 184, 202, 0.34), rgba(255, 126, 158, 0.08) 58%, transparent 76%);
 }
 
 /* Subtle twinkling pixel stars & steam animations. */
@@ -153,7 +153,7 @@
 
 .cat-btn:hover .glitch:not(.tearing),
 .cat-btn:focus-visible .glitch:not(.tearing) {
-  filter: drop-shadow(0 0 8px rgba(255, 126, 182, 0.78));
+  filter: drop-shadow(0 0 8px rgba(255, 126, 158, 0.78));
 }
 
 /* Contact shadow on top of the CRT monitor bezel under Glitch. */
@@ -165,7 +165,7 @@
   bottom: 4px;
   height: 8px;
   border-radius: 50%;
-  background: rgba(8, 6, 14, 0.72);
+  background: rgba(14, 3, 8, 0.72);
   pointer-events: none;
   z-index: -1;
 }
@@ -181,7 +181,7 @@
   border: 2px solid var(--hot);
   background: var(--ink);
   color: var(--fg);
-  box-shadow: 3px 3px 0 var(--fg-deep), 0 0 12px rgba(255, 126, 182, 0.18);
+  box-shadow: 3px 3px 0 var(--fg-deep), 0 0 12px rgba(255, 126, 158, 0.18);
   font-size: clamp(12px, 1.3vw, 15px);
   line-height: 1.25;
 }
@@ -223,16 +223,16 @@
   position: relative;
   width: 100%;
   padding: clamp(0.75rem, 1.8vw, 1.1rem) clamp(0.85rem, 2.2vw, 1.25rem) clamp(1.35rem, 2.6vw, 1.75rem);
-  border: 3px solid #2b1d3d;
-  border-top-color: #9e7ec0;
-  border-left-color: #8464a8;
-  border-right-color: #342449;
-  border-bottom-color: #241836;
-  background: linear-gradient(175deg, #5e4679 0%, #4b3663 45%, #3c2b52 100%);
+  border: 3px solid #23121d;
+  border-top-color: #886781;
+  border-left-color: #6e4e67;
+  border-right-color: #2a1724;
+  border-bottom-color: #1f0f19;
+  background: linear-gradient(175deg, #4b3345 0%, #3b2535 45%, #301c2a 100%);
   box-shadow:
-    inset 0 2px 0 rgba(255, 214, 240, 0.25),
-    inset -3px -3px 0 rgba(15, 11, 26, 0.55),
-    0 12px 28px rgba(8, 6, 14, 0.7);
+    inset 0 2px 0 rgba(255, 214, 229, 0.25),
+    inset -3px -3px 0 rgba(19, 6, 14, 0.55),
+    0 12px 28px rgba(14, 3, 8, 0.7);
 }
 
 /* Subtle left-side CRT cooling vent slits. */
@@ -244,7 +244,7 @@
   height: 36px;
   background: repeating-linear-gradient(
     to bottom,
-    #1c132a 0 3px,
+    #1a0b14 0 3px,
     transparent 3px 6px
   );
   opacity: 0.85;
@@ -279,27 +279,27 @@
   justify-content: center;
   gap: 0.28rem;
   padding: clamp(0.75rem, 1.8vw, 1.15rem) clamp(0.75rem, 2vw, 1.25rem);
-  border: 4px solid #1b1228;
-  border-top-color: #130c1e;
-  border-left-color: #160e22;
-  border-bottom-color: #775a99;
-  border-right-color: #634883;
+  border: 4px solid #190a13;
+  border-top-color: #14070e;
+  border-left-color: #150810;
+  border-bottom-color: #62455c;
+  border-right-color: #4f3449;
   background:
-    radial-gradient(ellipse at 50% 48%, rgba(255, 126, 182, 0.14) 0%, rgba(22, 12, 34, 0.92) 64%, #07050c 100%),
-    #08060e;
+    radial-gradient(ellipse at 50% 48%, rgba(255, 126, 158, 0.14) 0%, rgba(21, 7, 14, 0.92) 64%, #0d0307 100%),
+    #0e0308;
   box-shadow:
-    inset 0 0 24px rgba(0, 0, 0, 0.85),
-    inset 0 0 0 2px rgba(255, 126, 182, 0.16);
+    inset 0 0 24px rgba(9, 0, 3, 0.85),
+    inset 0 0 0 2px rgba(255, 126, 158, 0.16);
   text-align: center;
   overflow: hidden;
 }
 
 .room-stage.is-recovered .crt-screen {
   background:
-    radial-gradient(ellipse at 50% 48%, rgba(111, 232, 255, 0.16) 0%, rgba(16, 18, 36, 0.92) 64%, #07050c 100%),
-    #08060e;
+    radial-gradient(ellipse at 50% 48%, rgba(111, 232, 255, 0.16) 0%, rgba(19, 11, 26, 0.92) 64%, #0d0307 100%),
+    #0e0308;
   box-shadow:
-    inset 0 0 24px rgba(0, 0, 0, 0.85),
+    inset 0 0 24px rgba(9, 0, 3, 0.85),
     inset 0 0 0 2px rgba(111, 232, 255, 0.28);
 }
 
@@ -311,7 +311,7 @@
   pointer-events: none;
   background:
     linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 28%),
-    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
+    repeating-linear-gradient(to bottom, rgba(9, 0, 3, 0.18) 0 1px, transparent 1px 3px);
 }
 
 /* Bottom monitor bezel buttons, warning/heart badge, and glowing power LED. */
@@ -335,8 +335,8 @@
   display: block;
   width: 8px;
   height: 6px;
-  background: #271a38;
-  border-top: 1px solid #8a6cb0;
+  background: #20101a;
+  border-top: 1px solid #765671;
 }
 
 .crt-badge {
@@ -362,9 +362,9 @@
   position: relative;
   width: 46%;
   height: 14px;
-  background: linear-gradient(180deg, #271a38 0%, #3d2b54 100%);
-  border-left: 3px solid #6b508c;
-  border-right: 3px solid #1b1228;
+  background: linear-gradient(180deg, #20101a 0%, #311c2b 100%);
+  border-left: 3px solid #573b51;
+  border-right: 3px solid #190a13;
 }
 
 .crt-stand::after {
@@ -374,10 +374,10 @@
   right: -18%;
   bottom: -6px;
   height: 9px;
-  background: #4b3663;
-  border-top: 2px solid #8a6cb0;
-  border-bottom: 2px solid #170f24;
-  box-shadow: 0 4px 10px rgba(8, 6, 14, 0.75);
+  background: #3b2535;
+  border-top: 2px solid #765671;
+  border-bottom: 2px solid #160911;
+  box-shadow: 0 4px 10px rgba(14, 3, 8, 0.75);
 }
 
 /* Cozy dark desk surface foreground. */
@@ -386,11 +386,11 @@
   z-index: 4;
   margin-top: 6px;
   padding: clamp(0.85rem, 2.2vw, 1.35rem) clamp(0.8rem, 2.4vw, 1.5rem) clamp(0.9rem, 2.2vw, 1.35rem);
-  border-top: 3px solid #6f4e90;
+  border-top: 3px solid #573a4f;
   background:
-    linear-gradient(180deg, rgba(255, 126, 182, 0.12) 0, transparent 10px),
-    linear-gradient(180deg, #160e26 0%, #0d0816 58%, #090610 100%);
-  box-shadow: inset 0 2px 0 rgba(255, 184, 217, 0.25);
+    linear-gradient(180deg, rgba(255, 126, 158, 0.12) 0, transparent 10px),
+    linear-gradient(180deg, #170812 0%, #10040b 58%, #0e0309 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 184, 202, 0.25);
 }
 
 .desk-props-left {
@@ -485,7 +485,7 @@
    drawn props are hidden and the live CRT text sits on the picture's blank
    screen, placed in % of the picture so it stays put at every width. */
 .room-stage {
-  --desk: #1d0d29;
+  --desk: #180811;
   --scr-l: 35.65%;
   --scr-t: 24.29%;
   --scr-w: 27.81%;
@@ -551,8 +551,8 @@
   padding: 3% 6%;
   border: 0;
   border-radius: 7% / 9%;
-  background: radial-gradient(ellipse at 50% 46%, rgba(255, 126, 182, 0.16), transparent 70%);
-  box-shadow: inset 0 0 0 1px rgba(255, 126, 182, 0.12);
+  background: radial-gradient(ellipse at 50% 46%, rgba(255, 126, 158, 0.16), transparent 70%);
+  box-shadow: inset 0 0 0 1px rgba(255, 126, 158, 0.12);
 }
 
 .room-stage.is-recovered .crt-screen {
@@ -562,8 +562,8 @@
 .room-stage .crt-screen > * { flex-shrink: 0; }
 .room-stage .crt-screen .cmd { font-size: clamp(8px, 4.6cqw, 13px); }
 .room-stage .crt-screen .oops { margin: 0; font-size: clamp(9px, 5.6cqw, 16px); }
-.room-stage .crt-screen .error-code { font-size: clamp(28px, 21cqw, 76px); text-shadow: 0.6cqw 0.6cqw 0 var(--fg-deep), 0 0 18px rgba(255, 126, 182, 0.5); }
-.room-stage.is-recovered .crt-screen .error-code { text-shadow: 0.6cqw 0.6cqw 0 #1e3b52, 0 0 18px rgba(111, 232, 255, 0.48); }
+.room-stage .crt-screen .error-code { font-size: clamp(28px, 21cqw, 76px); text-shadow: 0.6cqw 0.6cqw 0 var(--fg-deep), 0 0 18px rgba(255, 126, 158, 0.5); }
+.room-stage.is-recovered .crt-screen .error-code { text-shadow: 0.6cqw 0.6cqw 0 #1d3246, 0 0 18px rgba(111, 232, 255, 0.48); }
 .room-stage .crt-screen .explain { margin: 0; font-size: clamp(10px, 5.4cqw, 16px); }
 .room-stage .crt-screen .crt-recovered { margin: 0; font-size: clamp(8px, 4.2cqw, 12px); }
 .room-stage .home-crt .eyebrow { font-size: clamp(8px, 4.6cqw, 13px); }
@@ -773,7 +773,7 @@
 .crt-prompt {
   margin: 0.35em 0 0;
   font-size: clamp(9px, 4.8cqw, 14px);
-  color: var(--fg, #ffd6ec);
+  color: var(--fg, #ffd6e2);
 }
 .crt-prompt a,
 .crt-prompt button {
@@ -788,11 +788,11 @@
   cursor: pointer;
 }
 .crt-prompt a::first-letter,
-.crt-prompt button::first-letter { color: #fff; }
+.crt-prompt button::first-letter { color: #ffffff; }
 .crt-prompt a:hover,
-.crt-prompt button:hover { color: #fff; }
+.crt-prompt button:hover { color: #ffffff; }
 .crt-prompt a:focus-visible,
-.crt-prompt button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.crt-prompt button:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
 @media (max-width: 40rem) {
   .crt-prompt { display: none; }
 }

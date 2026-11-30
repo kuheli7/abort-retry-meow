@@ -24,7 +24,7 @@ function mountVideo(room) {
   video.setAttribute('aria-hidden', 'true');
   video.setAttribute('preload', 'auto');
   video.poster = '/assets/img/room/wide.webp';
-  for (const [src, type] of [['/assets/video/room-live.webm', 'video/webm'], ['/assets/video/room-live.mp4', 'video/mp4']]) {
+  for (const [src, type] of [['/assets/video/room-live.mp4', 'video/mp4']]) {
     const source = document.createElement('source');
     source.src = src;
     source.type = type;

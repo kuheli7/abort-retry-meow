@@ -17,7 +17,7 @@
 /* ---------- Playroom window ---------- */
 .play-shell {
   border: 2px solid var(--hot);
-  background: #130a21;
+  background: #14060f;
   box-shadow: 6px 6px 0 var(--ink), var(--glow-pink);
 }
 
@@ -72,13 +72,13 @@
   max-height: var(--stage-max-h);
   margin: 0 auto;
   overflow: hidden;
-  background-color: #1a0b2e;
+  background-color: #190813;
   background-image: url("/assets/img/story/scene-5.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   border-bottom: 2px solid var(--hot);
-  box-shadow: inset 0 0 0 1px rgba(255, 126, 182, 0.25);
+  box-shadow: inset 0 0 0 1px rgba(255, 126, 158, 0.25);
   cursor: pointer;
   user-select: none;
 }
@@ -128,7 +128,7 @@
   place-items: center;
   transform: translate(-50%, -50%);
   border: 2px dashed var(--cyan);
-  background: rgba(15, 11, 26, 0.72);
+  background: rgba(19, 6, 14, 0.72);
   box-shadow: 2px 2px 0 var(--ink), 0 0 8px rgba(111, 232, 255, 0.35);
   pointer-events: none;
   z-index: 11;
@@ -169,11 +169,11 @@
   border-top: 4px solid var(--hot);
   background: repeating-linear-gradient(
     90deg,
-    #3d1f59 0 6px,
-    #2a1440 6px 12px
+    #2c1524 0 6px,
+    #210e1a 6px 12px
   );
   box-shadow:
-    inset 0 2px 0 #7a4599,
+    inset 0 2px 0 #58344d,
     4px 4px 0 var(--ink);
   pointer-events: none;
   z-index: 14;
@@ -272,7 +272,7 @@
   width: 100%;
   height: auto;
   image-rendering: pixelated;
-  filter: drop-shadow(0 0 8px rgba(255, 126, 182, 0.7)) drop-shadow(3px 3px 0 var(--ink));
+  filter: drop-shadow(0 0 8px rgba(255, 126, 158, 0.7)) drop-shadow(3px 3px 0 var(--ink));
 }
 
 /* ---------- Single Glitch actor & speech bubble ---------- */
@@ -312,7 +312,7 @@
 
 .glitch-actor:hover .glitch-sprite,
 .glitch-actor:focus-visible .glitch-sprite {
-  filter: drop-shadow(0 0 10px rgba(255, 126, 182, 0.85));
+  filter: drop-shadow(0 0 10px rgba(255, 126, 158, 0.85));
 }
 
 .glitch-sprite {
@@ -408,8 +408,8 @@
   max-width: min(215px, 52vw);
   padding: 0.38rem 0.65rem;
   border: 2px solid var(--hot);
-  background: rgba(15, 11, 26, 0.94);
-  color: #ffe8f4;
+  background: rgba(19, 6, 14, 0.94);
+  color: #ffe8ef;
   font-family: var(--mono);
   font-size: 15px;
   line-height: 1.2;
@@ -570,7 +570,7 @@
 
 .trick-btn.is-active {
   border-color: var(--cyan);
-  background: #102536;
+  background: #121d2c;
   color: var(--cyan);
   box-shadow: 4px 4px 0 var(--ink), var(--glow-cyan);
 }
@@ -607,7 +607,7 @@
   margin: 0;
   padding: 0.75rem 1rem;
   border-top: 2px solid var(--hot);
-  background: #1b0f2d;
+  background: #190913;
   color: var(--fg);
 }
 

@@ -17,18 +17,18 @@
 
 :root {
   --page-max: clamp(84rem, calc(100vw - 6rem), 120rem);
-  --bg: #0f0b1a;       /* the tube, switched off */
-  --fg: #ffb8d9;       /* body text, 12:1 on --bg */
-  --hot: #ff7eb6;      /* magenta: headings, frames, inverse video, 8:1 */
-  --fg-dim: #c9a8ff;   /* secondary text, 9.7:1 */
+  --bg: #13060e;       /* the tube, switched off */
+  --fg: #ffb8ca;       /* body text, 12:1 on --bg */
+  --hot: #ff7e9e;      /* magenta: headings, frames, inverse video, 8:1 */
+  --fg-dim: #bd8fb9;   /* secondary text, 9.7:1 */
   --cyan: #6fe8ff;     /* paths, focus and recovered things, 13:1 */
-  --fg-deep: #5b2c4f;  /* decoration only, never text */
-  --bezel: #3d2e52;    /* decoration only, never text */
-  --ink: #08060e;
-  --well: #1a1326;
-  --panel: #150e23;
-  --chrome: #231738;
-  --glow-pink: 0 0 0 1px rgba(255, 126, 182, 0.35), 0 0 14px rgba(255, 126, 182, 0.22);
+  --fg-deep: #50263a;  /* decoration only, never text */
+  --bezel: #321f2d;    /* decoration only, never text */
+  --ink: #0e0308;
+  --well: #190b13;
+  --panel: #160811;
+  --chrome: #1f0e1a;
+  --glow-pink: 0 0 0 1px rgba(255, 126, 158, 0.35), 0 0 14px rgba(255, 126, 158, 0.22);
   --glow-cyan: 0 0 0 1px rgba(111, 232, 255, 0.4), 0 0 14px rgba(111, 232, 255, 0.24);
   --mono: "IBM VGA 9x16", "Courier New", monospace;
   --chunky: "IBM BIOS", "IBM VGA 9x16", monospace;
@@ -58,15 +58,15 @@ body {
   flex-direction: column;
   background-color: var(--bg);
   background-image:
-    radial-gradient(1px 1px at 14% 18%, rgba(255, 184, 217, 0.28) 99%, transparent),
+    radial-gradient(1px 1px at 14% 18%, rgba(255, 184, 202, 0.28) 99%, transparent),
     radial-gradient(1.5px 1.5px at 84% 12%, rgba(111, 232, 255, 0.32) 99%, transparent),
-    radial-gradient(1px 1px at 62% 28%, rgba(201, 168, 255, 0.24) 99%, transparent),
-    radial-gradient(1.5px 1.5px at 26% 64%, rgba(255, 126, 182, 0.22) 99%, transparent),
-    radial-gradient(1px 1px at 91% 72%, rgba(255, 184, 217, 0.26) 99%, transparent);
+    radial-gradient(1px 1px at 62% 28%, rgba(189, 143, 185, 0.24) 99%, transparent),
+    radial-gradient(1.5px 1.5px at 26% 64%, rgba(255, 126, 158, 0.22) 99%, transparent),
+    radial-gradient(1px 1px at 91% 72%, rgba(255, 184, 202, 0.26) 99%, transparent);
   background-size: 360px 320px;
   color: var(--fg);
   font: 16px/1.375 var(--mono);
-  text-shadow: 0 0 4px rgba(255, 126, 182, 0.22);
+  text-shadow: 0 0 4px rgba(255, 126, 158, 0.22);
 }
 
 /* Scanlines and the curve of the tube. Purely decorative. */
@@ -77,8 +77,8 @@ body::after {
   z-index: 100;
   pointer-events: none;
   background:
-    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px),
-    radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, 0.42) 100%);
+    repeating-linear-gradient(to bottom, rgba(9, 0, 3, 0.16) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 58%, rgba(9, 0, 3, 0.42) 100%);
 }
 
 h1,
@@ -350,7 +350,7 @@ kbd {
 
 .seg-pip.lit {
   background: var(--hot);
-  box-shadow: 0 0 6px rgba(255, 126, 182, 0.5);
+  box-shadow: 0 0 6px rgba(255, 126, 158, 0.5);
 }
 
 .seg-pip.done {
@@ -473,7 +473,7 @@ kbd {
   margin-left: 0.15em;
   vertical-align: -0.12em;
   background: var(--hot);
-  box-shadow: 0 0 6px rgba(255, 126, 182, 0.5);
+  box-shadow: 0 0 6px rgba(255, 126, 158, 0.5);
   animation: blink 1.06s steps(1) infinite;
 }
 
