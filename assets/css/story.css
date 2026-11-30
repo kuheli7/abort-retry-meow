@@ -286,6 +286,7 @@
 /* ---------- Scene 1: the desk, 3am ---------- */
 .scene-1 {
   background-image:
+    url("/assets/img/story/scene-1.webp"),
     radial-gradient(ellipse 60% 50% at 60% 48%, rgba(255, 126, 182, 0.12), transparent 72%),
     linear-gradient(180deg, #160a26 0%, #221036 68%, #1d0d29 100%);
 }
@@ -829,6 +830,7 @@
 /* ---------- Scene 4: the 404 gap ---------- */
 .scene-4 {
   background-image:
+    url("/assets/img/story/scene-4.webp"),
     linear-gradient(180deg, #10071d 0%, #210e36 58%, #07040c 100%);
 }
 
@@ -954,6 +956,7 @@
 /* ---------- Scene 5: play with me! mini-game ---------- */
 .scene-5 {
   background-image:
+    url("/assets/img/story/scene-5.webp"),
     radial-gradient(ellipse 65% 55% at 55% 40%, rgba(255, 126, 182, 0.14), transparent 72%),
     linear-gradient(180deg, #160c28 0%, #24123c 70%, #170b28 100%);
 }
@@ -1139,6 +1142,7 @@
 /* ---------- Scene 6: the way home ---------- */
 .scene-6 {
   background-image:
+    url("/assets/img/story/scene-6.webp"),
     radial-gradient(circle at 30% 42%, rgba(255, 184, 217, 0.25), transparent 55%),
     radial-gradient(circle at 75% 45%, rgba(111, 232, 255, 0.16), transparent 55%),
     linear-gradient(180deg, #271340 0%, #371957 68%, #1d0d29 100%);
@@ -1728,3 +1732,77 @@
 
 .scene-3 .forest-folders { bottom: 21%; }
 .glitch-actor[data-scene="2"] { bottom: 20%; }
+
+.scene-4 .s4-cliff {
+  display: none;
+}
+
+/* The painted sign frame hangs over the gap; the live "404" glows inside it. */
+.scene-4 .s4-sign {
+  top: 22%;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  text-shadow: 3px 3px 0 var(--ink), 0 0 12px var(--hot);
+  font-size: clamp(16px, 2.6vw, 34px);
+  white-space: nowrap;
+}
+
+.scene-4 .bridge-gap {
+  left: 38%;
+  right: 30%;
+  bottom: 22%;
+  height: 16%;
+}
+
+.glitch-actor[data-scene="3"] { bottom: 26%; }
+
+.scene-6 .s6-backdrop,
+.scene-6 .s6-floor {
+  display: none;
+}
+
+/* Signposts hang in the sky between the lantern and the glowing door home. */
+.scene-6 .home-signposts {
+  left: 29%;
+  right: 25%;
+  top: 12%;
+  bottom: 27%;
+}
+
+.glitch-actor[data-scene="5"] { left: 18%; bottom: 21%; }
+
+/* Toy room: the painted floor is the ground the catcher slides on. */
+.scene-5 .s5-floor { display: none; }
+.scene-5 .game-arena { bottom: 16%; }
+
+/* The desk at 3am: the painted room replaces the drawn wall and desk. */
+.scene-1 .s1-wall,
+.scene-1 .s1-desk { display: none; }
+.scene-1 .crt-prop { bottom: 19%; }
+.glitch-actor[data-scene="0"]:not(.is-pulled-in) { bottom: 19%; }
+
+/* Chapter book: each polaroid shows its painted scene behind the sticker. */
+.chapter-thumb {
+  aspect-ratio: 16 / 9;
+  background: #11081d center / cover no-repeat;
+}
+.chapter-thumb .st { width: 2.8rem; }
+.chapters li:nth-child(1) .chapter-thumb { background-image: url("/assets/img/story/scene-1.webp"); }
+.chapters li:nth-child(2) .chapter-thumb { background-image: url("/assets/img/story/scene-2.webp"); }
+.chapters li:nth-child(3) .chapter-thumb { background-image: url("/assets/img/story/scene-3.webp"); }
+.chapters li:nth-child(4) .chapter-thumb { background-image: url("/assets/img/story/scene-4.webp"); }
+.chapters li:nth-child(5) .chapter-thumb { background-image: url("/assets/img/story/scene-5.webp"); }
+.chapters li:nth-child(6) .chapter-thumb { background-image: url("/assets/img/story/scene-6.webp"); }
+.chapter-num {
+  padding: 1px 4px;
+  background: var(--ink);
+}
+@media (min-width: 48rem) {
+  .chapters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 80rem) {
+  .chapters { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
