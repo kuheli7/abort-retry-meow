@@ -28,6 +28,10 @@ This site deploys to **Vercel** as a plain static site (no framework preset and 
 
 - **Abort / Retry / Explore**: Abort opens Home, Retry jumps to the closest real destination (including old route names and typos such as `/manaul`), and Explore scrolls to the Disk Map. With JavaScript disabled, the static 404 message on the CRT and the Home link work cleanly in a fresh tab.
 - **Story (`/story/`)**: GLITCH.EXE, the way home. A six-scene side-scrolling picture story: Glitch fell into the computer and walks you back out. Use ← → to walk, ↓ (or the USE button) to act in each scene, with a catch game in scene 5. It is a real folder page (`story/index.html`), so `/story` and `/story/` return `200` and anything under it that does not exist (such as `/story/nope`) still gets the 404 page.
+- **PET.EXE (`/pet/`)**: a room to play with Glitch. Click a spot and Glitch jumps there; seven tricks on buttons or keys (J S N Z F B L), and too many quick pets end in a backflip.
+- **MOUSE.COM (`/mouse/`)**: a mouse is chewing holes in the site. Glitch chases it until MOUSE.COM is terminated and FRIEND.EXE is installed.
+- **Home extras**: a 3D desk drawer of souvenirs from the story (lantern first, then use each one), an error museum where every exhibit behaves like its status code (301 moves, 404 is missing, 500 crashes the museum), and a lost box where stray things go back to the right place.
+- **Small surprises on every page**: pixel cursor and pointer trails, stars that drift away from the cursor, a screensaver after a minute idle, typing `meow`, and the Konami code. All of it is off or still under `prefers-reduced-motion`, and none of it ever covers the 404 page's way home.
 - **Disk Map & MOUSE.COM**: Each missing address seeds a deterministic 80-cluster disk. Pet Glitch, find the three address pieces, and run `MOUSE.COM` to launch a pointer/tap/keyboard mouse chase (respects `prefers-reduced-motion`). Filling all five hearts takes Glitch's hood off and saves the recovered `.CHK` label in browser `localStorage`, viewable and clearable from the Lost & Found section on Home.
 
 ## Check a build
@@ -39,9 +43,11 @@ curl -I http://127.0.0.1:8404/
 curl -I http://127.0.0.1:8404/ghost
 curl -I http://127.0.0.1:8404/deep/lost/page
 curl -I http://127.0.0.1:8404/story/
+curl -I http://127.0.0.1:8404/pet/
+curl -I http://127.0.0.1:8404/mouse/
 ```
 
-Expect `200`, `404`, `404`, and `200` respectively. A browser console entry for the missing document's `404` is expected; scripts, styles, fonts, and images should each return `200`.
+Expect `200`, `404`, `404`, then `200` for the three folder pages. A browser console entry for the missing document's `404` is expected; scripts, styles, fonts, and images should each return `200`.
 
 ## Credits
 
