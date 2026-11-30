@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MOUSE.COM · the mouse is eating the site</title>
+  <meta name="description" content="A mouse escaped from MOUSE.COM and is chewing the website. Help Glitch catch it before the site crashes.">
+  <meta name="theme-color" content="#0f0b1a">
+  <link rel="icon" id="tab-icon" href="/assets/img/tab/hood.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/ibm-vga-9x16.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="/assets/fonts/ibm-bios.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/mouse.css">
+  <script type="module" src="/assets/js/pages/mouse.js"></script>
+</head>
+<body>
+  <a class="skip" href="#stage-arena">Skip to MOUSE.COM</a>
+
+  <header class="topbar">
+    <a class="topbar-brand" href="/">
+      <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+        <path fill="currentColor" d="M2 1h1v1h1v1h1v1h6V3h1V2h1V1h1v13H2z"/>
+        <path fill="var(--ink, #08060e)" d="M4 7h1v1H4zm2 0h1v1H6zm-1 1h1v1H5zm-1 1h1v1H4zm2 0h1v1H6zm3-2h1v1H9zm2 0h1v1h-1zm-1 1h1v1h-1zm-1 1h1v1H9zm2 0h1v1h-1zm-4 2h2v1H7z"/>
+      </svg>
+      <span>GLITCH OS</span>
+      <span class="topbar-ver">v1.04</span>
+    </a>
+    <span class="topbar-drive">
+      <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+        <path fill="currentColor" d="M2 2h10l2 2v10H2z"/>
+        <path fill="var(--ink, #08060e)" d="M4 2h6v4H4zm4 1h1v2H8zM4 8h8v5H4z"/>
+      </svg>
+      <span>DRIVE A: · MOUSE.COM</span>
+    </span>
+    <span class="topbar-sound" id="sound-slot"></span>
+  </header>
+
+  <main id="main" class="screen mouse-screen" tabindex="-1">
+    <section class="mouse-shell os-win" id="mouse-stage" aria-labelledby="win-title">
+      <header class="os-win-bar">
+        <div class="os-win-title">
+          <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+            <path fill="currentColor" d="M2 2h12v12H2z"/>
+            <path fill="var(--ink, #08060e)" d="M4 4h8v5H4zm2 7h4v1H6z"/>
+          </svg>
+          <h1 id="win-title">MOUSE.COM · site.htm</h1>
+        </div>
+
+        <div class="win-hud">
+          <div class="health-box" id="health-box">
+            <span class="health-label">site health</span>
+            <div
+              class="seg-bar health-bar"
+              id="health-bar"
+              role="progressbar"
+              aria-label="site health"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="100"
+            >
+              <span class="seg-pip done"></span>
+              <span class="seg-pip done"></span>
+              <span class="seg-pip done"></span>
+              <span class="seg-pip done"></span>
+              <span class="seg-pip done"></span>
+              <span class="seg-pip done"></span>
+              <span class="seg-pip done"></span>
+              <span class="seg-pip done"></span>
+              <span class="seg-pip done"></span>
+              <span class="seg-pip done"></span>
+            </div>
+            <span class="health-pct" id="health-pct">100%</span>
+          </div>
+
+          <span class="catch-pill" id="catch-pill">caught 0/3</span>
+
+          <button class="pause-btn" id="btn-pause" type="button" hidden aria-label="Pause game (Esc)">
+            pause
+          </button>
+        </div>
+      </header>
+
+      <div
+        class="stage-arena"
+        id="stage-arena"
+        tabindex="0"
+        role="region"
+        aria-label="MOUSE.COM website window. Move pointer, tap, or use arrow keys or WASD to steer Glitch. Touch broken elements to fix them and catch the mouse 3 times. Press Escape to pause."
+      >
+        <!-- Fake little website inside the pink pixel OS window -->
+        <div class="fake-site" id="fake-site" aria-hidden="true">
+          <header class="fake-header">
+            <div class="breakable fake-logo" id="el-logo" data-target="logo">
+              <div class="target-inner">
+                <svg class="px-icon" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                  <path fill="currentColor" d="M7 1h2v4h4v2H9v4H7V7H3V5h4z"/>
+                </svg>
+                <span>cozy.htm</span>
+              </div>
+              <span class="err-tag" aria-hidden="true"></span>
+            </div>
+            <span class="fake-badge">1997 · drive a:</span>
+          </header>
+
+          <nav class="breakable fake-nav" id="el-nav" data-target="nav" aria-label="Fake site links">
+            <span class="fake-link">home</span>
+            <span class="breakable fake-link" id="el-link-2" data-target="link2">
+              <span class="target-inner fake-link-text">naps</span>
+              <span class="err-tag" aria-hidden="true"></span>
+            </span>
+            <span class="fake-link">yarn</span>
+            <span class="breakable fake-link" id="el-link-4" data-target="link4">
+              <span class="target-inner fake-link-text">snacks</span>
+              <span class="err-tag" aria-hidden="true"></span>
+            </span>
+            <span class="err-tag err-tag-nav" aria-hidden="true"></span>
+          </nav>
+
+          <div class="fake-hero">
+            <figure class="breakable fake-pic-box" id="el-hero-pic" data-target="heroPic">
+              <div class="target-inner">
+                <img class="hero-sticker" src="/assets/img/stickers/house.webp" alt="" decoding="async">
+                <span class="static-veil" aria-hidden="true">
+                  <span class="static-tag">NO SIGNAL</span>
+                </span>
+              </div>
+              <span class="err-tag" aria-hidden="true"></span>
+            </figure>
+
+            <div class="fake-copy">
+              <p class="breakable fake-para" id="el-p1" data-target="p1">
+                <span class="target-inner drop-text">welcome to my tiny home page. wipe your paws.</span>
+                <span class="err-tag" aria-hidden="true"></span>
+              </p>
+              <p class="breakable fake-para" id="el-p2" data-target="p2">
+                <span class="target-inner">today's mood: sleeping on a warm crt.</span>
+                <span class="err-tag" aria-hidden="true"></span>
+              </p>
+              <p class="breakable fake-para" id="el-p3" data-target="p3">
+                <span class="target-inner">do not feed the cursor after midnight.</span>
+                <span class="err-tag" aria-hidden="true"></span>
+              </p>
+            </div>
+          </div>
+
+          <div class="fake-actions">
+            <span class="breakable fake-btn" id="el-btn-1" data-target="btn1">
+              <span class="target-inner fake-btn-text">pet cat</span>
+              <span class="err-tag" aria-hidden="true"></span>
+            </span>
+            <span class="breakable fake-btn" id="el-btn-2" data-target="btn2">
+              <span class="target-inner fake-btn-text">free yarn</span>
+              <span class="err-tag" aria-hidden="true"></span>
+            </span>
+            <span class="breakable fake-btn" id="el-btn-3" data-target="btn3">
+              <span class="target-inner fake-btn-text">guestbook</span>
+              <span class="err-tag" aria-hidden="true"></span>
+            </span>
+          </div>
+
+          <footer class="breakable fake-footer" id="el-footer" data-target="footer">
+            <span class="target-inner drop-text">made with pixel love on drive a: · guestbook</span>
+            <span class="err-tag" aria-hidden="true"></span>
+          </footer>
+        </div>
+
+        <!-- Crumb drops, tap marker & pop effects -->
+        <div class="crumbs-layer" id="crumbs-layer" aria-hidden="true"></div>
+        <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+        <div class="tap-pin" id="tap-pin" aria-hidden="true" hidden></div>
+
+        <!-- Friend ending props (star-jar + gifted star + floating hearts) -->
+        <div class="friend-props" id="friend-props" aria-hidden="true" hidden>
+          <img class="friend-jar" src="/assets/img/stickers/star-jar.webp" alt="" decoding="async">
+          <img class="friend-star" src="/assets/img/stickers/sparkles.webp" alt="" decoding="async">
+          <div class="friend-hearts" id="friend-hearts"></div>
+        </div>
+
+        <!-- The escaped wind-up toy mouse -->
+        <div class="mouse-actor" id="mouse-actor" aria-hidden="true" style="--mx: 72%; --my: 62%; --mfacing: -1;">
+          <span class="mouse-badge" id="mouse-badge" hidden></span>
+          <img class="mouse-pic" src="/assets/img/stickers/toy-mouse.webp" alt="" decoding="async">
+        </div>
+
+        <!-- ONE single Glitch cat -->
+        <div class="glitch-actor" id="glitch-actor" data-pose="sit" aria-hidden="true" style="--x: 24%; --y: 62%; --facing: 1;">
+          <span class="glitch-sprite" aria-hidden="true"></span>
+        </div>
+
+        <!-- Start overlay -->
+        <div class="win-overlay start-overlay" id="start-screen">
+          <div class="overlay-card">
+            <p class="overlay-eyebrow">DRIVE A:\MOUSE.COM</p>
+            <p class="overlay-story">a mouse escaped from MOUSE.COM. it's chewing the website.</p>
+            <p class="overlay-sub">catch it 3 times and fix everything it breaks.</p>
+            <button class="mouse-cta" id="btn-start" type="button" hidden>RUN MOUSE.COM</button>
+          </div>
+        </div>
+
+        <!-- Pause overlay -->
+        <div class="win-overlay pause-overlay" id="pause-screen" hidden>
+          <div class="overlay-card">
+            <p class="overlay-eyebrow">MOUSE.COM · PAUSED</p>
+            <p class="overlay-story">the mouse is holding its breath.</p>
+            <div class="overlay-actions">
+              <button class="mouse-cta" id="btn-resume" type="button">resume</button>
+              <button class="mouse-cta is-secondary" id="btn-pause-reboot" type="button">restart</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Crash overlay (health = 0) -->
+        <div class="win-overlay crash-overlay" id="crash-screen" hidden>
+          <div class="crash-panel">
+            <p class="crash-banner">SITE CRASHED</p>
+            <p class="crash-sub">MOUSE.COM chewed through all free memory. system halted.</p>
+            <p class="crash-stats" id="crash-stats">caught 0/3 · 0 errors logged</p>
+            <ul class="crash-codes" id="crash-codes" aria-label="Logged error codes"></ul>
+            <button class="reboot-btn" id="btn-reboot" type="button">reboot</button>
+          </div>
+        </div>
+
+        <!-- Win scene banner (mouse caught 3x + all broken fixed) -->
+        <div class="win-scene" id="win-scene" hidden>
+          <div class="win-card">
+            <p class="win-line">it was just hungry.</p>
+            <p class="win-sub">the mouse gets a star from the star-jar.</p>
+            <button class="mouse-cta" id="btn-again" type="button">play again</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-status-bar">
+        <p class="stage-status" id="stage-status">a mouse escaped from MOUSE.COM. press RUN MOUSE.COM to chase it.</p>
+      </div>
+
+      <noscript>
+        <p class="noscript-note">javascript is off, so glitch and the mouse are taking a breather. turn on javascript to play, or head <a href="/">back home</a>.</p>
+      </noscript>
+    </section>
+
+    <div class="mouse-after">
+      <div class="how-to-play">
+        <strong class="how-label">how to play</strong>
+        <p class="how-text">pointer, tap, or <kbd>Arrows</kbd> / <kbd>WASD</kbd> to steer glitch · touch a broken thing to fix it · catch the mouse 3 times · <kbd>Esc</kbd> pause</p>
+      </div>
+      <nav class="mouse-after-links" aria-label="Other places">
+        <a class="after-link" href="/">
+          <img class="after-pic" src="/assets/img/stickers/house.webp" alt="" aria-hidden="true" decoding="async">
+          <span>home</span>
+        </a>
+        <a class="after-link" href="/story/">
+          <img class="after-pic" src="/assets/img/stickers/lantern.webp" alt="" aria-hidden="true" decoding="async">
+          <span>story · GLITCH.EXE</span>
+        </a>
+      </nav>
+    </div>
+
+    <p class="sr-only" id="live" aria-live="polite"></p>
+  </main>
+
+  <footer class="keybar">
+    <a href="/">Home</a>
+    <a href="/story/">Story</a>
+    <a href="#stage-arena">Back to window</a>
+  </footer>
+</body>
+</html>
