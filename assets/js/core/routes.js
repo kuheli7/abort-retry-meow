@@ -31,6 +31,24 @@ export const ROUTES = [
     title: 'every address you lost here',
     words: ['lostfnd', 'lost', 'found', 'lostandfound', 'history', 'hoard', 'chk', 'recovered'],
   },
+  {
+    path: '/story/',
+    name: 'GLITCH.EXE',
+    title: 'the way home, a story in 6 scenes',
+    words: ['story', 'game', 'glitchexe', 'adventure', 'wayhome', 'chapters', 'scenes'],
+  },
+  {
+    path: '/pet/',
+    name: 'PET.EXE',
+    title: 'play with Glitch',
+    words: ['pet', 'petexe', 'playroom', 'tricks', 'yarn', 'ball', 'kitty'],
+  },
+  {
+    path: '/mouse/',
+    name: 'MOUSE.COM',
+    title: 'the mouse is eating the site',
+    words: ['mouse', 'mousecom', 'chase', 'mice', 'squeak'],
+  },
 ];
 
 /** Where Retry points when nothing is close: the disk's README. */

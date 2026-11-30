@@ -2,6 +2,7 @@
 
 Glitch fell asleep on a floppy disk. Open a missing address to wake the cat and recover its pieces. Made for the Old Computer world of the [haX.baby 404 Hackathon](https://hax.baby/hack404/problem).
 
+- Live site: [abort-retry-meow.vercel.app](https://abort-retry-meow.vercel.app)
 - Repository: [kuheli7/abort-retry-meow](https://github.com/kuheli7/abort-retry-meow)
 
 ## Run locally
@@ -28,7 +29,7 @@ This site deploys to **Vercel** as a plain static site (no framework preset and 
 
 - **Abort / Retry / Explore**: Abort opens Home, Retry jumps to the closest real destination (including old route names and typos such as `/manaul`), and Explore scrolls to the Disk Map. With JavaScript disabled, the static 404 message on the CRT and the Home link work cleanly in a fresh tab.
 - **Story (`/story/`)**: GLITCH.EXE, the way home. A six-scene side-scrolling picture story: Glitch fell into the computer and walks you back out. Use ← → to walk, ↓ (or the USE button) to act in each scene, with a catch game in scene 5. It is a real folder page (`story/index.html`), so `/story` and `/story/` return `200` and anything under it that does not exist (such as `/story/nope`) still gets the 404 page.
-- **PET.EXE (`/pet/`)**: a room to play with Glitch. Click a spot and Glitch jumps there; seven tricks on buttons or keys (J S N Z F B L), and too many quick pets end in a backflip.
+- **PET.EXE (`/pet/`)**: a room to play with Glitch. Click a spot and Glitch jumps there; seven tricks on buttons or keys (J S N Z F K L), and too many quick pets end in a backflip. Kick the yarn ball (B) and Glitch chases it; click up high (or U) and he tries to jump there and can't.
 - **MOUSE.COM (`/mouse/`)**: a mouse is chewing holes in the site. Glitch chases it until MOUSE.COM is terminated and FRIEND.EXE is installed.
 - **Home extras**: a 3D desk drawer of souvenirs from the story (lantern first, then use each one), an error museum where every exhibit behaves like its status code (301 moves, 404 is missing, 500 crashes the museum), and a lost box where stray things go back to the right place.
 - **Small surprises on every page**: pixel cursor and pointer trails, stars that drift away from the cursor, a screensaver after a minute idle, typing `meow`, and the Konami code. All of it is off or still under `prefers-reduced-motion`, and none of it ever covers the 404 page's way home.
