@@ -4,6 +4,7 @@ import { lostList, forgetAll } from '../lib/store.js';
 import { chkName } from '../recovery/chkdsk.js';
 import { sound, mountSoundToggle } from '../lib/sound.js';
 import { scrollBuddy } from '../lib/scroll-buddy.js';
+import { deskChase } from '../lib/desk-chase.js';
 
 const figure = $('#cat');
 const says = $('#says');
@@ -95,6 +96,17 @@ pet.addEventListener('click', () => {
 
 mountSoundToggle($('#sound-slot'));
 scrollBuddy(figure);
+deskChase({
+  figure,
+  pet,
+  says,
+  onHome() {
+    clearTimeout(timer);
+    flipWrap.classList.remove('is-backflip');
+    cat.setMood('whitesleep');
+    says.textContent = 'zzz';
+  },
+});
 document.addEventListener('click', (event) => {
   const target = event.target instanceof Element ? event.target.closest('button, a') : null;
   if (target && target !== pet && !target.classList.contains('sound-toggle') && !target.hasAttribute('data-own-sound')) sound.play('click');
