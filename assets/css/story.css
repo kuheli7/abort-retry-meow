@@ -1806,3 +1806,7 @@
 @media (min-width: 80rem) {
   .chapters { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
+.scene-4.is-fixed .s4-sign {
+  box-shadow: none;
+  text-shadow: 3px 3px 0 var(--ink), 0 0 12px var(--cyan);
+}
