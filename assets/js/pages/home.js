@@ -67,13 +67,13 @@ pet.addEventListener('click', () => {
     spawnHomeHearts(still);
     if (still) {
       flipWrap.classList.remove('is-backflip');
-      says.textContent = '*does a backflip in spirit*';
+      says.replaceChildren('*backflip in spirit* ', el('a', { class: 'says-go', href: '/pet/', text: 'play more ->' }));
       announce('Glitch does a backflip in spirit.');
     } else {
       flipWrap.classList.remove('is-backflip');
       void flipWrap.offsetWidth;
       flipWrap.classList.add('is-backflip');
-      says.textContent = 'wheee! backflip!';
+      says.replaceChildren('wheee! ', el('a', { class: 'says-go', href: '/pet/', text: 'play more ->' }));
       announce('Glitch does a happy backflip!');
       flipTimer = setTimeout(() => {
         flipWrap.classList.remove('is-backflip');
@@ -84,11 +84,13 @@ pet.addEventListener('click', () => {
     says.textContent = 'prrrt.';
   }
 
+  // After a backflip the bubble holds a link to /pet/, so it stays up longer.
+  const linger = says.querySelector('.says-go') ? 7000 : 2600;
   timer = setTimeout(() => {
     flipWrap.classList.remove('is-backflip');
     cat.setMood('whitesleep');
     says.textContent = 'zzz';
-  }, 2600);
+  }, linger);
 });
 
 mountSoundToggle($('#sound-slot'));

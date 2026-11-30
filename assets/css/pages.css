@@ -1387,3 +1387,24 @@ details li + li {
     translate: none !important;
   }
 }
+
+/* Home doors into /pet/ and /mouse/. */
+.tile-go {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+.tile-go::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.tiles li:has(.tile-go) { cursor: pointer; }
+.tiles li:has(.tile-go:hover) { translate: 0 -3px; }
+.tiles li:has(.tile-go:focus-visible) { outline: 3px solid var(--cyan, #7df9ff); outline-offset: 3px; }
+.says-go {
+  color: inherit;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
