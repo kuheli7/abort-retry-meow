@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="/assets/css/glitch.css">
   <script type="module" src="/assets/js/pages/home.js"></script>
   <script type="module" src="/assets/js/pages/drawer.js"></script>
+  <script type="module" src="/assets/js/pages/lostbox.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to disk</a>
@@ -282,6 +283,86 @@
       <ul class="hoard" id="hoard" hidden></ul>
       <button class="opt forget" id="forget" type="button" hidden>Forget addresses &amp; visits</button>
       <p class="sr-only" id="live" aria-live="polite"></p>
+      <div class="lostbox" id="lostbox" aria-labelledby="lostbox-title">
+        <div class="lostbox-head">
+          <h3 class="lostbox-title" id="lostbox-title">the lost box</h3>
+          <p class="lostbox-sub">pick a stray thing, then put it in a cubby.</p>
+        </div>
+        <noscript>
+          <p class="lostbox-noscript">turn on javascript to sort the lost box, or head back <a href="/">home</a>.</p>
+        </noscript>
+        <div class="lostbox-app" id="lostbox-app" hidden>
+          <div class="lostbox-board">
+            <div class="lostbox-box" id="lostbox-box">
+              <div class="lostbox-box-head">
+                <img class="lostbox-box-pic" src="/assets/img/stickers/box.webp" alt="" aria-hidden="true" width="48" height="48" loading="lazy" decoding="async">
+                <span>in the box</span>
+              </div>
+              <div class="lostbox-items" id="lostbox-items" role="group" aria-label="Lost things in the box"></div>
+              <div class="lostbox-empty" id="lostbox-empty" hidden>
+                <img class="lostbox-empty-pic" src="/assets/img/stickers/box.webp" alt="" aria-hidden="true" width="64" height="64" loading="lazy" decoding="async">
+                <p class="lostbox-empty-msg">nothing left to sort.</p>
+                <button class="lostbox-reset" id="lostbox-reset" type="button" data-own-sound>put it all back</button>
+              </div>
+            </div>
+            <div class="lostbox-shelf" id="lostbox-shelf" role="group" aria-label="Shelf cubbies">
+              <div class="cubbies" id="lostbox-cubbies">
+                <div class="cubby" data-cubby="home">
+                  <button class="cubby-btn" type="button" data-cubby="home" data-own-sound aria-label="Home cubby, /">
+                    <img class="cubby-icon" src="/assets/img/stickers/house.webp" alt="" aria-hidden="true" width="34" height="34" loading="lazy" decoding="async">
+                    <span class="cubby-meta">
+                      <strong class="cubby-name">home</strong>
+                      <small class="cubby-path">/</small>
+                    </span>
+                    <span class="cubby-slot-cue" aria-hidden="true">put</span>
+                  </button>
+                  <ul class="cubby-pile" aria-label="Sorted into home"></ul>
+                </div>
+                <div class="cubby" data-cubby="story">
+                  <button class="cubby-btn" type="button" data-cubby="story" data-own-sound aria-label="Story cubby, /story/">
+                    <img class="cubby-icon" src="/assets/img/stickers/lantern.webp" alt="" aria-hidden="true" width="34" height="34" loading="lazy" decoding="async">
+                    <span class="cubby-meta">
+                      <strong class="cubby-name">story</strong>
+                      <small class="cubby-path">/story/</small>
+                    </span>
+                    <span class="cubby-slot-cue" aria-hidden="true">put</span>
+                  </button>
+                  <ul class="cubby-pile" aria-label="Sorted into story"></ul>
+                </div>
+                <div class="cubby" data-cubby="manual">
+                  <button class="cubby-btn" type="button" data-cubby="manual" data-own-sound aria-label="Manual cubby, /#play">
+                    <img class="cubby-icon" src="/assets/img/stickers/books.webp" alt="" aria-hidden="true" width="34" height="34" loading="lazy" decoding="async">
+                    <span class="cubby-meta">
+                      <strong class="cubby-name">manual</strong>
+                      <small class="cubby-path">/#play</small>
+                    </span>
+                    <span class="cubby-slot-cue" aria-hidden="true">put</span>
+                  </button>
+                  <ul class="cubby-pile" aria-label="Sorted into manual"></ul>
+                </div>
+                <div class="cubby" data-cubby="bin">
+                  <button class="cubby-btn" type="button" data-cubby="bin" data-own-sound aria-label="Recycle bin cubby">
+                    <svg class="cubby-icon cubby-icon-svg" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+                      <path fill="#c9a8ff" d="M5 2h6v1H5zM3 3h10v2H3z"/>
+                      <path fill="#6fe8ff" d="M4 5h8v9H4z"/>
+                      <path fill="#1a102d" d="M6 7h1v5H6zm3 0h1v5H9z"/>
+                    </svg>
+                    <span class="cubby-meta">
+                      <strong class="cubby-name">recycle bin</strong>
+                      <small class="cubby-path">bin</small>
+                    </span>
+                    <span class="cubby-slot-cue" aria-hidden="true">put</span>
+                  </button>
+                  <ul class="cubby-pile" aria-label="Sorted into recycle bin"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lostbox-bubble">
+            <p class="lostbox-line is-idle" id="lostbox-line" aria-live="polite">pick something from the box, then pick a cubby.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section id="keys" class="has-deco" aria-labelledby="keys-title">
