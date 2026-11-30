@@ -8,10 +8,10 @@ Glitch fell asleep on a floppy disk. Open a missing address to wake the cat and 
 ## Try this first (about a minute)
 
 1. Open [/ghost](https://abort-retry-meow.vercel.app/ghost). It is a real 404. Wait five seconds: Glitch eats the address and says what it tasted like. Press **R** and it guesses where you meant to go, or **P** to pet Glitch.
-2. [/story/](https://abort-retry-meow.vercel.app/story/): walk Glitch home with ← →, and ↓ to use things.
-3. [/pet/](https://abort-retry-meow.vercel.app/pet/): kick the yarn (**B**), then click high up on the wall.
+2. [/story/](https://abort-retry-meow.vercel.app/story/): walk Glitch home with ← →, and ↓ to use things. There is a rubber duck in the wires and a toaster on the way home. Nobody knows why. Press them.
+3. [/pet/](https://abort-retry-meow.vercel.app/pet/): kick the yarn (**B**), then click high up on the wall. Do not press the cucumber.
 4. On [Home](https://abort-retry-meow.vercel.app/), wave the mouse around the room: Glitch comes down to catch it (he can't). Then touch the **500** in the error museum and open the desk drawer.
-5. Type `meow` anywhere.
+5. Type `meow` anywhere. Type `fish` on Home: a fish in sneakers falls from the ceiling. It happens. Also, the moon is watching.
 
 ## Run locally
 

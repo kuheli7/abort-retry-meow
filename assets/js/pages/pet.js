@@ -1483,6 +1483,106 @@ function initPetPage() {
     kickBall();
   });
 
+  // The cucumber: someone sneaks it behind Glitch. Cats do not forgive this.
+  const cucumberBtn = $('#toy-cucumber');
+  let cucumberBusy = false;
+
+  function resetCucumber() {
+    if (!cucumberBtn) return;
+    cucumberBtn.classList.remove('is-placed', 'is-rolling');
+    cucumberBtn.style.left = '';
+    cucumberBusy = false;
+  }
+
+  async function scareWithCucumber() {
+    if (!cucumberBtn || cucumberBusy) return;
+    cucumberBusy = true;
+    const token = cancelAction();
+    bumpUserActivity();
+    // Own timers: cancelAction() clears the shared ones, which would leave this hanging.
+    const ok = (ms) => new Promise((resolve) => setTimeout(resolve, ms)).then(() => {
+      if (token === state.actionId) return true;
+      resetCucumber();
+      return false;
+    });
+
+    // Glitch faces the open middle; the cucumber lands behind him, on the wall side.
+    const side = state.x > 50 ? 1 : -1;
+    const stageW = stage.clientWidth || 800;
+    const gapPct = (((actor.offsetWidth || 160) * 0.5 + 18) / stageW) * 100;
+    state.facing = -side;
+    renderPosition();
+    setPose('sit');
+    cucumberBtn.style.left = `${Math.min(95, Math.max(5, state.x + side * gapPct)).toFixed(2)}%`;
+    cucumberBtn.classList.add('is-placed');
+    sound.play('click');
+
+    if (reducedMotion()) {
+      state.facing = side;
+      renderPosition();
+      setPose('surprise', { restart: true });
+      say('!!', 2200);
+      announce('A cucumber appears behind Glitch. Glitch is deeply offended.');
+      if (!(await ok(2600))) return;
+      setPose('sit');
+      resetCucumber();
+      return;
+    }
+
+    if (!(await ok(700))) return;
+    state.facing = side;
+    renderPosition();
+    sound.play('error');
+    setPose('surprise', { restart: true });
+    say('!!', 1700);
+    announce('A cucumber! Glitch leaps away.');
+    if (!(await ok(380))) return;
+
+    const bounds = getStageBounds();
+    const fromX = state.x;
+    const toX = clampX(fromX - side * Math.max(20, gapPct * 2.2), bounds.min, bounds.max);
+    const peak = Math.max(40, Math.round((stage.clientHeight || 360) * 0.3));
+    setPose('jump', { restart: true });
+    sound.play('whoosh');
+    const leapt = await new Promise((resolve) => {
+      const start = performance.now();
+      const frame = (now) => {
+        if (token !== state.actionId) return resolve(false);
+        const t = Math.min(1, (now - start) / 640);
+        state.x = fromX + (toX - fromX) * t;
+        renderPosition();
+        actor.style.setProperty('--jump-y', `${(Math.sin(t * Math.PI) * peak).toFixed(1)}px`);
+        if (t >= 1) return resolve(true);
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    });
+    actor.style.setProperty('--jump-y', '0px');
+    if (!leapt) {
+      resetCucumber();
+      return;
+    }
+    setPose('land', { restart: true });
+    sound.play('step');
+    if (!(await ok(320))) return;
+
+    // Sulk: back turned to the cucumber.
+    state.facing = -side;
+    renderPosition();
+    setPose('sit');
+    say('...', 2600);
+    if (!(await ok(1500))) return;
+    cucumberBtn.classList.add('is-rolling');
+    cucumberBtn.style.setProperty('--roll-dir', String(side));
+    if (!(await ok(1100))) return;
+    resetCucumber();
+  }
+
+  cucumberBtn?.addEventListener('click', (event) => {
+    event.stopPropagation();
+    scareWithCucumber();
+  });
+
   for (const btn of trickButtons) {
     btn.addEventListener('click', () => runTrick(btn.dataset.trick));
   }
