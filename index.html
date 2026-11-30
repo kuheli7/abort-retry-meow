@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="/assets/css/stickers.css">
   <link rel="stylesheet" href="/assets/css/glitch.css">
   <script type="module" src="/assets/js/pages/home.js"></script>
+  <script type="module" src="/assets/js/pages/drawer.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to disk</a>
@@ -314,6 +315,118 @@
           <li>Code and UI written with help from Claude Code, OpenAI Codex (GPT-6), and Antigravity (Gemini).</li>
         </ul>
       </details>
+    </section>
+
+    <section id="drawer" class="has-deco" aria-labelledby="drawer-title">
+      <img class="deco deco-drawer-piece" src="/assets/img/stickers/piece-cyan.webp" alt="" aria-hidden="true" width="44" height="44" loading="lazy" decoding="async"><img class="deco deco-drawer-spark" src="/assets/img/stickers/sparkles.webp" alt="" aria-hidden="true" width="46" height="46" loading="lazy" decoding="async">
+      <div class="sec-head">
+        <h2 id="drawer-title">Glitch's desk drawer</h2>
+        <img class="sec-sticker" src="/assets/img/stickers/folder.webp" alt="" aria-hidden="true" width="64" height="64" loading="lazy" decoding="async">
+      </div>
+      <p class="sec-sub">glitch keeps everything in here. poke things.</p>
+      <div class="drawer-grid" role="group" aria-label="Desk drawer items">
+        <button class="drawer-item" type="button" data-item="mug" data-sound="click" data-own-sound aria-label="Poke the mug">
+          <img class="drawer-pic" src="/assets/img/stickers/mug.webp" alt="" aria-hidden="true" width="72" height="72" loading="lazy" decoding="async">
+        </button>
+        <button class="drawer-item" type="button" data-item="lantern" data-sound="boot" data-own-sound aria-label="Poke the lantern">
+          <img class="drawer-pic" src="/assets/img/stickers/lantern.webp" alt="" aria-hidden="true" width="72" height="72" loading="lazy" decoding="async">
+        </button>
+        <button class="drawer-item" type="button" data-item="yarn" data-sound="purr" data-own-sound aria-label="Poke the yarn">
+          <img class="drawer-pic" src="/assets/img/stickers/yarn.webp" alt="" aria-hidden="true" width="72" height="72" loading="lazy" decoding="async">
+        </button>
+        <button class="drawer-item" type="button" data-item="toy-mouse" data-sound="catch" data-own-sound aria-label="Poke the toy mouse">
+          <img class="drawer-pic" src="/assets/img/stickers/toy-mouse.webp" alt="" aria-hidden="true" width="72" height="72" loading="lazy" decoding="async">
+        </button>
+        <button class="drawer-item" type="button" data-item="floppy-pink" data-sound="piece" data-own-sound aria-label="Poke the pink floppy">
+          <img class="drawer-pic" src="/assets/img/stickers/floppy-pink.webp" alt="" aria-hidden="true" width="72" height="72" loading="lazy" decoding="async">
+        </button>
+        <button class="drawer-item" type="button" data-item="star-jar" data-sound="win" data-own-sound aria-label="Poke the star jar">
+          <img class="drawer-pic" src="/assets/img/stickers/star-jar.webp" alt="" aria-hidden="true" width="72" height="72" loading="lazy" decoding="async">
+        </button>
+        <button class="drawer-item" type="button" data-item="key" data-sound="heart" data-own-sound aria-label="Poke the key">
+          <img class="drawer-pic" src="/assets/img/stickers/key.webp" alt="" aria-hidden="true" width="72" height="72" loading="lazy" decoding="async">
+        </button>
+        <button class="drawer-item" type="button" data-item="plant" data-sound="step" data-own-sound aria-label="Poke the plant">
+          <img class="drawer-pic" src="/assets/img/stickers/plant.webp" alt="" aria-hidden="true" width="72" height="72" loading="lazy" decoding="async">
+        </button>
+      </div>
+      <div class="drawer-footer" id="drawer-footer" hidden>
+        <div class="drawer-bubble" id="drawer-bubble">
+          <p class="drawer-line is-idle" id="drawer-line" aria-live="polite">pick something from the drawer.</p>
+        </div>
+        <p class="drawer-count" id="drawer-count">poked 0/8</p>
+      </div>
+    </section>
+
+    <section id="museum" class="has-deco" aria-labelledby="museum-title">
+      <img class="deco deco-museum-piece" src="/assets/img/stickers/piece-lilac.webp" alt="" aria-hidden="true" width="44" height="44" loading="lazy" decoding="async"><img class="deco deco-museum-manual" src="/assets/img/stickers/manual.webp" alt="" aria-hidden="true" width="48" height="48" loading="lazy" decoding="async">
+      <div class="sec-head">
+        <h2 id="museum-title">Error museum</h2>
+        <img class="sec-sticker" src="/assets/img/stickers/scroll.webp" alt="" aria-hidden="true" width="64" height="64" loading="lazy" decoding="async">
+      </div>
+      <p class="sec-sub">only one of these is your fault. (it's 404.)</p>
+      <ul class="museum-grid">
+        <li class="poster poster-200">
+          <div class="poster-art" aria-hidden="true">
+            <img class="poster-pic" src="/assets/img/stickers/heart-full.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+          </div>
+          <h3 class="poster-title">
+            <span class="poster-code">200</span>
+            <span class="poster-name">OK</span>
+          </h3>
+          <p class="poster-desc">page loaded fine. glitch stays curled up.</p>
+        </li>
+        <li class="poster">
+          <div class="poster-art" aria-hidden="true">
+            <img class="poster-pic" src="/assets/img/stickers/house.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+          </div>
+          <h3 class="poster-title">
+            <span class="poster-code">301</span>
+            <span class="poster-name">Moved</span>
+          </h3>
+          <p class="poster-desc">this page packed up and moved. your browser follows.</p>
+        </li>
+        <li class="poster poster-404">
+          <div class="poster-art" aria-hidden="true">
+            <img class="poster-pic" src="/assets/img/stickers/map-disk.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+          </div>
+          <h3 class="poster-title">
+            <span class="poster-code">404</span>
+            <span class="poster-name">Not Found</span>
+          </h3>
+          <p class="poster-desc">nothing at this address. check the spelling or use <a href="#lost">Lost &amp; found</a>.</p>
+        </li>
+        <li class="poster">
+          <div class="poster-art" aria-hidden="true">
+            <img class="poster-pic" src="/assets/img/stickers/box.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+          </div>
+          <h3 class="poster-title">
+            <span class="poster-code">410</span>
+            <span class="poster-name">Gone</span>
+          </h3>
+          <p class="poster-desc">removed on purpose. not misplaced, really gone.</p>
+        </li>
+        <li class="poster">
+          <div class="poster-art" aria-hidden="true">
+            <img class="poster-pic" src="/assets/img/stickers/mug.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+          </div>
+          <h3 class="poster-title">
+            <span class="poster-code">418</span>
+            <span class="poster-name">I'm a teapot</span>
+          </h3>
+          <p class="poster-desc">you asked a teapot for coffee. real 1998 joke.</p>
+        </li>
+        <li class="poster">
+          <div class="poster-art" aria-hidden="true">
+            <img class="poster-pic" src="/assets/img/stickers/chip.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
+          </div>
+          <h3 class="poster-title">
+            <span class="poster-code">500</span>
+            <span class="poster-name">Server error</span>
+          </h3>
+          <p class="poster-desc">the computer tripped over a cable. not your fault.</p>
+        </li>
+      </ul>
     </section>
   </main>
   <footer class="keybar"><a href="#main">Back to top</a></footer>
