@@ -58,6 +58,6 @@ Expect `200`, `404`, `404`, then `200` for the three folder pages. A browser con
 - The live text on the CRT, the cards and the UI icons: HTML, CSS and inline pixel SVG.
 - Fonts: IBM VGA 9x16 and IBM BIOS from VileR's Ultimate Oldschool PC Font Pack, used under CC BY-SA 4.0. [Font pack](https://int10h.org/oldschool-pc-fonts/) · [Font license](assets/fonts/LICENSE-oldschool-pc-fonts.txt)
 - Colours: the CGA palette 1 idea (magenta and cyan on black), pushed toward Glitch's pinks.
-- Code and UI written with help from Claude Code, OpenAI Codex (GPT-6), and Antigravity (Gemini).
+- Code and UI written mostly with Claude Code and Antigravity (Gemini), with a little help from OpenAI Codex. Gemini also reviewed the finished site.
 
 The project code is available under the [MIT License](LICENSE).
