@@ -16,6 +16,15 @@ test('old directory names and typos lead to anchors present on the home page', (
   }
 });
 
+test('typos of the folder pages lead to folders that exist', () => {
+  for (const [miss, target] of Object.entries({
+    '/stroy': '/story/', '/glitchexe': '/story/', '/pte': '/pet/', '/petexe': '/pet/', '/moouse': '/mouse/', '/mice': '/mouse/',
+  })) assert.equal(guessRoute(miss).route.path, target);
+  for (const route of ROUTES.filter(route => route.path.endsWith('/') && route.path.length > 1)) {
+    readFileSync(new URL(`..${route.path}index.html`, import.meta.url), 'utf8');
+  }
+});
+
 test('each disk has a mouse and enough pieces to rebuild its address', () => {
   for (const address of ['/a', '/deep/lost/page', '/hello%20there']) {
     const cells = buildDisk(address);

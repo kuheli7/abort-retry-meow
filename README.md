@@ -5,6 +5,14 @@ Glitch fell asleep on a floppy disk. Open a missing address to wake the cat and 
 - Live site: [abort-retry-meow.vercel.app](https://abort-retry-meow.vercel.app)
 - Repository: [kuheli7/abort-retry-meow](https://github.com/kuheli7/abort-retry-meow)
 
+## Try this first (about a minute)
+
+1. Open [/ghost](https://abort-retry-meow.vercel.app/ghost). It is a real 404. Press **R** and it guesses where you meant to go, or **P** to pet Glitch.
+2. [/story/](https://abort-retry-meow.vercel.app/story/): walk Glitch home with ← →, and ↓ to use things.
+3. [/pet/](https://abort-retry-meow.vercel.app/pet/): kick the yarn (**B**), then click high up on the wall.
+4. On [Home](https://abort-retry-meow.vercel.app/), touch the **500** in the error museum and open the desk drawer.
+5. Type `meow` anywhere.
+
 ## Run locally
 
 Use Node.js 20 or newer. From the repository root, run:
@@ -34,6 +42,26 @@ This site deploys to **Vercel** as a plain static site (no framework preset and 
 - **Home extras**: a 3D desk drawer of souvenirs from the story (lantern first, then use each one), an error museum where every exhibit behaves like its status code (301 moves, 404 is missing, 500 crashes the museum), and a lost box where stray things go back to the right place.
 - **Small surprises on every page**: pixel cursor and pointer trails, stars that drift away from the cursor, a screensaver after a minute idle, typing `meow`, and the Konami code. All of it is off or still under `prefers-reduced-motion`, and none of it ever covers the 404 page's way home.
 - **Disk Map & MOUSE.COM**: Each missing address seeds a deterministic 80-cluster disk. Pet Glitch, find the three address pieces, and run `MOUSE.COM` to launch a pointer/tap/keyboard mouse chase (respects `prefers-reduced-motion`). Filling all five hearts takes Glitch's hood off and saves the recovered `.CHK` label in browser `localStorage`, viewable and clearable from the Lost & Found section on Home.
+
+## Where things are
+
+| Path | What it is |
+|---|---|
+| `404.html`, `assets/js/pages/404.js` | the 404 page |
+| `assets/js/core/` | routes, typo guessing (`guess.js`), the seeded disk |
+| `assets/js/recovery/` | disk map, three pieces, MOUSE.COM hearts |
+| `story/`, `pet/`, `mouse/` | GLITCH.EXE, PET.EXE, MOUSE.COM |
+| `assets/js/pages/` | one script per page or Home section |
+| `assets/js/lib/` | sound, surprises, ambient motion, storage |
+| `scripts/serve.mjs` | local server with the same 404 behaviour as Vercel |
+| `tests/` | `npm test`: typo guessing, folder pages, disk pieces, saved labels, story |
+
+## Accessibility and speed
+
+- Everything works from the keyboard, and keys are shown on the buttons. Status changes are read out through `aria-live`.
+- Under `prefers-reduced-motion` nothing slides, flies or loops; things change in place.
+- Sound stays off until you click, and the SFX button turns it off again.
+- No libraries. The 404 room loop loads only after the page, and never on small screens, Save-Data or 2G/3G.
 
 ## Check a build
 
