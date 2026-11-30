@@ -365,7 +365,9 @@ function initSurprises() {
   /* ---------- 5. Rare Retro Error Dialog (1 in 12 loads) ---------- */
   // Only on calm pages: never on the 404 page or the story, where it would get in the way.
   const calmPage = ['/', '/index.html', '/pet/', '/mouse/'].includes(location.pathname);
-  let rareQueued = calmPage && shouldTriggerRareError();
+  // At most once per visit, so it stays a joke and never a pop-up trap.
+  const seenRare = () => { try { return sessionStorage.getItem('glitch.cuteErr') === '1'; } catch { return false; } };
+  let rareQueued = calmPage && !seenRare() && shouldTriggerRareError();
   let rareTimer = 0;
   let dialogBackdrop = null;
   let dialogPrevFocus = null;
@@ -474,6 +476,7 @@ function initSurprises() {
       rareTimer = 0;
       if (!rareQueued || document.hidden) return;
       rareQueued = false;
+      try { sessionStorage.setItem('glitch.cuteErr', '1'); } catch { /* private mode */ }
       openRareDialog();
     }, 650);
   }
