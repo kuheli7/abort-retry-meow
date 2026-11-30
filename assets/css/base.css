@@ -232,14 +232,14 @@ kbd {
   align-items: center;
   /* Hold the button's space before sound.js mounts it, so the page does not jump. */
   min-width: 102px;
-  min-height: 30px;
+  min-height: 44px;
 }
 
 .sound-toggle {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  min-height: 30px;
+  min-height: 44px;
   padding: 0.25rem 0.55rem;
   border: 2px solid var(--cyan);
   background: var(--panel);
@@ -378,6 +378,7 @@ kbd {
 .opt {
   display: flex;
   align-items: baseline;
+  min-height: 44px;
   gap: 0.75rem;
   width: 100%;
   padding: 0.5rem 0.75rem;

@@ -1397,6 +1397,13 @@
   background: var(--panel);
 }
 
+/* Bigger touch area than the 28px dot it draws. */
+.scene-dot::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
 .scene-dot.is-unlocked::before {
   border-color: var(--hot);
   background: #2b1745;
@@ -2702,4 +2709,13 @@ body.has-story-fullscreen {
   .intro-floppy:focus-visible {
     transform: translateX(-50%);
   }
+}
+
+/* Small screens: give the tappable scene things a 44px touch area without changing how they look. */
+.prop-lantern::after,
+.forest-folder::after,
+.bridge-gap::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
 }
