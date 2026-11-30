@@ -173,6 +173,19 @@ const fragmentsEl = $('#fragments');
 renderFragments(fragmentsEl, cells, foundChains);
 
 const hearts = new Hearts($('#hearts'), {
+  reward: { href: guess.route.path, name: guess.route.name },
+  actions: {
+    pet: () => petButton.click(),
+    pieces: (event) => openDisk(event),
+    mouse: (event) => {
+      openDisk(event);
+      const toy = cells.findIndex((cell) => cell.kind === 'toy');
+      if (toy < 0) return;
+      map.focus(toy);
+      map.select(toy);
+      $('#inspector .open')?.focus();
+    },
+  },
   onFull() {
     $('#room').classList.add('is-recovered');
     $('#tab-icon')?.setAttribute('href', '/assets/img/tab/happy.svg');

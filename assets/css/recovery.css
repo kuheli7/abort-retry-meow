@@ -1200,3 +1200,211 @@
     translate: none;
   }
 }
+
+/* ---------- The quest: three numbered steps and the way home ---------- */
+
+.quest {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.q-step {
+  display: flex;
+  min-width: 0;
+}
+
+.q-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "num pics"
+    "text text"
+    "hearts hearts";
+  align-items: center;
+  gap: 0.3rem 0.5rem;
+  width: 100%;
+  padding: 0.55rem 0.6rem 0.5rem;
+  border: 3px solid #4a2a63;
+  background-color: #1f1233;
+  color: var(--fg);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+button.q-card,
+a.q-card {
+  cursor: pointer;
+}
+
+button.q-card:hover,
+a.q-card:hover {
+  translate: 0 -2px;
+  box-shadow: 4px 6px 0 var(--ink);
+}
+
+.q-card:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.q-num {
+  grid-area: num;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 2px solid var(--ink);
+  background-color: #3a2152;
+  color: var(--fg);
+  font-family: var(--chunky);
+  font-size: 13px;
+}
+
+.q-num .px-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.q-pics {
+  grid-area: pics;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.q-pic {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.q-pic-big {
+  width: 44px;
+  height: 44px;
+}
+
+.q-text {
+  grid-area: text;
+  display: grid;
+  gap: 1px;
+  line-height: 1.2;
+}
+
+.q-text strong {
+  font-family: var(--chunky);
+  font-size: 13px;
+  letter-spacing: 0.03em;
+}
+
+.q-text small {
+  color: var(--fg-dim);
+  font-size: 14px;
+}
+
+.q-hearts {
+  grid-area: hearts;
+  display: flex;
+  gap: 2px;
+}
+
+.q-heart {
+  width: 16px;
+  height: auto;
+}
+
+.q-now {
+  position: absolute;
+  top: -0.7rem;
+  right: 0.4rem;
+  padding: 1px 6px;
+  border: 2px solid var(--ink);
+  background-color: var(--hot);
+  color: var(--ink);
+  font-family: var(--chunky);
+  font-size: 10px;
+  text-transform: uppercase;
+}
+
+.q-step.is-now .q-card {
+  border-color: var(--hot);
+  background-color: #2e1442;
+  box-shadow: 4px 4px 0 var(--ink), 0 0 0 2px #ff7eb655;
+}
+
+.q-step.is-now .q-num {
+  background-color: var(--hot);
+  color: var(--ink);
+}
+
+.q-step.is-done .q-card {
+  border-color: #266b82;
+  background-color: #14192a;
+}
+
+.q-step.is-done .q-num {
+  background-color: var(--cyan);
+  color: var(--ink);
+}
+
+.q-step.is-done .q-pics,
+.q-step.is-done .q-hearts {
+  opacity: 0.55;
+}
+
+.q-step.is-later .q-card {
+  opacity: 0.8;
+}
+
+.q-step.is-later .q-heart {
+  filter: grayscale(1) brightness(0.6);
+}
+
+.q-reward .q-card {
+  grid-template-areas:
+    "pics pics"
+    "text text";
+  border-style: dashed;
+}
+
+.q-reward.is-now .q-card {
+  border-style: solid;
+  border-color: var(--cyan);
+  background-color: #10283a;
+}
+
+.q-reward.is-now strong {
+  color: var(--cyan);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .q-step.is-now:not(.q-reward) .q-now {
+    animation: q-bob 0.9s steps(2, jump-none) infinite alternate;
+  }
+}
+
+@keyframes q-bob {
+  to { translate: 0 -3px; }
+}
+
+@media (max-width: 40rem) {
+  .quest {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 0.5rem;
+  }
+
+  .q-pic {
+    width: 26px;
+    height: 26px;
+  }
+
+  .q-text strong {
+    font-size: 11px;
+  }
+}
